@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Submit</title>
+<style>
+  :root{
+    --ink:#1C1C1C; --accent:#008DC3; --accentd:#00709C; --warn:#6A0320;
+    --panel:#F4F3F1; --panelln:#E9ECEE; --soft:#586771; --rule:#BEC7CC; --aubergine:#6E3B52;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --ipa:"Charis SIL","Doulos SIL","Gentium Plus","Segoe UI",system-ui,serif;
+    --t-h2:23px; --t-h3:17px; --t-lead:17px; --t-body:16px; --t-small:14px; --t-label:12px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#F4F3F1;color:var(--ink);font-family:var(--serif);
+       font-size:var(--t-body);line-height:1.6;}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;padding:0 0 46px;
+        box-shadow:0 0 24px rgba(0,0,0,.06);}
+  .pad{padding:0 46px;}
+  p{margin:0 0 14px;text-wrap:pretty;}
+  li{text-wrap:pretty;}
+
+  header{background:var(--ink);color:#fff;padding:26px 46px 22px;border-bottom:4px solid var(--accent);}
+  .dept{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+        text-transform:uppercase;margin-bottom:8px;}
+  header h1{font-family:var(--sans);font-weight:800;font-size:30px;margin:0 0 8px;letter-spacing:.2px;}
+  header .sub{font-family:var(--sans);font-size:17px;font-weight:500;opacity:.95;}
+  header .meta{font-family:var(--sans);font-size:11.5px;margin-top:16px;}
+  header .meta a{color:#fff;text-decoration:none;opacity:.55;}
+
+  .lead{font-size:var(--t-lead);line-height:1.6;margin-top:22px;}
+
+  /* general callout — house style: panel fill, grey rule, grey label */
+  .box{background:var(--panel);border-left:3px solid var(--rule);border-radius:0;
+       padding:14px 20px;margin:18px 0;}
+  .box .h{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.08em;
+          text-transform:uppercase;color:var(--soft);margin-bottom:7px;}
+  .box p:last-child{margin-bottom:0;}
+
+  /* the checklist grid */
+  .sheet{margin-top:22px;}
+  .grp{break-inside:avoid;margin:0 0 16px;}
+  .grp > h2{font-family:var(--sans);font-weight:700;font-size:var(--t-label);letter-spacing:.07em;
+       text-transform:uppercase;color:#fff;background:var(--ink);border-radius:3px;
+       padding:5px 10px;margin:0 0 8px;display:block;}
+  .grp .src{font-family:var(--sans);font-weight:400;font-size:10.5px;letter-spacing:.02em;
+       text-transform:none;color:#BEC7CC;float:right;}
+  .grp .src a{color:#BEC7CC;text-decoration:none;}
+  ul.check{list-style:none;margin:0;padding:0;font-size:var(--t-small);line-height:1.5;}
+  ul.check li{margin:0 0 6px;padding-left:1.25em;text-indent:-1.25em;break-inside:avoid;}
+  ul.check li::before{content:"\2610\00a0\00a0";color:var(--accent);}
+  .ip{font-family:var(--ipa);}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--panelln);
+       padding:1px 4px;border-radius:3px;}
+  .sc{font-variant:small-caps;text-transform:lowercase;letter-spacing:.3px;}
+  .n{color:var(--soft);}
+  a{color:var(--accentd);}
+
+  .cols{column-count:2;column-gap:30px;}
+  @media (max-width:760px){ .cols{column-count:1;} }
+
+  /* the closing line */
+  .close{border-left:3px solid var(--accent);padding:2px 0 4px 18px;margin:22px 0 0;
+         font-size:var(--t-small);line-height:1.6;color:var(--ink);}
+  .foot{color:var(--soft);font-size:var(--t-small);border-top:2px solid var(--accent);
+        margin-top:26px;padding-top:11px;}
+  .back{font-family:var(--sans);font-size:var(--t-small);font-weight:600;display:inline-block;margin-top:22px;}
+
+  @media (max-width:600px){
+    .pad{padding:0 16px;} header{padding:22px 16px 18px;}
+    header h1{font-size:24px;line-height:1.15;} header .sub{font-size:15.5px;}
+  }
+
+  /* ---------- print: one A4 page ---------- */
+  @media print{
+    @page{size:A4;margin:11mm 12mm;}
+    body{background:#fff;font-size:9pt;line-height:1.32;}
+    .wrap{max-width:none;box-shadow:none;padding:0;}
+    .pad{padding:0;}
+    header{background:#fff;color:var(--ink);padding:0 0 6px;border-bottom:2.5pt solid var(--accent);}
+    header h1{font-size:17pt;margin:0 0 2pt;}
+    header .sub{font-size:9.5pt;opacity:1;color:var(--soft);}
+    .dept{color:var(--soft);font-size:7pt;margin-bottom:3pt;}
+    header .meta,.back,.noprint{display:none !important;}
+    .lead{font-size:9pt;margin:8pt 0 0;}
+    .box{margin:7pt 0;padding:6pt 9pt;background:#F4F3F1;}
+    .box .h{font-size:6.6pt;margin-bottom:3pt;}
+    .sheet{margin-top:8pt;}
+    .cols{column-count:2;column-gap:7mm;}
+    .grp{margin-bottom:7pt;}
+    .grp > h2{font-size:7pt;padding:2.6pt 6pt;margin-bottom:4pt;
+              -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .grp .src{font-size:6.2pt;}
+    ul.check{font-size:8.1pt;line-height:1.28;}
+    ul.check li{margin-bottom:2.6pt;}
+    ul.check li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .close{font-size:8pt;margin-top:7pt;padding-left:9pt;}
+    .foot{font-size:7pt;margin-top:8pt;padding-top:5pt;}
+    a{color:var(--ink);text-decoration:none;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="dept">KSU &middot; Department of Linguistics</div>
+  <h1>Before You Submit</h1>
+  <div class="sub">One page. Run it over anything you hand in &mdash; seminar paper, chapter, memoir, thesis.</div>
+  <div class="meta"><a href="../index.html">&larr; Back to the Graduate Toolkit</a></div>
+</header>
+
+<div class="pad">
+
+  <p class="lead">Nothing here is new. Every line is a rule from one of the three required guides, compressed so you do not have to reread them at midnight. The guide each block comes from is named beside it &mdash; go there when a line is not obvious.</p>
+
+  <div class="box">
+    <div class="h">Print this</div>
+    <p style="font-size:var(--t-small);">It is built to come out as a single sheet. <strong>Ctrl&nbsp;/&nbsp;Cmd&nbsp;+&nbsp;P</strong>, and keep it next to the laptop.</p>
+  </div>
+
+  <div class="sheet cols">
+
+    <div class="grp">
+      <h2><span class="src"><a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode</a></span>Language data</h2>
+      <ul class="check">
+        <li>Every form is in <strong>IPA</strong> &mdash; in examples <em>and</em> in running prose.</li>
+        <li>No digraphs: <code>sh th kh dh gh</code> &rarr; <span class="ip">ʃ θ x ð ɣ</span>.</li>
+        <li>No Arabist dots: <code>ṣ ṭ ḍ ẓ ḥ ʿ ʾ</code> &rarr; <span class="ip">sˤ tˤ dˤ ðˤ ħ ʕ ʔ</span>.</li>
+        <li>Length is <span class="ip">ː</span> (U+02D0), not a colon and not <code>aa</code> or <code>ā</code>.</li>
+        <li>The glide is <span class="ip">j</span>, never <span class="ip">y</span>.</li>
+        <li>Dialect data records the <strong>realisation</strong>: <span class="ip">[ɡ]</span> if that is what was said, no restored case endings, no restored interdentals.</li>
+        <li>The article: assimilation <em>and</em> the vowel &mdash; <span class="ip">ħafiðˤtu r-raqm</span>, not <span class="ip">ar-raqm</span>, inside connected speech.</li>
+        <li><span class="ip">[&nbsp;]</span> only where you have a recording. Constructed examples take <span class="ip">/&nbsp;/</span>.</li>
+        <li>Every example carries its <strong>variety and source</strong> &mdash; &ldquo;Najdi Arabic (Riyadh); author&rsquo;s recording&rdquo;.</li>
+        <li>Where you could not tell, you transcribed broad and said so &mdash; rather than guessing.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2><span class="src"><a href="../glossing/perfectly_aligned_examples.html">Perfectly Aligned Examples</a></span>Examples &amp; glosses</h2>
+      <ul class="check">
+        <li>Object line and gloss line have <strong>equal hyphen counts</strong>.</li>
+        <li>Hyphen where a piece can be cut off; <strong>period</strong> where it cannot (<code>go.<span class="sc">pst</span></code>).</li>
+        <li>Object line italicised; gloss and translation are not.</li>
+        <li>Grammatical labels in <span class="sc">small caps</span>, not typed capitals.</li>
+        <li>Abbreviations from the standard list.</li>
+        <li>Built as a <strong>borderless table</strong>, one column per word &mdash; not spaces or tabs.</li>
+        <li>Table borders removed; cell margins tightened.</li>
+        <li>Translation line in &lsquo;single quotes&rsquo;.</li>
+        <li>Examples numbered, and the numbering is continuous.</li>
+        <li>Row set <strong>not to break across pages</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2><span class="src"><a href="../references/managing_references.html">Managing References</a></span>References</h2>
+      <ul class="check">
+        <li>Every item has the correct <strong>Item Type</strong> in Zotero.</li>
+        <li>Author names split into family / given fields.</li>
+        <li>Titles in sentence case, proper nouns restored.</li>
+        <li>Correct style set in Document Preferences.</li>
+        <li>Arabic names and titles romanised (DIN&nbsp;31635) <strong>in the reference list only</strong> &mdash; never in an example line.</li>
+        <li>Bibliography read line by line, not skimmed.</li>
+        <li>Final copy has citations <strong>unlinked</strong>, saved as a separate file.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2><span class="src"><a href="../pg-guides/ma_memoir_ling599.html">MA Memoir</a></span>Document &mdash; MA memoir</h2>
+      <ul class="check">
+        <li>Times New Roman 12&nbsp;pt, double-spaced throughout.</li>
+        <li>Margins: left 1.5&nbsp;in; top, right, bottom 1&nbsp;in.</li>
+        <li>Text left-justified, <em>not</em> full-justified; first line of each paragraph indented.</li>
+        <li>Section titles in CAPITALS, not bold.</li>
+        <li>Page numbers top-right. Front matter lowercase Roman; narrative Arabic numerals from 1; title page unnumbered.</li>
+        <li>Reference list single-spaced, blank line between entries, no entry split across a page.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2><span class="src"><a href="../pg-guides/phd_thesis_guide.html">Doctoral Thesis</a></span>Document &mdash; doctoral thesis</h2>
+      <ul class="check">
+        <li>Written <strong>inside the official template</strong> &mdash; Word or LaTeX. Front matter is not rebuilt by hand.</li>
+        <li>Title page carries <strong>both</strong> the English and the Arabic title.</li>
+        <li>Both abstracts present: English and <span dir="rtl" lang="ar">الخلاصة</span>.</li>
+        <li>Front matter paginated in lowercase Roman numerals.</li>
+        <li>Lists of figures, tables and abbreviations present and current.</li>
+        <li>Ethics / IRB approval obtained <strong>before</strong> data collection, and the approval is on file.</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2><span class="src">General practice</span>The last pass</h2>
+      <ul class="check">
+        <li><strong>Nothing breaks across a page</strong> &mdash; no table, no glossed example, no reference entry.</li>
+        <li>Every figure and table is numbered, captioned, and referred to in the text.</li>
+        <li>Cross-references and section numbers still point where they claim to.</li>
+        <li>Opened on a second machine to check that IPA and Arabic glyphs survive.</li>
+        <li>Read once on paper, or at 150% &mdash; misalignment is visible there and invisible on screen.</li>
+        <li>Submitted as <strong>PDF</strong> unless you were told otherwise.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <p class="close">The formatting items on this page are free &mdash; fix them once and never think about them again. The ones under <em>Language data</em> and <em>Examples &amp; glosses</em> are not: each is a claim about Arabic that can be false. Spend your attention there.</p>
+
+  <p class="foot">If this page and a guide disagree, <strong>the guide wins</strong>; tell us, so we can fix this one.</p>
+
+  <p class="back noprint"><a href="../index.html">&larr; Back to the Graduate Toolkit</a></p>
+
+</div>
+</div>
+<p class="noprint" style="color:#586771;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;margin:26px 0 0;">Last reviewed: July&nbsp;2026 &nbsp;&middot;&nbsp; Department of Linguistics, King Saud University</p>
+</body>
+</html>

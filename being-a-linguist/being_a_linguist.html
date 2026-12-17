@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What It Means to Be a Linguist</title>
+<style>
+  :root{
+    --ink:#1C1C1C; --accent:#008DC3; --accentd:#00709C; --warn:#6A0320;
+    --good:#2E7D52; --bad:#B23A48; --panel:#F4F3F1; --panelln:#E9ECEE; --soft:#586771; --aubergine:#6E3B52;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --arab:"Amiri","Scheherazade New","Geeza Pro","Noto Naskh Arabic",serif;
+    --ipa:"Charis SIL","Doulos SIL","Gentium Plus","Segoe UI",system-ui,serif;
+    /* ---- house type scale: six steps, no ad-hoc sizes ---- */
+    --t-h2:23px; --t-h3:17px; --t-lead:17px;
+    --t-body:16px;   /* ALL reading text: prose, boxes, lists (NOT tables) */
+    --t-small:14px;  /* captions, side-notes, sources, TABLES */
+    --t-label:12px;  /* uppercase labels, table heads, tags */
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#F4F3F1;color:var(--ink);font-family:var(--serif);
+       font-size:var(--t-body);line-height:1.6;}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;padding:0 0 60px;
+        box-shadow:0 0 24px rgba(0,0,0,.06);}
+  .pad{padding:0 46px;}
+  p{margin:0 0 16px;text-wrap:pretty;}
+  li{text-wrap:pretty;}
+  em{font-style:italic;}
+  /* ---- title banner ---- */
+  header{position:relative;background:var(--ink);color:#fff;padding:30px 46px 24px;border-bottom:4px solid var(--accent);}
+  .dept{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:8px;}
+  header h1{font-family:var(--sans);font-weight:800;font-size:30px;margin:0 0 8px;letter-spacing:.2px;text-wrap:balance;}
+  header .sub{font-family:var(--sans);font-size:18px;font-weight:500;opacity:.95;}
+  header .meta{font-family:var(--sans);font-size:11.5px;margin-top:18px;}
+  .lead{font-size:var(--t-lead);line-height:1.65;margin-top:24px;}
+  /* ---- headings ---- */
+  h2{font-family:var(--sans);font-weight:700;font-size:var(--t-h2);color:var(--ink);
+     margin:34px 0 0;padding-bottom:7px;border-bottom:2px solid var(--accent);text-wrap:balance;}
+  h3{font-family:var(--sans);font-weight:700;font-size:var(--t-h3);color:var(--accentd);margin:22px 0 4px;}
+  /* ---- callout boxes ---- */
+  .box{border-radius:6px;overflow:hidden;margin:18px 0;border:1px solid var(--panelln);}
+  .box .bar{font-family:var(--sans);font-weight:700;padding:8px 15px;font-size:var(--t-body);}
+  .box .body{background:#fff;padding:13px 16px;}
+  .box .body p:first-child{margin-top:0;} .box .body p:last-child{margin-bottom:0;}
+  .note .bar,.tip .bar{background:var(--panel);color:var(--accentd);border-bottom:1px solid var(--panelln);}
+  .warn{border-color:var(--warn);} .warn .bar{background:var(--warn);color:#fff;} .warn .body{background:#fff;}
+  /* aside = optional background, not an instruction -> plum, per the house palette */
+  .aside{background:transparent;border:0;border-left:3px solid var(--aubergine);border-radius:0;padding:2px 0 4px 20px;margin:18px 0;}
+  .aside .ah{display:inline-block;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.08em;
+             text-transform:uppercase;background:var(--aubergine);color:#fff;
+             padding:3px 11px 4px;border-radius:3px;margin:0 0 9px;}
+  .aside p{margin:10px 0 0;font-size:var(--t-body);} .aside p:first-of-type{margin-top:0;} .aside p:last-child{margin-bottom:0;}
+  /* ---- opening panel ---- */
+  .start{border:0;border-left:3px solid var(--accent);border-radius:0;
+         background:transparent;padding:2px 0 4px 20px;margin:20px 0 4px;}
+  .start .h{display:inline-block;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.08em;
+            text-transform:uppercase;background:var(--accentd);color:#fff;
+            padding:3px 11px 4px;border-radius:3px;margin-bottom:9px;}
+  .start ol{margin:0;padding-left:20px;line-height:1.6;}
+  .start li{margin:4px 0;}
+  .box .bar .tag{font-size:var(--t-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+                 margin-right:9px;opacity:.72;}
+  /* ---- the claims table ---- */
+  table.claims{border-collapse:collapse;width:100%;font-size:var(--t-small);line-height:1.5;margin:14px 0 18px;}
+  table.claims th{font-family:var(--sans);font-size:var(--t-label);text-transform:uppercase;letter-spacing:.05em;
+    text-align:left;background:var(--ink);color:#fff;padding:7px 11px;}
+  table.claims td{border-bottom:1px solid var(--panelln);padding:8px 11px;vertical-align:top;}
+  table.claims .f{font-family:var(--ipa);font-weight:700;white-space:nowrap;}
+  .says{color:var(--soft);}
+  /* ---- two kinds of rule ---- */
+  table.kinds{border-collapse:collapse;width:100%;font-size:var(--t-small);line-height:1.5;margin:14px 0 18px;}
+  table.kinds th{font-family:var(--sans);font-size:var(--t-label);text-transform:uppercase;letter-spacing:.05em;
+    text-align:left;background:var(--ink);color:#fff;padding:7px 11px;}
+  table.kinds td{border-bottom:1px solid var(--panelln);padding:8px 11px;vertical-align:top;}
+  table.kinds td:first-child{font-weight:700;white-space:nowrap;}
+  .wrong{color:var(--bad);font-weight:700;}
+  .right{color:var(--good);font-weight:700;}
+  .ip{font-family:var(--ipa);}
+  .ar{font-family:var(--arab);font-size:1.15em;}
+  .sc{font-variant:small-caps;text-transform:lowercase;letter-spacing:.3px;}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#E9ECEE;
+       padding:1px 5px;border-radius:4px;}
+  ul.tight{margin:10px 0 16px;padding-left:22px;} ul.tight li{margin:7px 0;}
+  .scrollx{overflow-x:auto;}
+  .small{font-size:var(--t-small);color:var(--soft);}
+  .src{color:var(--soft);font-size:var(--t-small);border-top:2px solid var(--accent);
+       margin-top:30px;padding-top:12px;}
+  .src a{color:var(--accentd);}
+  a{color:var(--accentd);}
+  .back{font-family:var(--sans);font-size:var(--t-small);font-weight:600;display:inline-block;margin-top:26px;}
+  /* ---- closing line ---- */
+  .close{font-size:var(--t-lead);line-height:1.65;border-left:3px solid var(--accent);
+         padding:2px 0 4px 20px;margin:26px 0 0;}
+  /* ---- mobile ---- */
+  @media (max-width:600px){
+    body{-webkit-text-size-adjust:100%;}
+    .pad{padding:0 16px;}
+    header{padding:22px 16px 18px;}
+    header h1{font-size:24px;line-height:1.15;}
+    header .sub{font-size:15.5px;}
+    h2{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="dept">KSU &middot; Department of Linguistics</div>
+  <h1>What It Means to Be a Linguist</h1>
+  <div class="sub">Why the small marks are not small &mdash; and why the record of these dialects is in your hands</div>
+  <div class="meta"><a href="../index.html" style="color:#fff;text-decoration:none;opacity:.55;">&larr; Back to the Graduate Toolkit</a></div>
+</header>
+
+<div class="pad">
+
+  <p class="lead">To the untrained eye, the difference between transcribing an article as <em class="ip">al-</em> or <em class="ip">l-</em> might seem like a mere formatting choice. It is easy to dismiss our reliance on precise interlinear glossing, the exact alignment of nodes in a syntactic tree, and strict punctuation as cosmetic &mdash; the fussiness of an overly neat discipline.</p>
+
+  <p class="lead" style="margin-top:14px;">It is not, and this page is why: <strong>in linguistics, the notation is not the packaging around the finding. The notation <em>is</em> the finding.</strong> Once you see that, the conventions stop looking like fussiness and start looking like what they are &mdash; the craft.</p>
+
+  <div class="start">
+    <div class="h">In short</div>
+    <ol>
+      <li>Some of our rules really are arbitrary. We will tell you which ones.</li>
+      <li>The rest are not rules about neatness. <strong>They are claims about a language</strong>, and a wrong mark makes a false claim.</li>
+      <li>For the varieties spoken around you, <strong>you may be the only person who ever writes them down.</strong> That is the whole argument.</li>
+    </ol>
+  </div>
+
+  <!-- ========== 1 ========== -->
+  <h2 id="s1">1&nbsp;&nbsp;Two kinds of rule, and we will not pretend they are the same</h2>
+
+  <p>Guidelines tend to arrive in a single stern voice &mdash; the margin width and the morpheme boundary announced with equal gravity, as though they mattered equally. They do not, and pretending otherwise is what makes the whole set feel arbitrary. So, plainly:</p>
+
+  <div class="scrollx">
+  <table class="kinds">
+    <tr><th style="width:26%">Kind of rule</th><th style="width:37%">Examples</th><th>Why follow it</th></tr>
+    <tr>
+      <td>Arbitrary convention</td>
+      <td>Margins, font, title-page layout, the Deanship template, where the page number sits</td>
+      <td><strong>Because it is free.</strong> Uniformity costs you nothing now and spares you the work of undoing it later. <span class="says">(Nobody has ever lost a publication over which corner the page number sits in.)</span></td>
+    </tr>
+    <tr>
+      <td>A claim about the language</td>
+      <td>A hyphen vs. a period in a gloss. <span class="ip">j</span> vs. <span class="ip">y</span>. <span class="ip">q</span> vs. <span class="ip">ɡ</span>. An <span class="ip">a</span> in <span class="ip">al-</span>. A long mark <span class="ip">ː</span> vs. a colon.</td>
+      <td><strong>Because it can be false.</strong> These marks are not decoration on your data. They <em>are</em> your data. Change the mark and you have said something different &mdash; and possibly something untrue.</td>
+    </tr>
+  </table>
+  </div>
+
+  <p>Almost everything students call cosmetic is in the second row. Here is the proof.</p>
+
+  <!-- ========== 2 ========== -->
+  <h2 id="s2">2&nbsp;&nbsp;Every mark is a sentence you are saying out loud</h2>
+
+  <p>Read this table slowly. In each row, a <em>single mark</em> is all that separates two different claims about Arabic. One of them is wrong.</p>
+
+  <div class="scrollx">
+  <table class="claims">
+    <tr><th style="width:30%">The mark</th><th>What you are actually asserting</th></tr>
+
+    <tr>
+      <td><span class="f">kitaːb-<span class="sc">pl</span></span> &nbsp;vs.&nbsp; <span class="f">kutub.<span class="sc">pl</span></span></td>
+      <td>The <strong>hyphen</strong> says: <em>there is a piece of this word you can cut off, and it means &lsquo;plural&rsquo;.</em> The <strong>period</strong> says: <em>there is no such piece &mdash; the plural is built into the shape of the stem.</em> Sound plural and broken plural are not a typographic difference. They are a difference in Arabic morphology, and the mark is where you state which one you found. <span class="says">(Leipzig Glossing Rules 1 &amp; 4.)</span></td>
+    </tr>
+
+    <tr>
+      <td><span class="f">bayt</span> &nbsp;vs.&nbsp; <span class="f">bajt</span></td>
+      <td>In the IPA, <span class="ip">y</span> is a <em>front rounded vowel</em> &mdash; the vowel of French <em>tu</em>. Arabic does not have it. So <span class="ip">bayt</span> does not mean &ldquo;<span class="ip">bajt</span>, spelled casually.&rdquo; It reports a sound your speaker did not make.</td>
+    </tr>
+
+    <tr>
+      <td><span class="f">ɡʊlt</span> &nbsp;vs.&nbsp; <span class="f">qʊlt</span></td>
+      <td>Your speaker said <span class="ip">[ɡ]</span>. Writing <span class="ip">q</span> because <span class="ar">ق</span> is the letter in the spelling attributes to a whole speech community a sound it does not use. This is the single most common way a Saudi dialect gets misdescribed &mdash; by a Saudi.</td>
+    </tr>
+
+    <tr>
+      <td><span class="f">ħafiðˤtu r-raqm</span> &nbsp;vs.&nbsp; <span class="f">ħafiðˤtu <span class="wrong">a</span>r-raqm</span></td>
+      <td>That one small <span class="ip">a</span> asserts that a vowel was pronounced. In connected speech it was not. You have added a segment to someone&rsquo;s utterance.</td>
+    </tr>
+
+    <tr>
+      <td><span class="f">aː</span> &nbsp;vs.&nbsp; <span class="f">a:</span></td>
+      <td>These are two different Unicode characters. The colon is punctuation. Your reader may not see the difference &mdash; but a search will, a sort will, and a font will. Data nobody can find again is data nobody can check.</td>
+    </tr>
+  </table>
+  </div>
+
+  <div class="box tip">
+    <div class="bar"><span class="tag">The point</span>A shifted morpheme boundary is not a typo. It is a false claim.</div>
+    <div class="body">
+      <p>And the two kinds of claim fail differently. A missing diacritic misreports the <strong>data</strong> &mdash; it says a speaker made a sound they did not make. A misplaced hyphen misstates the <strong>analysis</strong> &mdash; it says a word has a part that it does not have. Neither is a slip of the pen. Both are assertions, and both can be wrong.</p>
+      <p style="margin-bottom:0;">A false claim <em>about a language</em>, moreover, made in public, under your name, in a document that will outlive the argument you wrote it for. Nobody minds you being wrong &mdash; being wrong is most of research, and a wrong claim honestly made is how a field moves. What the conventions protect you from is being wrong <em>by accident</em>, in a way you never noticed you were claiming anything at all.</p>
+    </div>
+  </div>
+
+  <!-- ========== 3 ========== -->
+  <h2 id="s3">3&nbsp;&nbsp;And here is the part that should make you sit up</h2>
+
+  <p>A linguist is not an authority on <em>language</em>. That is the first thing you were taught, and it is true: we describe, we do not legislate. Nobody here will tell a speaker they are speaking wrongly.</p>
+
+  <p>But on <strong>these varieties</strong> &mdash; Najdi, Hijazi, Qassimi, Ḥarbi, the Arabic actually spoken in the streets and homes around this campus &mdash; <strong>you are the authority.</strong> Not by appointment. By arithmetic.</p>
+
+  <p>Think about who else is going to do this. Bruce Ingham&rsquo;s <em>Najdi Arabic: Central Arabian</em> came out in <strong>1994</strong> and is still the standard reference. A publicly available corpus of Najdi Arabic appeared only in <strong>2024</strong> &mdash; and its authors still had to introduce the dialect, in the title, as &ldquo;underrepresented.&rdquo; Thirty years, one book, and a language spoken by millions of people, half of whom are your neighbours.</p>
+
+  <div class="box warn">
+    <div class="bar"><span class="tag">Read this twice</span>There is no one downstream to correct you</div>
+    <div class="body">
+      <p>If a syntactician at a large European university mistranscribes an English vowel, forty people will notice by Friday. If <em>you</em> write <span class="ip">q</span> where your grandmother said <span class="ip">[ɡ]</span>, that error may sit in the record unchallenged for a generation &mdash; because for that variety, in that year, <strong>your thesis may simply be the record.</strong></p>
+      <p style="margin-bottom:0;">The next scholar will not have your recording. They will not have your ear, your family, or your intuitions. They will have your transcription, and nothing else. Everything they conclude will rest on the marks you chose to put down. That is not a burden we are inventing to make you careful. It is just true, and it is the most interesting thing about working here.</p>
+    </div>
+  </div>
+
+  <p>So the precision is not vanity, and it is not obedience. It is <strong>the only form of respect a describer can pay to the people described.</strong> Their language passes through your hands on its way into the permanent record. Handle it the way you would want yours handled.</p>
+
+  <!-- ========== 4 ========== -->
+  <h2 id="s4">4&nbsp;&nbsp;These are not KSU&rsquo;s rules. They are the field&rsquo;s.</h2>
+
+  <p>It is worth knowing that none of this was invented here, and that the same expectations will meet you at every serious venue you ever submit to.</p>
+
+  <ul class="tight">
+    <li>The hyphen-and-period logic is the <strong>Leipzig Glossing Rules</strong> (Comrie, Haspelmath &amp; Bickel) &mdash; the shared convention of the entire discipline, precisely so that a linguist who does not know your language can still read your example and check your claim.</li>
+    <li>The symbols are the <strong>IPA</strong>, maintained by the International Phonetic Association since 1886. It exists so that a transcription made in Riyadh can be read in Tokyo exactly as it was intended.</li>
+    <li>And in 2018 the field published a formal position statement on <strong>reproducibility, data citation and attribution</strong> (Berez-Kroeker et al., <em>Linguistics</em> 56/1), followed by the <strong>Austin Principles of Data Citation in Linguistics</strong>. The argument there is exactly the argument on this page: linguistic claims are only as good as the data they rest on, and data that cannot be located, read and re-checked cannot support anything.</li>
+  </ul>
+
+  <p>When a journal sends work back over a gloss, it is not being fastidious. It is doing the one thing that keeps a descriptive science honest: insisting that the reader be able to check you.</p>
+
+  <div class="aside">
+    <div class="ah">If you take one idea away</div>
+    <p>Careful notation is not what you do <em>after</em> the thinking, to make it presentable. It is <strong>where the thinking becomes checkable</strong> &mdash; and a claim nobody can check is not a finding, it is an opinion. Every hyphen you place is you saying: <em>here is exactly what I found; come and test me.</em></p>
+    <p>That is not a small thing to be able to say. Very few people ever earn the right to.</p>
+  </div>
+
+  <!-- ========== 5 ========== -->
+  <h2 id="s5">5&nbsp;&nbsp;What we are actually asking of you</h2>
+
+  <p>Nothing heroic, and nothing you cannot learn in an afternoon. The guides in this toolkit exist so that the mechanical part &mdash; typing <span class="ip">ʃ</span>, aligning a gloss, keeping a bibliography &mdash; costs you almost nothing, and your attention stays where it belongs: on the language.</p>
+
+  <ul class="tight">
+    <li><strong>Follow the arbitrary rules without thinking about them.</strong> They are free. Spend nothing on them.</li>
+    <li><strong>Think hard about the ones that are claims.</strong> Before you commit a mark &mdash; a symbol, a hyphen, a node, a bracket &mdash; ask: <em>am I recording what my data gave me, or what I expected it to give me?</em> The spelling expects one sound; the dictionary expects one segmentation; your theory expects one structure. Each of them will hand you an answer before you have looked. That single question &mdash; <em>did I check, or did I assume?</em> &mdash; will catch most of the errors in most theses.</li>
+    <li><strong>When you cannot tell, say so.</strong> An honest broad transcription with a note beats a confident invented one, every time. Uncertainty admitted is scholarship. Uncertainty hidden is not.</li>
+    <li><strong>Ask.</strong> Nobody expects a syntactician to be sure about a vowel quality. There are phoneticians two doors away and that is a five-minute conversation. It is what colleagues are for.</li>
+  </ul>
+
+  <p class="close">Be precise not because we are watching, but because <strong>nobody else is</strong> &mdash; and these languages deserve a record made by someone who loved them enough to get the details right.</p>
+
+  <p class="small" style="margin-top:22px;"><strong>Where this becomes practice.</strong> The two pages that turn this argument into keystrokes are <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode</a> (which symbol, and how to type it) and <a href="../glossing/perfectly_aligned_examples.html">Perfectly Aligned Examples</a> (where the hyphen goes, and why). Try them on three utterances of your own variety before you try them on your data.</p>
+
+  <p class="src">
+    <strong>Sources.</strong>
+    Comrie, B., Haspelmath, M. &amp; Bickel, B. <a href="https://www.eva.mpg.de/lingua/resources/glossing-rules.php" target="_blank" rel="noopener"><em>The Leipzig Glossing Rules</em></a> (Max Planck Institute for Evolutionary Anthropology &amp; University of Leipzig) &middot;
+    International Phonetic Association, <a href="https://www.internationalphoneticassociation.org/" target="_blank" rel="noopener"><em>Handbook of the IPA</em></a> (Cambridge University Press, 1999) &middot;
+    Berez-Kroeker, A. L., Gawne, L., Kung, S., Kelly, B. F., Heston, T., Holton, G., Pulsifer, P., Beaver, D., Chelliah, S., Dubinsky, S., Meier, R., Thieberger, N., Rice, K. &amp; Woodbury, A. (2018). <a href="https://www.degruyter.com/view/journals/ling/56/1/article-p1.xml" target="_blank" rel="noopener">&lsquo;Reproducible research in linguistics: A position statement on data citation and attribution in our field&rsquo;</a>, <em>Linguistics</em> 56(1), 1&ndash;17 &middot;
+    <a href="https://site.uit.no/linguisticsdatacitation/austinprinciples/" target="_blank" rel="noopener"><em>The Austin Principles of Data Citation in Linguistics</em></a> (Research Data Alliance, Linguistics Data Interest Group) &middot;
+    Ingham, B. (1994). <a href="https://benjamins.com/catalog/loall.1" target="_blank" rel="noopener"><em>Najdi Arabic: Central Arabian</em></a> (John Benjamins) &middot;
+    <a href="https://link.springer.com/article/10.1007/s10579-024-09749-5" target="_blank" rel="noopener">&lsquo;The Najdi Arabic Corpus: a new corpus for an underrepresented Arabic dialect&rsquo;</a>, <em>Language Resources and Evaluation</em> (2024)
+  </p>
+
+  <p class="back"><a href="../index.html">&larr; Back to the Graduate Toolkit</a></p>
+
+</div>
+</div>
+<p style="color:#586771;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;margin:26px 0 0;">Last reviewed: July&nbsp;2026 &nbsp;&middot;&nbsp; Department of Linguistics, King Saud University</p>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics and Sound — the free toolkit</title>
+<style>
+  :root{
+    --ink:#1C1C1C; --accent:#008DC3; --accentd:#00709C; --warn:#6A0320;
+    --good:#2E7D52; --bad:#B23A48; --panel:#F4F3F1; --panelln:#E9ECEE; --soft:#586771; --aubergine:#6E3B52;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    /* ---- house type scale: six steps, no ad-hoc sizes ---- */
+    --t-h2:23px; --t-h3:17px; --t-lead:17px;
+    --t-body:16px;   /* ALL reading text: prose, boxes, lists (NOT tables) */
+    --t-small:14px;  /* captions, side-notes, sources, TABLES */
+    --t-label:12px;  /* uppercase labels, table heads, tags */
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#F4F3F1;color:var(--ink);font-family:var(--serif);
+       font-size:var(--t-body);line-height:1.6;}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;padding:0 0 60px;
+        box-shadow:0 0 24px rgba(0,0,0,.06);}
+  .pad{padding:0 46px;}
+  p{margin:0 0 16px;text-wrap:pretty;}
+  li{text-wrap:pretty;}
+  /* ---- title banner ---- */
+  header{position:relative;background:var(--ink);color:#fff;padding:30px 46px 24px;border-bottom:4px solid var(--accent);}
+  .dept{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:8px;}
+  header h1{font-family:var(--sans);font-weight:800;font-size:30px;margin:0 0 8px;letter-spacing:.2px;text-wrap:balance;}
+  header .sub{font-family:var(--sans);font-size:18px;font-weight:500;opacity:.95;}
+  .lead{font-size:var(--t-lead);margin-top:24px;}
+  /* ---- headings ---- */
+  h2{font-family:var(--sans);font-weight:700;font-size:var(--t-h2);color:var(--ink);
+     margin:34px 0 0;padding-bottom:7px;border-bottom:2px solid var(--accent);text-wrap:balance;}
+  h3{font-family:var(--sans);font-weight:700;font-size:var(--t-h3);color:var(--accentd);margin:22px 0 4px;}
+  /* ---- callout boxes ---- */
+  .box{border-radius:5px;overflow:hidden;margin:18px 0;border:1px solid var(--panelln);}
+  .box .bar{font-family:var(--sans);font-weight:700;padding:7px 14px;font-size:var(--t-body);}
+  .box .body{background:#fff;padding:12px 16px;}
+  .box .body p:first-child{margin-top:0;} .box .body p:last-child{margin-bottom:0;}
+  .warn .bar{background:var(--warn);color:#fff;} .warn{border-color:var(--warn);}
+  .warn .body{background:#fff;}
+  .note .bar,.tip .bar{background:var(--panel);color:var(--accentd);border-bottom:1px solid var(--panelln);}
+  .cs{border:0;border-left:3px solid var(--aubergine);border-radius:0;background:transparent;}
+  .cs .bar{background:transparent;color:#1C1C1C;padding:12px 16px 0;font-size:var(--t-small);font-weight:700;}
+  .cs .body{background:#F4F3F1;}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#E9ECEE;
+       padding:1px 5px;border-radius:4px;}
+  /* ---- resource cards ---- */
+  .res{border:1px solid var(--panelln);border-radius:7px;padding:15px 18px;margin:12px 0;background:#fff;}
+  .res .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .res h4{font-family:var(--sans);font-weight:700;font-size:var(--t-h3);margin:0;color:var(--ink);}
+  .res .who{font-size:var(--t-small);color:var(--soft);margin:2px 0 8px;}
+  .res p{margin:0 0 8px;}
+  .res .link{font-family:var(--sans);font-size:var(--t-small);font-weight:600;}
+  .pill{font-family:var(--sans);font-size:var(--t-label);font-weight:700;letter-spacing:.07em;
+        text-transform:uppercase;border-radius:20px;padding:3px 10px;white-space:nowrap;flex-shrink:0;}
+  .free{background:#EAF5EF;color:var(--good);border:1px solid #bfdfcd;}
+  .paid{background:#F6E8EC;color:var(--warn);border:1px solid #E9C9D2;}
+  /* ---- which-do-i-need table ---- */
+  table.styles{border-collapse:collapse;font-size:var(--t-small);margin:6px 0 14px;width:100%;line-height:1.5}
+  table.styles th{font-family:var(--sans);font-size:var(--t-label);text-transform:uppercase;letter-spacing:.05em;
+       text-align:left;background:var(--ink);color:#fff;padding:8px 12px;vertical-align:bottom;}
+  table.styles td{border-bottom:1px solid var(--panelln);padding:8px 12px;vertical-align:top;}
+  table.styles td:first-child{font-weight:700;white-space:nowrap;}
+  ol.steps{padding-left:26px;} ol.steps>li{margin:12px 0;padding-left:6px;}
+  ol.steps>li::marker{font-family:var(--sans);font-weight:700;color:var(--accentd);}
+  ul.tight{margin:6px 0;padding-left:22px;} ul.tight li{margin:5px 0;}
+  .src{color:var(--soft);font-size:var(--t-small);border-top:2px solid var(--accent);
+       margin-top:30px;padding-top:12px;}
+  .src a{color:var(--accentd);}
+  a{color:var(--accentd);}
+  .back{font-family:var(--sans);font-size:var(--t-small);font-weight:600;display:inline-block;margin-top:26px;}
+  /* ---- mobile ---- */
+  @media (max-width:600px){
+    body{-webkit-text-size-adjust:100%;}
+    .pad{padding:0 16px;}
+    header{padding:22px 16px 18px;}
+    .dept{position:static;margin-bottom:10px;}
+    header h1{font-size:24px;line-height:1.15;}
+    header .sub{font-size:15.5px;}
+    h2{font-size:20px;}
+    table.styles{font-size:var(--t-small);}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="dept">KSU &middot; Department of Linguistics</div>
+  <h1>Statistics &amp; Sound</h1>
+  <div class="sub">JASP, R, Praat, Audacity, PsychoPy &mdash; which to learn, and where</div>
+</header>
+
+<div class="pad">
+
+  <p class="lead">Sooner or later you will need to count something, test something, measure a sound, or run an experiment. That means <strong>JASP</strong>, <strong>R</strong> or <strong>PSPP</strong> (statistics), <strong>Audacity</strong> and <strong>Praat</strong> (sound), and <strong>PsychoPy</strong> (experiments). Every one of them is free. This page tells you which to open first, and what the learning materials cost.</p>
+
+  <h2>Which one do I need?</h2>
+
+  <table class="styles">
+    <tr><th style="width:20%">Tool</th><th>Use it when…</th><th style="width:26%">Typical for</th></tr>
+    <tr>
+      <td>JASP</td>
+      <td>you have numbers to test and you do not write code. Point-and-click, but every click runs a real R routine underneath, so the output is publishable</td>
+      <td>your first analysis; coursework; MA projects</td>
+    </tr>
+    <tr>
+      <td>R</td>
+      <td>you have outgrown JASP — you need a model it doesn't offer (mixed-effects models above all), or you need the cleaning and the analysis to be reproducible from a script</td>
+      <td>PhD work, publication, large or messy datasets</td>
+    </tr>
+    <tr>
+      <td>PSPP</td>
+      <td>you need <em>SPSS</em> specifically — a supervisor teaches in it, a textbook follows it, or you have inherited <code>.sav</code> files or SPSS syntax</td>
+      <td>following an SPSS course or textbook</td>
+    </tr>
+    <tr>
+      <td>Audacity</td>
+      <td>you have raw recordings to <em>tidy</em> — trim the silence, split one long file into items, cut background noise, convert a format. It prepares sound; it does not measure it</td>
+      <td>the first hour after fieldwork</td>
+    </tr>
+    <tr>
+      <td>Praat</td>
+      <td>your data is sound and you need <em>numbers</em> out of it — segment, label, and measure formants, pitch, duration, intensity</td>
+      <td>phonetics, phonology, dialect fieldwork</td>
+    </tr>
+    <tr>
+      <td>PsychoPy</td>
+      <td>you are <em>running</em> an experiment — showing stimuli in a controlled order and collecting responses and reaction times</td>
+      <td>psycholinguistics; any timed task</td>
+    </tr>
+  </table>
+
+  <div class="box note">
+    <div class="bar">These are a pipeline, not a menu</div>
+    <div class="body">
+      <p>Most sound projects use three of them in order: <strong>Audacity</strong> to tidy the recordings &rarr; <strong>Praat</strong> to measure them &rarr; <strong>JASP</strong> or <strong>R</strong> to test what the measurements show. If you are running an experiment, <strong>PsychoPy</strong> comes first and produces the data the rest of the chain works on.</p>
+      <p style="margin-bottom:0;"><strong>One warning.</strong> Audacity is not a small Praat. It edits sound; it does not analyse it. Measurements taken from Audacity&rsquo;s display are not phonetic data, and work that reports them will be sent back. Tidy in Audacity, measure in Praat.</p>
+    </div>
+  </div>
+
+  <div class="box note">
+    <div class="bar">Start with JASP. Do not start with R.</div>
+    <div class="body">
+      <p>If you have never done statistics before, learning the <em>statistics</em> and learning to <em>code</em> at the same time are two hard things, and most people bounce off. JASP lets you learn the statistics first, with the coding removed. Move to R when a real limitation pushes you there — and by then you will know what you are asking R to do.</p>
+    </div>
+  </div>
+
+  <h2>JASP</h2>
+
+  <p>Free, open-source, and built on R by a team at the University of Amsterdam. Its output is APA-style, and every frequentist test has a Bayesian counterpart sitting directly beneath it in the menu — which matters, because most student datasets are small.</p>
+
+  <div class="res">
+    <div class="top">
+      <h4>JASP itself</h4>
+      <span class="pill free">Free</span>
+    </div>
+    <div class="who">JASP Team — University of Amsterdam · Windows, Mac, Linux</div>
+    <p>Download and install with default settings. Nothing else to configure.</p>
+    <div class="link"><a href="https://jasp-stats.org/download/" target="_blank" rel="noopener">jasp-stats.org/download →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>A Crash Course in JASP</h4>
+      <span class="pill free">Department guide</span>
+    </div>
+    <div class="who">Department of Linguistics — worked example: English–Arabic simultaneous interpreting, speech rate</div>
+    <p>Our own guide: one dataset taken from a raw Excel sheet all the way to a one-way ANOVA, post-hoc tests, and a publication-ready plot. It also covers the things textbooks skip — how to clean a spreadsheet into a shape JASP will accept, a decision tree for picking the right test, a troubleshooting table, and an honest section on p-hacking and on when your design does <em>not</em> support the claim you want to make. <strong>Read this alongside the textbook below, not instead of it.</strong></p>
+    <div class="link"><a href="../jasp/JASP_Crash_Course.pdf" target="_blank">Open the crash course (PDF) →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>Learning Statistics with JASP</h4>
+      <span class="pill free">Free</span>
+    </div>
+    <div class="who">Danielle Navarro, David Foxcroft &amp; Thomas Faulkenberry — CC BY-SA</div>
+    <p>The standard introduction, and the one to learn the actual statistics from: what a p-value means, what a test assumes, why an ANOVA works. Written for beginners in psychology and neighbouring fields. Free PDF.</p>
+    <div class="link"><a href="https://learnstatswithjasp.com" target="_blank" rel="noopener">learnstatswithjasp.com →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>Statistical Analysis in JASP: A Guide for Students</h4>
+      <span class="pill free">Free</span>
+    </div>
+    <div class="who">JASP Team — updated annually</div>
+    <p>The official click-by-click reference: which menu, which box, which output. Useful next to the machine when you have forgotten where a test lives. Thinner on the underlying statistics than Navarro et al.</p>
+    <div class="link"><a href="https://jasp-stats.org/jasp-materials/" target="_blank" rel="noopener">jasp-stats.org/jasp-materials →</a></div>
+  </div>
+
+  <h2>R</h2>
+
+  <p>You do not need R on day one. You will need it when JASP runs out — most often when your data has repeated measures from the same speaker and you need a mixed-effects model, which is now the expected analysis in most linguistics journals.</p>
+
+  <h3>Step 1 — install it (free, ten minutes)</h3>
+
+  <p>R is the engine; RStudio is the window you actually work in. Install R <em>first</em>, then RStudio — RStudio will find R on its own.</p>
+
+  <ol class="steps">
+    <li>Download and install R from <a href="https://cran.r-project.org/" target="_blank" rel="noopener">CRAN</a>.</li>
+    <li>Download and install <a href="https://posit.co/downloads" target="_blank" rel="noopener">RStudio Desktop</a> (the free open-source edition).</li>
+    <li>Open RStudio, not R. You should never need to open R directly again.</li>
+  </ol>
+
+  <h3>Step 2 — learn it</h3>
+
+  <p>Start with the free option. Only buy a book if you find you need more.</p>
+
+  <div class="res">
+    <div class="top">
+      <h4>Introduction to Statistics</h4>
+      <span class="pill free">Free</span>
+    </div>
+    <div class="who">Shravan Vasishth — University of Potsdam course materials</div>
+    <p>A full frequentist statistics course for linguistics students, from the ground up and without heavy mathematics: t-tests, linear models, and linear mixed models. Slides, exercises and data, all openly available. <strong>Start here</strong> if you have no budget and no background.</p>
+    <div class="link"><a href="https://vasishth.github.io/IntroductionStatistics/" target="_blank" rel="noopener">vasishth.github.io/IntroductionStatistics →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>R for Data Science (2nd edition)</h4>
+      <span class="pill free">Free</span>
+    </div>
+    <div class="who">Hadley Wickham, Mine Çetinkaya-Rundel &amp; Garrett Grolemund — free web edition</div>
+    <p><strong>Not a statistics book</strong> — it contains no tests and no regression. What it teaches is everything that comes <em>before</em> the statistics: reading messy files into R, reshaping them into one-row-per-observation, cleaning inconsistent labels, and plotting. That is where most of the work in a real project actually goes, and it is the part JASP cannot do for you. Read it <em>alongside</em> a statistics book, not instead of one.</p>
+    <div class="link"><a href="https://r4ds.hadley.nz/" target="_blank" rel="noopener">r4ds.hadley.nz →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>Statistics for Linguists: An Introduction Using R</h4>
+      <span class="pill paid">Paid</span>
+    </div>
+    <div class="who">Bodo Winter (2019/2020), Routledge</div>
+    <p>The gentlest and best-written entry point for a linguist who has never coded. Builds from simple linear models up to mixed models, staying on the concepts and skipping the mathematics. If you can get hold of one R book, this is the one.</p>
+    <div class="link"><a href="https://www.routledge.com/Statistics-for-Linguists-An-Introduction-Using-R/Winter/p/book/9781138056091" target="_blank" rel="noopener">Publisher page →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>How to do Linguistics with R</h4>
+      <span class="pill paid">Paid</span>
+    </div>
+    <div class="who">Natalia Levshina (2015), John Benjamins</div>
+    <p>Broader and more corpus-facing than Winter: regression and ANOVA, but also random forests, collostructional measures, and vector space models. Useful if your work is corpus-based. Exercises and answer keys are free on the <a href="https://benjamins.com/sites/z.195" target="_blank" rel="noopener">companion site</a>.</p>
+    <div class="link"><a href="https://benjamins.com/catalog/z.195" target="_blank" rel="noopener">Publisher page →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>Regression Modeling for Linguistic Data</h4>
+      <span class="pill paid">Paid</span>
+    </div>
+    <div class="who">Morgan Sonderegger (2023), MIT Press</div>
+    <p>The serious treatment of mixed-effects models — the method most linguistics journals now expect. This is a second book, not a first one. The code and datasets are free on <a href="https://osf.io/pnumg/" target="_blank" rel="noopener">OSF</a> and <a href="https://github.com/msonderegger/rmld-v1.1" target="_blank" rel="noopener">GitHub</a> even if you don't own the book.</p>
+    <div class="link"><a href="https://mitpress.mit.edu/9780262045483/regression-modeling-for-linguistic-data/" target="_blank" rel="noopener">Publisher page →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>Introduction to Bayesian Data Analysis for Cognitive Science</h4>
+      <span class="pill free">Free online</span>
+    </div>
+    <div class="who">Bruno Nicenboim, Daniel Schad &amp; Shravan Vasishth — free web edition; print from Routledge</div>
+    <p>Bayesian analysis with <code>brms</code> and Stan, aimed squarely at psycholinguistics. Increasingly the expected approach in experimental work — but this is not a beginner's first book. Come here after you are comfortable with regression.</p>
+    <div class="link"><a href="https://bruno.nicenboim.me/bayescogsci/" target="_blank" rel="noopener">Read free online →</a></div>
+  </div>
+
+  <div class="box warn">
+    <div class="bar">Before you buy anything</div>
+    <div class="body">
+      <p>Three of the books above are paywalled. KSU's library may already subscribe to Routledge/Taylor &amp; Francis, John Benjamins or MIT Press — check before you pay.</p>
+    </div>
+  </div>
+
+  <h2>PSPP — if you need SPSS</h2>
+
+  <p>KSU does <strong>not</strong> license SPSS to students. If a course, a supervisor or a textbook expects SPSS — and many linguistics statistics textbooks still do, Field's <em>Discovering Statistics</em> above all — PSPP is how you follow along without paying for it.</p>
+
+  <div class="res">
+    <div class="top">
+      <h4>GNU PSPP</h4>
+      <span class="pill free">Free · on the KSU software library</span>
+    </div>
+    <div class="who">Free Software Foundation · GPL v3 · Windows, Mac, Linux</div>
+    <p>A free replacement for SPSS that deliberately looks and behaves like it — the same data/variable sheets, the same syntax commands. It opens SPSS <code>.sav</code> files, and it has no licence expiry and no limit on cases or variables. Covers descriptives, t-tests, ANOVA, linear and logistic regression, factor and cluster analysis, reliability, and non-parametric tests.</p>
+    <div class="link"><a href="https://www.gnu.org/software/pspp/" target="_blank" rel="noopener">gnu.org/software/pspp →</a> &nbsp;·&nbsp; <a href="https://etc.ksu.edu.sa/ar/node/3036" target="_blank" rel="noopener">KSU download page →</a></div>
+  </div>
+
+  <div class="box warn">
+    <div class="bar">Choose PSPP for compatibility, not for capability</div>
+    <div class="body">
+      <p>PSPP exists to be <em>SPSS</em>, and it inherits SPSS's limits. It offers no Bayesian tests and no mixed-effects models — which are precisely the two things a small linguistics dataset most often needs. If you are choosing freely, choose JASP: it is equally free, equally point-and-click, and it does more. Come to PSPP because something external requires SPSS, not because you are picking your first statistics program.</p>
+    </div>
+  </div>
+
+  <h2>Audacity</h2>
+
+  <p>The first thing that happens to a recording. Audacity trims it, splits it, converts it, and takes the hum out of it &mdash; so that what reaches Praat is clean, correctly named, and in one piece per item. It is free, open-source, and runs on everything.</p>
+
+  <div class="res">
+    <div class="top">
+      <h4>Audacity</h4>
+      <span class="pill free">Free &middot; open-source</span>
+    </div>
+    <div class="who">Audacity Team</div>
+    <p>Download it here. The built-in <strong>Help &rarr; Manual</strong> is the reference; for our purposes you need only a handful of things &mdash; import, trim, split into labelled files, normalise, and export as WAV. An hour with it will save you a week of confusion later.</p>
+    <div class="link"><a href="https://www.audacityteam.org" target="_blank" rel="noopener">audacityteam.org &rarr;</a></div>
+  </div>
+
+  <div class="box note">
+    <div class="bar">Keep the original. Always.</div>
+    <div class="body">
+      <p>Edit a <em>copy</em>, never the file that came off the recorder, and export to <strong>WAV</strong> rather than MP3 &mdash; MP3 throws away exactly the acoustic detail you are about to measure, and it cannot be recovered. The untouched original is your evidence; if a measurement is ever questioned, it is what you go back to.</p>
+    </div>
+  </div>
+
+  <h2>Praat</h2>
+
+  <p>Praat is free, and so is everything you need to learn it. There is no reason to spend money here.</p>
+
+  <div class="res">
+    <div class="top">
+      <h4>Praat itself</h4>
+      <span class="pill free">Free</span>
+    </div>
+    <div class="who">Paul Boersma &amp; David Weenink — University of Amsterdam</div>
+    <p>Download the program here. The built-in manual (under <strong>Help</strong> in the program) is the authoritative reference and is always the newest version — search it there rather than reading an old PDF copy.</p>
+    <div class="link"><a href="https://www.fon.hum.uva.nl/praat/" target="_blank" rel="noopener">fon.hum.uva.nl/praat →</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>Using Praat for Linguistic Research</h4>
+      <span class="pill free">Free</span>
+    </div>
+    <div class="who">Will Styler — open educational resource, CC BY-SA</div>
+    <p>The one to actually learn from. An 85-page walkthrough written for a Linguistic Institute workshop and kept updated since: opening sounds, building TextGrids, annotating, and pulling out pitch and formant measurements. Where Praat's own manual is a reference, this is a course.</p>
+    <div class="link"><a href="https://wstyler.ucsd.edu/praat/" target="_blank" rel="noopener">wstyler.ucsd.edu/praat →</a></div>
+  </div>
+
+  <div class="box note">
+    <div class="bar">Link to it, don't pass the PDF around</div>
+    <div class="body">
+      <p>Styler asks that people share the <em>link</em> rather than the PDF file, so that everyone ends up with the current version. Old copies of this guide are circulating; if a classmate sends you one, get it from the site instead.</p>
+    </div>
+  </div>
+
+  <h2>PsychoPy</h2>
+
+  <p>If your study <em>runs</em> on a participant &mdash; stimuli appearing in a controlled order, responses and reaction times collected to the millisecond &mdash; that is what PsychoPy is for. Lexical decision, priming, self-paced reading, acceptability tasks, picture naming: all of it.</p>
+
+  <p>The tool it replaces is <strong>E-Prime</strong>, which is licensed and expensive. PsychoPy does the same work, is free and open-source, and has a point-and-click <strong>Builder</strong> view, so you can construct a working experiment without writing Python &mdash; and drop into code later, on the same experiment, when you need something the Builder does not offer.</p>
+
+  <div class="res">
+    <div class="top">
+      <h4>PsychoPy</h4>
+      <span class="pill free">Free &middot; open-source</span>
+    </div>
+    <div class="who">Jonathan Peirce and contributors &mdash; University of Nottingham</div>
+    <p>Download it, plus the official documentation and tutorials. Experiments built here can also be run in a browser through Pavlovia, which is how you collect data online.</p>
+    <div class="link"><a href="https://psychopy.org" target="_blank" rel="noopener">psychopy.org &rarr;</a></div>
+  </div>
+
+  <div class="res">
+    <div class="top">
+      <h4>Building Experiments in PsychoPy</h4>
+      <span class="pill paid">Paid</span>
+    </div>
+    <div class="who">Jonathan Peirce, Rebecca Hirst &amp; Michael MacAskill &mdash; SAGE, 2nd edn (2022)</div>
+    <p>Written by the person who wrote the software. If you are building a real timed experiment rather than trying one out, this is the book. Start with the free documentation; buy this when you find yourself fighting the Builder.</p>
+    <div class="link"><a href="https://uk.sagepub.com/en-gb/eur/building-experiments-in-psychopy/book273700" target="_blank" rel="noopener">sagepub.com &rarr;</a></div>
+  </div>
+
+  <div class="box note">
+    <div class="bar">Timing is the whole point</div>
+    <div class="body">
+      <p>The reason a tool like this exists, rather than a slideshow, is that reaction-time data is only worth having if the timing is trustworthy to the millisecond. Report the version you used and check PsychoPy&rsquo;s own timing guidance for your machine before you collect a single participant &mdash; a timing error found afterwards cannot be repaired, only re-run.</p>
+    </div>
+  </div>
+
+  <h2>The KSU software list</h2>
+
+  <p>KSU keeps a list of software for students — PSPP, Zotero, MiKTeX, Octave and others. Most of it is free from the vendors anyway, but it is worth a look: you may find something you need, including a few paid licences such as MATLAB.</p>
+
+  <p><a href="https://etc.ksu.edu.sa/ar/studentprogram" target="_blank" rel="noopener">Deanship of e-Transactions and Communications — student software →</a> (Arabic)</p>
+
+  <h2>Before you start</h2>
+
+  <ul class="tight">
+    <li><strong>Talk to your supervisor about the analysis before you collect data.</strong> This is the one that matters. A statistical problem found after data collection usually cannot be fixed — no software will rescue a design that cannot answer your question.</li>
+    <li><strong>Don't learn a tool "in general".</strong> Learn it against your own data, with a question you actually want answered. Working through a course with no stake in it rarely sticks.</li>
+    <li><strong>Expect it to be slow at first.</strong> Everyone's first month is frustrating. That is not a sign that you can't do it.</li>
+  </ul>
+
+  <p class="back"><a href="../index.html">← Back to the Graduate Toolkit</a></p>
+
+  <p class="src">
+    Sources, all checked July 2026 —
+    <a href="https://jasp-stats.org/download/" target="_blank" rel="noopener">JASP</a> (JASP Team, University of Amsterdam) ·
+    Navarro, D., Foxcroft, D. &amp; Faulkenberry, T. <a href="https://learnstatswithjasp.com" target="_blank" rel="noopener"><em>Learning Statistics with JASP</em></a> ·
+    JASP Team, <a href="https://jasp-stats.org/jasp-materials/" target="_blank" rel="noopener"><em>Statistical Analysis in JASP: A Guide for Students</em></a> ·
+    <a href="https://cran.r-project.org/" target="_blank" rel="noopener">CRAN</a> ·
+    <a href="https://posit.co/downloads" target="_blank" rel="noopener">Posit / RStudio</a> ·
+    Vasishth, <a href="https://vasishth.github.io/IntroductionStatistics/" target="_blank" rel="noopener">Introduction to Statistics</a> ·
+    Wickham, H., Çetinkaya-Rundel, M. &amp; Grolemund, G. <a href="https://r4ds.hadley.nz/" target="_blank" rel="noopener"><em>R for Data Science</em></a> (2e, free, CC BY-NC-ND) ·
+    Winter, B. (2019). <em>Statistics for Linguists: An Introduction Using R</em>. Routledge ·
+    Levshina, N. (2015). <em>How to do Linguistics with R</em>. John Benjamins ·
+    Sonderegger, M. (2023). <em>Regression Modeling for Linguistic Data</em>. MIT Press ·
+    Nicenboim, B., Schad, D. &amp; Vasishth, S. <a href="https://bruno.nicenboim.me/bayescogsci/" target="_blank" rel="noopener"><em>Introduction to Bayesian Data Analysis for Cognitive Science</em></a> ·
+    <a href="https://www.gnu.org/software/pspp/" target="_blank" rel="noopener">GNU PSPP</a> (Free Software Foundation) ·
+    KSU Deanship of e-Transactions and Communications, <a href="https://etc.ksu.edu.sa/ar/studentprogram" target="_blank" rel="noopener">student software library</a> (page dated May 2023) ·
+    Boersma, P. &amp; Weenink, D. <a href="https://www.fon.hum.uva.nl/praat/" target="_blank" rel="noopener">Praat</a> ·
+    Styler, W. <a href="https://wstyler.ucsd.edu/praat/" target="_blank" rel="noopener"><em>Using Praat for Linguistic Research</em></a> ·
+    Audacity Team, <a href="https://www.audacityteam.org" target="_blank" rel="noopener">Audacity</a> ·
+    Peirce, J. and contributors, <a href="https://psychopy.org" target="_blank" rel="noopener">PsychoPy</a> ·
+    Peirce, J., Hirst, R. &amp; MacAskill, M. (2022). <a href="https://uk.sagepub.com/en-gb/eur/building-experiments-in-psychopy/book273700" target="_blank" rel="noopener"><em>Building Experiments in PsychoPy</em></a>, 2nd edn. London: SAGE
+  </p>
+
+</div>
+</div>
+<p style="color:#586771;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;margin:26px 0 0;">Last reviewed: July&nbsp;2026 &nbsp;&middot;&nbsp; Department of Linguistics, King Saud University</p>
+</body>
+</html>

@@ -1,0 +1,67 @@
+% ===========================================================
+%  Arabic + RTL Starter  —  XeLaTeX edition
+%  KSU Department of Linguistics — Graduate Toolkit
+%
+%  >>> COMPILE THIS WITH XeLaTeX, not pdfLaTeX <<<
+%    - Overleaf / Murfy: set the compiler to XeLaTeX.
+%    - On your computer: run  xelatex  instead of  pdflatex.
+%
+%  Fonts you need installed (all free):
+%    - Amiri or Scheherazade New  (Arabic script)
+%    - Charis SIL or Doulos SIL   (full Latin + IPA coverage)
+%  If a glyph is blank in the PDF, the font is the culprit.
+% ===========================================================
+
+\documentclass{article}
+
+% ---- Order matters: gb4e LAST, after forest and polyglossia ----
+\usepackage[linguistics]{forest}     % syntax trees
+\usepackage{fontspec}                % choose system fonts (XeLaTeX only)
+\setmainfont{Charis SIL}             % an IPA-complete font: type IPA directly
+\usepackage{polyglossia}             % multilingual engine; loads bidi for RTL
+\setmainlanguage{english}            % document base direction is left-to-right
+\setotherlanguage{arabic}            % switch into Arabic where needed
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}  % the Arabic face
+\usepackage{gb4e}                    % numbered examples + glosses (keep LAST)
+
+\begin{document}
+
+% ---- 1. Arabic inside a left-to-right sentence ----
+The triliteral root \textarabic{ك-ت-ب} surfaces in \textarabic{كَتَبَ}
+\emph{kataba} `he wrote' and \textarabic{كِتَاب} \emph{kitaːb} `book'.
+
+% ---- 2. A glossed example (recommended layout) -----------
+%   citation line : the whole Arabic sentence, flowing RTL on its own
+%   \gll line 1   : IPA transcription  (Charis SIL) -- dept standard, July 2026:
+%                   what the speaker actually said, not the MSA citation form
+%   \gll line 2   : Leipzig gloss
+%   \glt          : free translation
+% The Arabic sentence is a free-flowing run; only the IPA and the
+% gloss have to line up word-for-word (same number of spaces).
+\begin{exe}
+\ex \textarabic{كَتَبَ الْوَلَدُ رِسَالَةً.}\\
+\gll katab-a l-walad-u risaːlat-an \\
+     write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy-\textsc{nom} letter-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'
+\end{exe}
+
+% ---- 2b. OPTIONAL: align the Arabic SCRIPT over the gloss too.
+% Use \glll (three l's) and set the top line in the Arabic font.
+% Type the Arabic words left-to-right, in reading order, so each
+% one lands above its own gloss; the letters still join RTL.
+\begin{exe}
+\ex
+{\let\eachwordone=\arabicfont
+\glll كَتَبَ الْوَلَدُ رِسَالَةً \\
+katab-a l-walad-u risaːlat-an \\
+write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy-\textsc{nom} letter-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'}
+\end{exe}
+
+% ---- 3. A syntax tree with Arabic terminals ----
+\begin{forest}
+[TP [T$'$ [V [\textarabic{كَتَبَ}]]
+  [DP [D [\textarabic{الْ}]] [NP [N [\textarabic{وَلَد}]]]]]]
+\end{forest}
+
+\end{document}

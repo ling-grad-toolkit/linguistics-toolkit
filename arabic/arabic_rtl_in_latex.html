@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic &amp; Right-to-Left in LaTeX</title>
+<style>
+  :root{
+    --ink:#1C1C1C; --accent:#008DC3; --accentd:#00709C; --warn:#6A0320;
+    --good:#2E7D52; --bad:#B23A48; --panel:#F4F3F1; --panelln:#E9ECEE; --soft:#586771; --aubergine:#6E3B52;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --arab:"Amiri","Scheherazade New","Geeza Pro","Noto Naskh Arabic",serif;
+    /* ---- house type scale: six steps, no ad-hoc sizes ---- */
+    --t-h2:23px; --t-h3:17px; --t-lead:17px;
+    --t-body:16px;   /* ALL reading text: prose, boxes, lists (NOT tables) */
+    --t-small:14px;  /* captions, side-notes, sources, TABLES */
+    --t-label:12px;  /* uppercase labels, table heads, tags */
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#F4F3F1;color:var(--ink);font-family:var(--serif);
+       font-size:var(--t-body);line-height:1.6;}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;padding:0 0 60px;
+        box-shadow:0 0 24px rgba(0,0,0,.06);}
+  .pad{padding:0 46px;}
+  p{margin:0 0 16px;text-wrap:pretty;}
+  li{text-wrap:pretty;}
+  em{font-style:italic;}
+  /* ---- title banner ---- */
+  header{position:relative;background:var(--ink);color:#fff;padding:30px 46px 24px;border-bottom:4px solid var(--accent);}
+  .dept{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:8px;}
+  header h1{font-family:var(--sans);font-weight:800;font-size:30px;margin:0 0 8px;letter-spacing:.2px;text-wrap:balance;}
+  header .sub{font-family:var(--sans);font-size:18px;font-weight:500;opacity:.95;}
+  header .meta{font-family:var(--sans);font-size:11.5px;margin-top:18px;}
+  .lead{font-size:var(--t-lead);margin-top:24px;}
+  /* ---- headings ---- */
+  h2{font-family:var(--sans);font-weight:700;font-size:var(--t-h2);color:var(--ink);
+     margin:34px 0 0;padding-bottom:7px;border-bottom:2px solid var(--accent);text-wrap:balance;}
+  h3{font-family:var(--sans);font-weight:700;font-size:var(--t-h3);color:var(--accentd);margin:22px 0 4px;}
+  /* ---- callout boxes ---- */
+  .box{border-radius:6px;overflow:hidden;margin:18px 0;border:1px solid var(--panelln);}
+  .box .bar{font-family:var(--sans);font-weight:700;padding:8px 15px;font-size:var(--t-body);}
+  .box .body{background:#fff;padding:12px 16px;}
+  .box .body p:first-child{margin-top:0;} .box .body p:last-child{margin-bottom:0;}
+  /* quiet informational callout — note and tip share one calm look */
+  .note .bar,.tip .bar{background:var(--panel);color:var(--accentd);border-bottom:1px solid var(--panelln);}
+  /* loud warning — used sparingly so it actually stands out */
+  .warn{border-color:var(--warn);}
+  .warn .bar{background:var(--warn);color:#fff;}
+  .warn .body{background:#fff;}
+  /* ---- on-this-page sidebar ---- */
+  html{scroll-behavior:smooth;}
+  h2{scroll-margin-top:20px;}
+  .toc{position:fixed;top:30px;left:max(16px,calc(50vw - 620px));width:184px;
+       font-family:var(--sans);z-index:30;}
+  .toc .t{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+          color:var(--soft);margin-bottom:10px;}
+  .toc a{display:block;color:var(--accentd);text-decoration:none;font-size:13.5px;
+         line-height:1.3;padding:6px 0 6px calc(13px + 1.55em);text-indent:-1.55em;border-left:2px solid var(--accent);}
+  .toc a:hover{border-left-color:var(--accent);color:var(--ink);background:var(--panel);}
+  .toc a .n{display:inline-block;width:1.55em;text-indent:0;color:var(--soft);font-weight:700;}
+  @media (max-width:1279px){.toc{display:none;}}
+  /* ---- inline ui, keys, code ---- */
+  .sc{font-variant:small-caps;text-transform:lowercase;letter-spacing:.3px;}
+  .ui{font-family:var(--sans);font-size:.93em;font-weight:600;color:var(--aubergine);white-space:nowrap;}
+  .kbd{font-family:var(--sans);font-size:.82em;background:#E9ECEE;border:1px solid #E9ECEE;
+       border-radius:4px;padding:1px 6px;color:#1C1C1C;white-space:nowrap;}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#E9ECEE;
+       padding:1px 5px;border-radius:4px;}
+  .ar{font-family:var(--arab);font-size:1.15em;}
+  pre{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:14px;background:#F4F3F1;color:var(--ink);
+      border:1px solid var(--panelln);padding:13px 16px;border-radius:6px;overflow-x:auto;line-height:1.5;margin:12px 0;}
+  pre bdi{font-family:var(--arab);font-size:1.05em;}
+  pre .b{color:var(--accentd);font-weight:600;}   /* command / control sequence */
+  pre .c{color:var(--soft);font-style:italic;}    /* comment */
+  pre .l{color:var(--aubergine);}                 /* literal flag / argument */
+  /* matching-bracket colours, by nesting depth (each pair shares a colour) */
+  .bk0{color:#6A0320;font-weight:700;} .bk1{color:#008DC3;font-weight:700;} .bk2{color:#6E3B52;font-weight:700;} .bk3{color:#2E7D52;font-weight:700;}
+  /* ---- figures ---- */
+  figure{margin:18px 0;}
+  .out-card{border:1px solid var(--panelln);border-radius:6px;padding:9px 12px;overflow-x:auto;background:#fff;}
+  .out-card img{display:block;margin:0 auto;max-width:min(100%,300px);height:auto;}
+  figcaption{color:var(--soft);font-size:var(--t-small);margin-top:8px;text-align:center;}
+  /* ---- comparison table ---- */
+  table.cmp{border-collapse:collapse;width:100%;font-size:var(--t-small);margin:14px 0;line-height:1.5}
+  table.cmp th{font-family:var(--sans);font-size:var(--t-label);text-transform:uppercase;letter-spacing:.05em;
+    text-align:left;background:var(--ink);color:#fff;padding:8px 12px;}
+  table.cmp td{border-bottom:1px solid var(--panelln);padding:9px 12px;vertical-align:top;}
+  table.cmp .tool{font-family:var(--sans);font-weight:700;color:var(--accentd);white-space:nowrap;}
+  .scrollx{overflow-x:auto;}
+  /* ---- steps / lists ---- */
+  ol.steps{padding-left:26px;} ol.steps>li{margin:14px 0;padding-left:6px;}
+  ol.steps>li::marker{font-family:var(--sans);font-weight:700;color:var(--accentd);}
+  ul.tight{margin:6px 0;padding-left:22px;} ul.tight li{margin:5px 0;}
+  /* ---- two-up code/output ---- */
+  .compare{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 4px;align-items:flex-start;}
+  .pane{flex:1;min-width:280px;overflow-x:auto;}
+  .pane .h{font-family:var(--sans);font-weight:700;font-size:var(--t-small);margin-bottom:8px;color:var(--soft);
+    text-transform:uppercase;letter-spacing:.05em;}
+  /* ---- aside ---- */
+  .aside{background:transparent;border:0;border-left:3px solid var(--aubergine);border-radius:0;padding:2px 0 4px 20px;margin:18px 0;}
+  .aside .ah{display:inline-block;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.08em;
+             text-transform:uppercase;background:var(--aubergine);color:#fff;
+             padding:3px 11px 4px;border-radius:3px;margin:0 0 9px;}
+  .aside p{margin:.5em 0 0;font-size:var(--t-body);} .aside p:first-of-type{margin-top:0;}
+  .src{color:var(--soft);font-size:var(--t-small);border-top:2px solid var(--accent);
+       margin-top:30px;padding-top:12px;}
+  .src a{color:var(--accentd);}
+  a{color:var(--accentd);}
+  /* ---- DIN table ---- */
+  table.din{border-collapse:collapse;width:100%;font-size:var(--t-small);margin:8px 0 0;line-height:1.5}
+  table.din td{padding:6px 10px;border-top:1px solid var(--panelln);text-align:center;}
+  table.din tr:first-child td{border-top:none;}
+  table.din .a{font-family:var(--arab);font-size:1.3em;}
+  table.din .r{font-weight:700;color:var(--accentd);}
+  table.din .n{color:var(--soft);font-size:var(--t-small);}
+  /* ---- mobile ---- */
+  @media (max-width:600px){
+    body{-webkit-text-size-adjust:100%;}
+    .pad{padding:0 16px;}
+    header{padding:22px 16px 18px;}
+    .dept{position:static;margin-bottom:10px;}
+    header h1{font-size:24px;line-height:1.15;}
+    header .sub{font-size:15.5px;}
+    h2{font-size:20px;}
+    .compare{gap:14px;}
+  }
+
+  /* ---- house rhythm (2026-07): tables are reference objects; callout tables step down ---- */
+  table{line-height:1.5;}
+  .box .body table{font-size:var(--t-small);line-height:1.5;}
+  /* IPA font. Roman ONLY inside [ ] and / / -- cited forms stay italic. */
+  .ip{font-family:"Charis SIL","Doulos SIL","Gentium Plus","Segoe UI",system-ui,serif;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" aria-label="On this page">
+  <div class="t">On this page</div>
+  <a href="#s1"><span class="n">1</span>The engine changes</a>
+  <a href="#s2"><span class="n">2</span>The preamble</a>
+  <a href="#s3"><span class="n">3</span>Arabic in English text</a>
+  <a href="#s4"><span class="n">4</span>Glossed examples</a>
+  <a href="#s5"><span class="n">5</span>Don&rsquo;t force RTL</a>
+  <a href="#s6"><span class="n">6</span>Trees with Arabic</a>
+  <a href="#s7"><span class="n">7</span>Romanizing for the bibliography</a>
+  <a href="#s8"><span class="n">8</span>When it breaks</a>
+</nav>
+
+<header>
+  <div class="dept">KSU &middot; Department of Linguistics</div>
+  <h1>Arabic &amp; Right-to-Left in LaTeX</h1>
+  <div class="sub">Typesetting Arabic script, IPA, and glossed examples that line up</div>
+  <div class="meta"><a href="../index.html" style="color:#fff;text-decoration:none;opacity:.55;">&larr; Back to the Graduate Toolkit</a></div>
+</header>
+
+<div class="pad">
+
+  <p class="lead">This guide picks up where <a href="../latex/latex_for_linguistic_examples.html">LaTeX for Linguistics</a> left off. You already know how to number examples, align a gloss with <code>gb4e</code>, draw a tree with <code>forest</code>, and set IPA in a SIL font &mdash; so this page covers only what is genuinely <em>new</em> when your data is Arabic: getting right-to-left script into the document at all, and then the part that trips almost everyone up the first time &mdash; glossing an Arabic example so the script, the transcription, and the gloss all sit where they should. Every code block on this page is ready to copy: paste it into whichever editor you like, set the compiler to XeLaTeX, and it will build &mdash; the output images you see are the actual PDFs those snippets produce, so you can practise with the real thing rather than a picture of it.</p>
+
+  <div class="box note">
+    <div class="bar">What this guide assumes, and what it decides for you</div>
+    <div class="body">
+      <p>It assumes you can already write a basic glossed example in <code>gb4e</code>. If <code>\gll</code>, <code>\glt</code>, and <span class="sc">small-caps</span> labels are new, read the <a href="../latex/latex_for_linguistic_examples.html">LaTeX guide</a> first &mdash; this one builds directly on it.</p>
+      <p>It also follows the department standard, so the examples are consistent: <strong>transcribe language data in IPA</strong> &mdash; the department standard since July 2026, and it means <em>what the speaker actually said</em>, not the MSA spelling of it (not an area-studies transliteration, and not <code>sh/th/kh/aa</code>); use <strong>Leipzig glossing</strong>; and reserve romanization (<strong>DIN&nbsp;31635</strong>, &sect;7) for the one place the Latin alphabet is forced on you &mdash; Arabic author names in a reference list. These are now <strong>ratified department policy</strong> (July&nbsp;2026) &mdash; if you are new to IPA, or cannot work out how to type <code>ʃ ʕ ħ sˤ aː</code>, read the <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a> first. Where a target journal mandates something different, the journal wins; the mechanics below are unchanged either way &mdash; only the contents of the tiers shift.</p>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <figure style="margin:24px 0 8px;">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div class="pane">
+        <div class="h">You write this (over the &sect;2 preamble)</div>
+        <pre dir="ltr"><span class="b">\begin</span>{<span class="l">exe</span>}
+<span class="b">\ex</span> <span class="b">\textarabic</span>{<bdi>كَتَبَ الْوَلَدُ رِسَالَةً.</bdi>}<span class="b">\\</span>
+<span class="b">\gll</span> katab-a l-walad-u risaːlat-an <span class="b">\\</span>
+     write-<span class="b">\textsc</span>{pfv}.3<span class="b">\textsc</span>{sg}.<span class="b">\textsc</span>{m} <span class="b">\textsc</span>{def}-boy-<span class="b">\textsc</span>{nom} letter-<span class="b">\textsc</span>{acc}.<span class="b">\textsc</span>{indf} <span class="b">\\</span>
+<span class="b">\glt</span> `The boy wrote a letter.'
+<span class="b">\end</span>{<span class="l">exe</span>}</pre>
+      </div>
+      <div class="pane">
+        <div class="h">XeLaTeX produces this</div>
+        <div class="out-card" style="max-width:380px;margin:0 auto;"><img src="img/cite.png" style="max-width:100%;" alt="An Arabic sentence on its own line, flowing right-to-left, above an IPA transcription aligned with a Leipzig gloss and a translation"></div>
+      </div>
+    </div>
+    <figcaption>The Arabic sentence on its own line, flowing right-to-left the way you write it; below it an IPA transcription lined up word-for-word with the Leipzig gloss, then the translation. This is the everyday way to gloss Arabic, and the whole guide builds to it. (If you want the Arabic <em>script itself</em> aligned over the gloss too, &sect;4 shows that as an option.)</figcaption>
+  </figure>
+
+  <!-- ========== 1 ========== -->
+  <h2 id="s1">1&nbsp;&nbsp;First thing that changes: the engine</h2>
+  <p>Latin-script linguistics compiles fine under the default <strong>pdfLaTeX</strong>. Arabic does not, and the reason is worth understanding rather than memorising. Arabic asks three things of the typesetter that pdfLaTeX was never built to do: read <strong>Unicode</strong> input (you want to type <span class="ar">ك</span>, not an ASCII stand-in); <strong>shape</strong> the letters, since each one changes form depending on its neighbours and joins into a cursive run; and run the <strong>bidirectional algorithm</strong> that lays a right-to-left run inside your left-to-right page. All three come for free if you switch the compiler.</p>
+
+  <p>So the single non-negotiable change is the same one the LaTeX guide already recommended for IPA: compile with <strong>XeLaTeX</strong>. It reads Unicode natively, hands shaping to the OpenType font, and &mdash; with the packages in &sect;2 &mdash; handles direction. If you already switched to XeLaTeX for IPA, you are done; Arabic needs nothing further at the engine level.</p>
+
+  <div class="box note">
+    <div class="bar">XeLaTeX or LuaLaTeX?</div>
+    <div class="body"><p>Either works; this guide uses <strong>XeLaTeX</strong> because it matches the rest of the toolkit and the Arabic-script support is the most travelled path. <strong>LuaLaTeX</strong> is the other modern engine and is equally capable, but it reaches right-to-left differently &mdash; through <code>babel</code>&rsquo;s built-in <code>bidi=basic</code> rather than the <code>bidi</code> package that <code>polyglossia</code> loads under XeLaTeX. If you have a reason to prefer LuaLaTeX (some font or microtype feature), <code>polyglossia</code> runs on it too; just know the direction machinery underneath is not identical, and most Arabic-linguistics templates you will find online assume XeLaTeX. Pick one and stay on it within a project.</p></div>
+  </div>
+
+  <p>The legacy alternative, <strong>ArabTeX</strong>, runs on pdfLaTeX by letting you type Arabic in ASCII transliteration. It is a remarkable piece of work and still cited, but it pulls against everything this toolkit does: you would be typing a romanization where you want Unicode, and converting back and forth to get IPA. Skip it for new work.</p>
+
+  <!-- ========== 2 ========== -->
+  <h2 id="s2">2&nbsp;&nbsp;The preamble: three packages and a font</h2>
+  <p>Here is the whole setup. It is the LaTeX-guide preamble with three lines added &mdash; <code>fontspec</code> to choose system fonts, <code>polyglossia</code> to manage languages and direction, and one <code>\newfontfamily</code> to name an Arabic face. Paste it, compile the example above, and you are running.</p>
+
+  <pre dir="ltr"><span class="c">% >>> compile with XeLaTeX <<<</span>
+<span class="b">\documentclass</span>{article}
+<span class="b">\usepackage</span>[linguistics]{forest}      <span class="c">% trees</span>
+<span class="b">\usepackage</span>{fontspec}                  <span class="c">% choose system fonts</span>
+<span class="b">\setmainfont</span>{Charis SIL}              <span class="c">% Latin + full IPA coverage</span>
+<span class="b">\usepackage</span>{polyglossia}               <span class="c">% languages + direction (loads bidi)</span>
+<span class="b">\setmainlanguage</span>{english}             <span class="c">% page base direction is left-to-right</span>
+<span class="b">\setotherlanguage</span>{arabic}             <span class="c">% make Arabic available</span>
+<span class="b">\newfontfamily</span><span class="b">\arabicfont</span>[<span class="l">Script=Arabic</span>]{Amiri}  <span class="c">% the Arabic face</span>
+<span class="b">\usepackage</span>{gb4e}                     <span class="c">% glossed examples &mdash; load LAST</span></pre>
+
+  <p>Four things are worth a sentence each. <code>\setmainfont{Charis SIL}</code> makes your ordinary text &mdash; including the IPA tier and the gloss &mdash; a font that actually contains IPA, which is why the <span class="ar" style="font-family:var(--serif)"><span style="font-style:normal">ː</span></span> in <em>risaːlat</em> printed instead of vanishing. <code>\setmainlanguage{english}</code> declares the page itself left-to-right; Arabic is the guest, not the host (&sect;5 is entirely about respecting that). The <code>Script=Arabic</code> option is what turns on letter-joining &mdash; leave it off and you get disconnected letters. And <code>gb4e</code> stays <strong>last</strong>, the same rule as before.</p>
+
+  <div class="box tip">
+    <div class="bar">Install the fonts on your computer, once</div>
+    <div class="body"><p><strong>Amiri</strong> and <strong>Scheherazade New</strong> are the two free workhorse Arabic faces &mdash; Amiri a classical Naskh, Scheherazade New from SIL (so it pairs naturally with Charis/Doulos SIL, same foundry, matching metrics). Install one at the <em>system</em> level, not just inside a project, exactly as the LaTeX guide advised for the SIL IPA fonts. Anyone working with Arabic and IPA needs proper Unicode fonts everywhere &mdash; in R/RStudio plot labels, in slides, in a word processor &mdash; so this is device setup you want regardless, and once it is done a local XeLaTeX finds the font by name. A <a href="starter-arabic.tex">ready-to-compile starter file</a> ships with this guide: open it, set the compiler to XeLaTeX, build.</p></div>
+  </div>
+
+  <!-- ========== 3 ========== -->
+  <h2 id="s3">3&nbsp;&nbsp;Arabic inside an English document</h2>
+  <p>For a word or a phrase in running prose, wrap it in <code>\textarabic{&hellip;}</code>. You type the Arabic in the order you <em>say</em> it &mdash; first sound first &mdash; and the bidirectional algorithm places it right-to-left for you. The surrounding English is untouched.</p>
+
+  <div class="compare">
+    <div class="pane">
+      <div class="h">You type</div>
+      <pre dir="ltr">The triliteral root <span class="b">\textarabic</span>{<bdi>ك-ت-ب</bdi>}
+surfaces in <span class="b">\textarabic</span>{<bdi>كَتَبَ</bdi>} <span class="b">\emph</span>{kataba}
+`he wrote' and <span class="b">\textarabic</span>{<bdi>كِتَاب</bdi>}
+<span class="b">\emph</span>{kitaːb} `book'.</pre>
+    </div>
+    <div class="pane">
+      <div class="h">You get</div>
+      <div class="out-card"><img src="img/inline.png" alt="An English sentence with the Arabic root k-t-b and two words set right-to-left inline"></div>
+    </div>
+  </div>
+
+  <p>For a whole sentence cited on its own line &mdash; the natural right-to-left flow a reader expects to see &mdash; the <code>arabic</code> environment does the same job for a block: <code>\begin{arabic} &hellip; \end{arabic}</code>. Type your vowel diacritics (the <span class="sc">ḥarakāt</span>) if your data needs them, which for phonological work it usually does; they are just part of the Unicode you enter.</p>
+
+  <div class="box note">
+    <div class="bar">Logical order in, visual order out</div>
+    <div class="body"><p>You never reorder anything by hand. You always type Arabic in <strong>logical order</strong> &mdash; the sequence you pronounce and read &mdash; and the engine computes the <strong>visual order</strong> for the page. That distinction is the one idea that makes everything in &sect;4 and &sect;5 click, so it is worth holding onto: what you store and what you see are two different orders, and the machine maps between them.</p></div>
+  </div>
+
+  <!-- ========== 4 ========== -->
+  <h2 id="s4">4&nbsp;&nbsp;Glossing an Arabic example</h2>
+  <p>A glossed example works by putting each piece of gloss directly under the piece of language it explains.<em>directly under</em> the bit of language it explains. With Arabic there is a small puzzle to solve first: the script runs right-to-left, but the gloss runs left-to-right, so the two cannot simply stack and line up. The standard solution &mdash; and the one this guide recommends &mdash; is to let the Arabic sentence sit on its own line, flowing right-to-left the way you naturally write it, and to align a <strong>transcription</strong> underneath the gloss instead. Following the toolkit&rsquo;s convention, that transcription is IPA.</p>
+
+  <p>That is exactly the example at the top of the page. It has three working parts:</p>
+  <ul class="tight">
+    <li>a <strong>citation line</strong> &mdash; the whole Arabic sentence in <code>\textarabic{&hellip;}</code>, which flows right-to-left on its own and is not tied to any column;</li>
+    <li>a <strong>two-line <code>\gll</code></strong> &mdash; the IPA transcription on top, the Leipzig gloss beneath, lined up word by word just as in the LaTeX guide;</li>
+    <li>a <strong><code>\glt</code> translation</strong>.</li>
+  </ul>
+  <p>The <code>\\</code> at the end of the citation line simply drops you onto the next line before the <code>\gll</code> begins. Nothing here is Arabic-specific except the one <code>\textarabic{&hellip;}</code> &mdash; the alignment machinery is the plain <code>\gll</code> you already know.</p>
+
+  <p>A second example, with a phonologically richer sentence, shows <em>why</em> the transcription tier is IPA rather than a romanization:</p>
+
+  <div class="compare">
+    <div class="pane">
+      <div class="h">You type</div>
+      <pre dir="ltr"><span class="b">\ex</span> <span class="b">\textarabic</span>{<bdi>شَرِبَ الْوَلَدُ الْقَهْوَةَ.</bdi>}<span class="b">\\</span>
+<span class="b">\gll</span> ʃarib-a l-walad-u l-qahwat-a <span class="b">\\</span>
+     drink-<span class="b">\textsc</span>{pfv}.3<span class="b">\textsc</span>{sg}.<span class="b">\textsc</span>{m} <span class="b">\textsc</span>{def}-boy-<span class="b">\textsc</span>{nom} <span class="b">\textsc</span>{def}-coffee-<span class="b">\textsc</span>{acc} <span class="b">\\</span>
+<span class="b">\glt</span> `The boy drank the coffee.'</pre>
+    </div>
+    <div class="pane">
+      <div class="h">You get</div>
+      <div class="out-card"><img src="img/ipacite.png" alt="An Arabic citation line for 'the boy drank the coffee', above an IPA transcription showing the segments sh and q aligned with the gloss"></div>
+    </div>
+  </div>
+  <p>A romanization would write <em>sh</em> for <span class="ar">ش</span> and <em>q</em> for <span class="ar">ق</span> &mdash; but <em>sh</em> is a digraph that an unwary reader can mistake for two separate sounds, and <em>q</em> hides a uvular stop that is genuinely not <em>k</em>. IPA writes <strong>ʃ</strong> as one symbol and <strong>q</strong> as itself, with no ambiguity. That precision is the reason data is transcribed in IPA &mdash; and it is why the Charis&nbsp;SIL main font matters: every one of those symbols has to actually exist in the font.</p>
+
+  <div class="box warn">
+    <div class="bar">Dialect data: transcribe the realisation, not the MSA form</div>
+    <div class="body">
+      <p>The department&rsquo;s July&nbsp;2026 standard is IPA for <em>all</em> transcription, and it exists mainly to stop one habit: taking a colloquial utterance and writing it back up into Modern Standard Arabic with IPA symbols pasted on top. That is transliteration in disguise, and it destroys the data before the analysis starts.</p>
+      <p>So if your speaker is Najdi, Hijazi, Cairene or Levantine, the <span class="ar">ق</span> in the example above may not be <code>q</code> at all &mdash; it is <code>ɡ</code> across much of Najd and the Gulf, <code>ʔ</code> in urban Cairo and the Levant. The same goes for <span class="ar">ج</span> (<code>dʒ</code> ~ <code>ɡ</code> ~ <code>ʒ</code>), for the interdentals, and for case endings, which most spoken varieties simply do not have. <strong>Write what you heard.</strong> Label the variety and the source once, and never restore an MSA ending because the dictionary has one.</p>
+      <p><strong>The limit, stated honestly.</strong> A phonetic transcription is a claim about an utterance, so it can only be as narrow as your evidence. Data you recorded &rarr; transcribe phonetically, in <code>[&nbsp;]</code>, as narrow as you can actually defend. A <em>constructed</em> MSA example with no speaker behind it (the ordinary case in a syntax chapter) &rarr; give it phonemically, in <code>/&nbsp;/</code>, and say so. Manufacturing allophonic detail for a sentence nobody uttered is not rigour; it is invented data. Full rules: the <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a>.</p>
+    </div>
+  </div>
+
+  <div class="box note">
+    <div class="bar">If the gloss drifts a column, count your spaces</div>
+    <div class="body"><p><code>gb4e</code> lines up the two <code>\gll</code> lines by splitting each on <strong>spaces</strong> and pairing the pieces left to right, so both lines must have the <em>same number of space-separated pieces</em>. Write <code>drink-\textsc{pfv}.3\textsc{sg}.\textsc{m}</code> with no spaces inside it so it counts as one piece and sits under <code><bdi class="ar">ʃarib-a</bdi></code>. If a gloss slides one column over, you have an extra space &mdash; or a missing one &mdash; somewhere on that line; recount before suspecting anything more exotic. (The citation line above is exempt: it is one free-flowing run, not columns.)</p></div>
+  </div>
+
+  <h3>Optional: aligning the Arabic script itself</h3>
+  <p>Sometimes you want the Arabic <em>script</em> aligned word-by-word over the gloss, not just shown as a citation line &mdash; for a morphology paper where each written word must face its analysis. You can: add a third aligned line with <code>\glll</code> (three&nbsp;<em>l</em>&rsquo;s) and set that top line in the Arabic font.</p>
+
+  <div class="compare">
+    <div class="pane">
+      <div class="h">You type</div>
+      <pre dir="ltr"><span class="b">\ex</span>
+{<span class="b">\let</span><span class="b">\eachwordone</span>=<span class="b">\arabicfont</span>
+<span class="b">\glll</span> <bdi>كَتَبَ الْوَلَدُ رِسَالَةً</bdi> <span class="b">\\</span>
+     katab-a l-walad-u risaːlat-an <span class="b">\\</span>
+     write-<span class="b">\textsc</span>{pfv}.3<span class="b">\textsc</span>{sg}.<span class="b">\textsc</span>{m} <span class="b">\textsc</span>{def}-boy-<span class="b">\textsc</span>{nom} letter-<span class="b">\textsc</span>{acc}.<span class="b">\textsc</span>{indf} <span class="b">\\</span>
+<span class="b">\glt</span> `The boy wrote a letter.'}</pre>
+    </div>
+    <div class="pane">
+      <div class="h">You get</div>
+      <div class="out-card"><img src="img/hero.png" alt="A four-tier glossed Arabic example: Arabic script aligned over IPA over a Leipzig gloss, with a translation"></div>
+    </div>
+  </div>
+  <p>The <code>{\let\eachwordone=\arabicfont &hellip;}</code> wrapper tells <code>gb4e</code> to set every word of the <em>first</em> line in Amiri, and the braces keep that change inside the one example. One thing to expect, because it surprises everyone the first time:</p>
+
+  <div class="box note">
+    <div class="bar">In an aligned tier, type the Arabic words left-to-right</div>
+    <div class="body"><p>Type the words in <strong>reading order, but left-to-right in your source</strong> &mdash; <code><bdi class="ar">كَتَبَ</bdi></code> first, then <code><bdi class="ar">الْوَلَدُ</bdi></code>, then <code><bdi class="ar">رِسَالَةً</bdi></code> &mdash; so each one lands in the column above its own gloss. The <em>letters inside</em> each word still join and run right-to-left on their own; only the <em>word-to-word</em> order goes left-to-right. That is not a workaround &mdash; it is how interlinear glosses are built for every language, so the gloss can sit under the right word, and it is how Arabic examples appear in journals like <em>Glossa</em>. It stops feeling backwards quickly. (And now there are <em>three</em> aligned lines, so all three need the same number of space-separated pieces.)</p></div>
+  </div>
+
+  <!-- ========== 5 ========== -->
+  <h2 id="s5">5&nbsp;&nbsp;Why not just &ldquo;make the example right-to-left&rdquo;?</h2>
+  <p>It is the obvious instinct: Arabic is a right-to-left language, so wrap the example in a right-to-left environment and let everything flow naturally. It is also the single most common way to wreck an Arabic interlinear, and it is worth seeing the wreckage once so you recognise it.</p>
+
+  <div class="compare">
+    <div class="pane">
+      <div class="h">You type &mdash; <span style="color:var(--warn)">don&rsquo;t</span></div>
+      <pre dir="ltr"><span class="b">\begin</span>{<span class="l">RTL</span>}
+<span class="b">\begin</span>{<span class="l">exe</span>}
+<span class="b">\ex</span>
+{<span class="b">\let</span><span class="b">\eachwordone</span>=<span class="b">\arabicfont</span>
+<span class="b">\gll</span> <bdi>كَتَبَ الْوَلَدُ رِسَالَةً</bdi> <span class="b">\\</span>
+     write-<span class="b">\textsc</span>{pfv}.3<span class="b">\textsc</span>{sg}.<span class="b">\textsc</span>{m} <span class="b">\textsc</span>{def}-boy-<span class="b">\textsc</span>{nom} letter-<span class="b">\textsc</span>{acc} <span class="b">\\</span>
+<span class="b">\glt</span> `The boy wrote a letter.'}
+<span class="b">\end</span>{<span class="l">exe</span>}
+<span class="b">\end</span>{<span class="l">RTL</span>}</pre>
+    </div>
+    <div class="pane">
+      <div class="h">You get &mdash; nonsense</div>
+      <div class="out-card"><img src="img/rtlbad.png" alt="The same example wrapped in an RTL environment: the example number, the columns, the gloss labels, and the English translation all come out reversed and scrambled"></div>
+    </div>
+  </div>
+
+  <p>Everything reverses: the example number jumps to the right, the columns run backwards, the gloss labels come out as <span class="sc">accletter-</span> and <span class="sc">m.sg.3pfvwrite-</span>, and the English translation reads <em>&lsquo;letter.&rsquo; a wrote boy &lsquo;The</em>. Why? <code>gb4e</code> builds its columns assuming left-to-right, and the right-to-left switch then flips the whole block as a single unit &mdash; carrying the column structure and the English translation along with it, neither of which should have moved.</p>
+
+  <div class="box tip">
+    <div class="bar">The fix is the layout from &sect;4</div>
+    <div class="body"><p>You do not need to force anything right-to-left, because the part you wanted in right-to-left order &mdash; the Arabic sentence &mdash; already flows that way on its own. Keep the document left-to-right and use the recommended layout: the Arabic as a free-flowing citation line (<code>\textarabic{&hellip;}</code>), with the transcription aligned under the gloss. The citation line is a single run with no columns, so the bidirectional algorithm lays it right-to-left cleanly and nothing else moves. That gives you the natural flow you were after without the wreckage above.</p></div>
+  </div>
+
+  <div class="aside">
+    <p class="ah">Aside: you are using a Unicode algorithm by name</p>
+    <p>The logical-order-in, visual-order-out idea from &sect;3 is not a LaTeX quirk &mdash; it is the <strong>Unicode Bidirectional Algorithm</strong> (the spec is Unicode Annex&nbsp;#9), the same procedure your browser, your phone, and your terminal run every time they show mixed Arabic and English. Text is <em>stored</em> in logical order &mdash; the order you type and read &mdash; and the renderer <em>computes</em> the visual order at display time. The reason forcing an RTL box in &sect;5 breaks a gloss is the reason a carelessly built web layout can scramble a bidi string: re-ordering at the wrong level, after the structure is already set. When you keep your document logical and let the engine place the glyphs, you are doing exactly what every well-behaved text system does. It is one more place where a linguistics problem and a computing one turn out to be the same problem.</p>
+  </div>
+
+  <!-- ========== 6 ========== -->
+  <h2 id="s6">6&nbsp;&nbsp;Trees with Arabic terminals</h2>
+  <p>Nothing special is required. <code>forest</code> draws the structure; you just set the words at the leaves in the Arabic font by wrapping them in <code>\textarabic{&hellip;}</code>. The branches stay where the structure puts them, and each Arabic word shapes correctly in place.</p>
+
+  <div class="compare">
+    <div class="pane">
+      <div class="h">You type</div>
+      <pre dir="ltr"><span class="b">\begin</span>{<span class="l">forest</span>}
+<span class="bk0">[</span>TP <span class="bk1">[</span>T$'$ <span class="bk2">[</span>V <span class="bk3">[</span><span class="b">\textarabic</span>{<bdi>كَتَبَ</bdi>}<span class="bk3">]</span><span class="bk2">]</span>
+  <span class="bk2">[</span>DP <span class="bk3">[</span>D <span class="bk3">[</span><span class="b">\textarabic</span>{<bdi>الْ</bdi>}<span class="bk3">]</span><span class="bk3">]</span> <span class="bk3">[</span>NP <span class="bk3">[</span>N <span class="bk3">[</span><span class="b">\textarabic</span>{<bdi>وَلَد</bdi>}<span class="bk3">]</span><span class="bk3">]</span><span class="bk3">]</span><span class="bk2">]</span><span class="bk1">]</span><span class="bk0">]</span>
+<span class="b">\end</span>{<span class="l">forest</span>}</pre>
+    </div>
+    <div class="pane">
+      <div class="h">You get</div>
+      <div class="out-card" style="max-width:150px;margin:0 auto;"><img src="img/tree.png" alt="A syntax tree with Arabic words at the terminal nodes"></div>
+    </div>
+  </div>
+  <p>The bracket notation is exactly the one from the <a href="../trees/drawing_syntactic_trees.html">trees guide</a> and the LaTeX guide&rsquo;s <a href="../latex/latex_for_linguistic_examples.html#s6">&sect;6</a> &mdash; an Arabic <em>parse tree</em> is the same object as any other, only the leaves differ. If you are drawing Arabic VSO order, the verb sits leftmost in the bracket source as usual; the structure, not the script direction, decides where nodes go.</p>
+
+  <!-- ========== 7 ========== -->
+  <h2 id="s7">7&nbsp;&nbsp;Romanizing for the bibliography</h2>
+  <p>Data goes in IPA; that is settled. But a reference list is the one place the Latin alphabet is imposed on you &mdash; an Arabic author&rsquo;s name and an Arabic title have to appear in a roman-alphabet bibliography in a form a reader can look up. For that, and <em>only</em> that, use a transliteration standard, and the most linguistics-friendly one is <strong>DIN&nbsp;31635</strong>: it is strictly one-to-one, with no <em>th/kh/sh</em> digraphs that could be misread as clusters, which is exactly the property you want in a citation key.</p>
+
+  <p>A handful of letters are where DIN&nbsp;31635 differs from a casual transliteration &mdash; these are the ones worth knowing:</p>
+  <div class="scrollx">
+  <table class="din">
+    <tr>
+      <td><span class="a">ث</span><br><span class="r">ṯ</span><br><span class="n">not th</span></td>
+      <td><span class="a">ج</span><br><span class="r">ǧ</span><br><span class="n">not j/dj</span></td>
+      <td><span class="a">ح</span><br><span class="r">ḥ</span><br><span class="n">not h</span></td>
+      <td><span class="a">خ</span><br><span class="r">ḫ</span><br><span class="n">not kh</span></td>
+      <td><span class="a">ذ</span><br><span class="r">ḏ</span><br><span class="n">not dh</span></td>
+      <td><span class="a">ش</span><br><span class="r">š</span><br><span class="n">not sh</span></td>
+      <td><span class="a">ص</span><br><span class="r">ṣ</span></td>
+      <td><span class="a">ض</span><br><span class="r">ḍ</span></td>
+    </tr>
+    <tr>
+      <td><span class="a">ط</span><br><span class="r">ṭ</span></td>
+      <td><span class="a">ظ</span><br><span class="r">ẓ</span></td>
+      <td><span class="a">ع</span><br><span class="r">ʿ</span><br><span class="n">ʿayn</span></td>
+      <td><span class="a">غ</span><br><span class="r">ġ</span><br><span class="n">not gh</span></td>
+      <td><span class="a">ق</span><br><span class="r">q</span></td>
+      <td><span class="a">ء</span><br><span class="r">ʾ</span><br><span class="n">hamza</span></td>
+      <td><span class="a">ا و ي</span><br><span class="r">ā ū ī</span><br><span class="n">long vowels</span></td>
+      <td><span class="a">ة</span><br><span class="r">a / at</span><br><span class="n">tāʾ marbūṭa</span></td>
+    </tr>
+  </table>
+  </div>
+
+  <p>In practice you write the romanized form where the author and title go, and you can keep the Arabic script nearby for your own reference. Two honest caveats. First, those diacritics &mdash; <em>ṯ&nbsp;ḥ&nbsp;ġ&nbsp;ā</em> &mdash; are just Unicode characters, and the modern XeLaTeX bibliography tools handle them cleanly (the older ones can choke); the <a href="../references/managing_references.html">reference-management guide</a> covers the setup properly, so do not worry about the machinery yet. Second, and more important, <strong>match the venue</strong>: Middle-East-studies journals often require their own romanization (<em>IJMES</em>, or library-style <em>ALA-LC</em>) instead, and a copy-editor will hold you to it. DIN&nbsp;31635 is the sensible default for a linguistics reference list, not a universal law. For the reference <em>format</em> around the names, the toolkit follows the <a href="https://www.linguisticsociety.org/resource/unified-style-sheet" target="_blank" rel="noopener">Unified Style Sheet for Linguistics</a> (APA for experimental work).</p>
+
+  <!-- ========== 8 ========== -->
+  <h2 id="s8">8&nbsp;&nbsp;When it breaks: the Arabic-specific failures</h2>
+  <p>The general advice from the LaTeX guide still holds &mdash; read the <em>first</em> error, fix one thing, recompile. A few failures, though, are particular to Arabic, and most of them are <em>silent</em>: no error, just wrong output. Those are the ones to recognise on sight.</p>
+  <ul class="tight">
+    <li><strong>A blank space where an Arabic word or IPA symbol should be.</strong> The font you set does not contain that glyph &mdash; and a missing glyph throws no error, it just leaves a gap. Set <strong>Amiri</strong> (or Scheherazade&nbsp;New) for Arabic and <strong>Charis&nbsp;SIL</strong> for IPA explicitly, then glance at the PDF to confirm every symbol really printed.</li>
+    <li><strong>Arabic letters appear separated, not joined.</strong> Either you are not on an OpenType engine (you ran pdfLaTeX &mdash; switch to XeLaTeX), or the font was loaded without <code>[Script=Arabic]</code>. Joining is what that option turns on.</li>
+    <li><strong>Tofu boxes (▯) or question marks instead of script.</strong> The font name did not resolve. Check the exact family name &mdash; <code>Amiri</code>, <code>Scheherazade New</code>, <code>Charis SIL</code> &mdash; and that it is installed where XeLaTeX can see it.</li>
+    <li><strong>The example number, columns, or translation come out reversed.</strong> You wrapped the example in an RTL environment. Don&rsquo;t (&sect;5); keep the document LTR and type words in logical order.</li>
+    <li><strong>The gloss is one column off.</strong> Not Arabic-specific &mdash; a chunk-count mismatch between tiers (&sect;4). Recount the space-separated pieces.</li>
+    <li><strong>Load order.</strong> Keep <code>\usepackage{gb4e}</code> <strong>last</strong>, after <code>forest</code> and <code>polyglossia</code>. Honest note: the <code>TeX capacity exceeded</code> crash the LaTeX guide warns about is a <em>pdfLaTeX</em> phenomenon &mdash; under XeLaTeX, loading <code>gb4e</code> early did not reproduce it in testing. But keeping it last costs nothing, stays consistent with your other source files, and protects you if you ever compile the same document under pdfLaTeX.</li>
+  </ul>
+
+  <div class="aside">
+    <p class="ah">The one habit worth forming</p>
+    <p>Open the <a href="starter-arabic.tex">starter file</a>, set the compiler to XeLaTeX, and make it your own before you need it under deadline: swap in one of your own examples, break the alignment on purpose and fix it, replace the tree&rsquo;s words. Right-to-left typesetting rewards five minutes of deliberate fiddling far more than re-reading any page about it. The mechanics here are few; the fluency is in the fingers.</p>
+  </div>
+
+  <p class="src">
+    <strong>Packages &amp; manuals:</strong>
+    <a href="https://ctan.org/pkg/polyglossia" target="_blank" rel="noopener">polyglossia</a> (multilingual support &amp; direction) &middot;
+    <a href="https://ctan.org/pkg/bidi" target="_blank" rel="noopener">bidi</a> (the right-to-left engine polyglossia loads) &middot;
+    <a href="https://ctan.org/pkg/fontspec" target="_blank" rel="noopener">fontspec</a> &middot;
+    <a href="https://ctan.org/pkg/gb4e" target="_blank" rel="noopener">gb4e</a> &amp; <a href="https://texdoc.org/serve/forest/0" target="_blank" rel="noopener">forest</a> (covered in the <a href="../latex/latex_for_linguistic_examples.html">LaTeX guide</a>).<br>
+    <strong>Fonts (all free):</strong>
+    <a href="https://github.com/aliftype/amiri" target="_blank" rel="noopener">Amiri</a> &middot;
+    <a href="https://software.sil.org/scheherazade/" target="_blank" rel="noopener">Scheherazade New</a> &middot;
+    <a href="https://software.sil.org/charis/" target="_blank" rel="noopener">Charis SIL</a> / <a href="https://software.sil.org/doulos/" target="_blank" rel="noopener">Doulos SIL</a> (SIL International, OFL).<br>
+    <strong>Standards &amp; conventions:</strong>
+    <a href="https://www.eva.mpg.de/lingua/resources/glossing-rules.php" target="_blank" rel="noopener">Leipzig Glossing Rules</a> &middot;
+    DIN&nbsp;31635:2011 (transliteration of Arabic; based on the DMG/Brockelmann system) &middot;
+    <a href="https://www.unicode.org/reports/tr9/" target="_blank" rel="noopener">Unicode Standard Annex&nbsp;#9</a> (the Bidirectional Algorithm) &middot;
+    <a href="https://www.linguisticsociety.org/resource/unified-style-sheet" target="_blank" rel="noopener">Unified Style Sheet for Linguistics</a>.<br>
+    <strong>Going further:</strong>
+    Habash, N. (2010). <em>Introduction to Arabic Natural Language Processing</em> (Morgan &amp; Claypool) &mdash; ch.&nbsp;2 on Arabic script, encoding, and transliteration schemes &middot;
+    Ryding, K. (2005). <em>A Reference Grammar of Modern Standard Arabic</em> (Cambridge UP).
+  </p>
+
+  <p class="src" style="border-top:none;margin-top:6px;padding-top:0;">Department of Linguistics &nbsp;&bull;&nbsp; Graduate Toolkit</p>
+
+</div>
+
+</div>
+<p style="color:#586771;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;margin:26px 0 0;">Last reviewed: July&nbsp;2026 &nbsp;&middot;&nbsp; Department of Linguistics, King Saud University</p>
+</body>
+</html>

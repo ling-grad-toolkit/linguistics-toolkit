@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfectly Aligned Examples — Interlinear Glossing in Word</title>
+<style>
+  :root{
+    --ink:#1C1C1C; --accent:#008DC3; --accentd:#00709C; --warn:#6A0320;
+    --good:#2E7D52; --bad:#B23A48; --panel:#F4F3F1; --panelln:#E9ECEE; --soft:#586771; --aubergine:#6E3B52;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    /* ---- house type scale: six steps, no ad-hoc sizes ---- */
+    --t-h2:23px; --t-h3:17px; --t-lead:17px;
+    --t-body:16px;   /* ALL reading text: prose, boxes, lists (NOT tables) */
+    --t-small:14px;  /* captions, side-notes, sources, TABLES */
+    --t-label:12px;  /* uppercase labels, table heads, tags */
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#F4F3F1;color:var(--ink);font-family:var(--serif);
+       font-size:var(--t-body);line-height:1.6;}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;padding:0 0 60px;
+        box-shadow:0 0 24px rgba(0,0,0,.06);}
+  .pad{padding:0 46px;}
+  p{margin:0 0 16px;text-wrap:pretty;}
+  li{text-wrap:pretty;}
+  em{font-style:italic;}
+  /* ---- title banner ---- */
+  header{position:relative;background:var(--ink);color:#fff;padding:30px 46px 24px;border-bottom:4px solid var(--accent);}
+  .dept{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:8px;}
+  header h1{font-family:var(--sans);font-weight:800;font-size:30px;margin:0 0 8px;letter-spacing:.2px;text-wrap:balance;}
+  header .sub{font-family:var(--sans);font-size:18px;font-weight:500;opacity:.95;}
+  header .meta{font-family:var(--sans);font-size:11.5px;margin-top:18px;}
+  .lead{font-size:var(--t-lead);margin-top:24px;}
+  /* ---- headings ---- */
+  h2{font-family:var(--sans);font-weight:700;font-size:var(--t-h2);color:var(--ink);
+     margin:34px 0 0;padding-bottom:7px;border-bottom:2px solid var(--accent);text-wrap:balance;}
+  h3{font-family:var(--sans);font-weight:700;font-size:var(--t-h3);color:var(--accentd);margin:22px 0 4px;}
+  /* ---- callout boxes ---- */
+  .box{border-radius:5px;overflow:hidden;margin:18px 0;border:1px solid var(--panelln);}
+  .box .bar{font-family:var(--sans);font-weight:700;padding:7px 14px;font-size:var(--t-body);}
+  .box .body{background:#fff;padding:12px 16px;}
+  .box .body p:first-child{margin-top:0;} .box .body p:last-child{margin-bottom:0;}
+  .warn .bar{background:var(--warn);color:#fff;} .warn{border-color:var(--warn);}
+  .warn .body{background:#fff;}
+  .note .bar,.tip .bar{background:var(--panel);color:var(--accentd);border-bottom:1px solid var(--panelln);}
+  /* ---- small caps glosses, ui, keys ---- */
+  .sc{font-variant:small-caps;text-transform:lowercase;letter-spacing:.3px;}
+  .ui{font-family:var(--sans);font-size:.93em;font-weight:600;color:var(--aubergine);white-space:nowrap;}
+  .kbd{font-family:var(--sans);font-size:.82em;background:#E9ECEE;border:1px solid #E9ECEE;
+       border-radius:4px;padding:1px 6px;color:#1C1C1C;white-space:nowrap;}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#E9ECEE;
+       padding:1px 5px;border-radius:4px;}
+  /* ---- IGT example ---- */
+  figure{margin:18px 0;}
+  .igt-card{border:1px solid var(--panelln);border-radius:6px;padding:16px 18px;}
+  .cite{color:var(--soft);font-size:var(--t-small);margin-bottom:8px;}
+  .igt{display:flex;align-items:flex-start;gap:14px;}
+  .igt .num{font-weight:700;padding-top:2px;}
+  table.gloss{border-collapse:collapse;}
+  table.gloss td{padding:1px 12px 1px 0;vertical-align:top;white-space:nowrap;}
+  table.gloss .obj{font-style:italic;}
+  .trans{margin-top:6px;}
+  /* ---- diagrams ---- */
+  .compare{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 4px;}
+  .pane{flex:1;min-width:260px;}
+  .pane .h{font-family:var(--sans);font-weight:700;font-size:var(--t-small);margin-bottom:8px;}
+  .pane.bad .h{color:var(--bad);} .pane.good .h{color:var(--good);}
+  .drift .obj{font-style:italic;} .drift div{white-space:nowrap;}
+  .cap{font-size:var(--t-small);margin-top:8px;}
+  .cap.bad{color:var(--bad);} .cap.good{color:var(--good);}
+  table.grid{border-collapse:separate;border-spacing:0;}
+  table.grid td{border:1px dashed var(--panelln);padding:5px 12px;white-space:nowrap;vertical-align:top;}
+  table.grid td.obj{font-style:italic;}
+  table.grid .merged{border-top:none;}
+  .gridlabel{font-family:var(--sans);font-weight:700;font-size:var(--t-label);color:var(--accent);text-align:center;margin:4px 0;}
+  /* ---- steps ---- */
+  ol.steps{padding-left:26px;} ol.steps>li{margin:14px 0;padding-left:6px;}
+  ol.steps>li::marker{font-family:var(--sans);font-weight:700;color:var(--accentd);}
+  ul.tight{margin:6px 0;padding-left:22px;} ul.tight li{margin:4px 0;}
+  /* ---- screenshot placeholder ---- */
+  .shot{border:2px dashed var(--panelln);border-radius:6px;background:#F4F3F1;color:var(--soft);
+        font-family:var(--sans);font-size:var(--t-small);padding:14px 16px;margin:10px 0;}
+  .shot b{color:var(--accentd);}
+  .step-shot{margin:10px 0;}
+  .step-shot img{max-width:360px;width:100%;display:block;margin:8px auto;border:1px solid var(--panelln);border-radius:6px;}
+  .step-shot img.sm{max-width:250px;}
+  /* ---- checklist / conventions ---- */
+  .cols{display:flex;gap:26px;flex-wrap:wrap;}
+  .cols>div{flex:1;min-width:280px;}
+  .check li{list-style:none;margin:5px 0;display:flex;gap:8px;align-items:baseline;} .check{padding-left:0;}
+  .check li::before{content:"\2610";color:var(--accent);flex-shrink:0;}
+  table.conv{border-collapse:collapse;font-size:var(--t-small);line-height:1.5}
+  table.conv td{padding:3px 12px 3px 0;vertical-align:top;}
+  .src{color:var(--soft);font-size:var(--t-small);border-top:2px solid var(--accent);
+       margin-top:30px;padding-top:12px;}
+  .src a{color:var(--accentd);}
+  a{color:var(--accentd);}
+  /* wide blocks scroll instead of breaking the layout */
+  .igt-card{overflow-x:auto;}
+  .pane{overflow-x:auto;}
+  /* aside = reader-facing side rule, house style: plum rule + filled plum chip, no fill */
+  .aside{background:transparent;border:0;border-left:3px solid var(--aubergine);border-radius:0;padding:2px 0 4px 20px;margin:18px 0;}
+  .aside .ah{display:inline-block;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.08em;
+             text-transform:uppercase;background:var(--aubergine);color:#fff;
+             padding:3px 11px 4px;border-radius:3px;margin:0 0 9px;}
+  .aside p{margin:10px 0 0;font-size:var(--t-body);} .aside p:first-of-type{margin-top:0;} .aside p:last-child{margin-bottom:0;}
+  .scrollx{overflow-x:auto;}
+  /* ---- mobile ---- */
+  @media (max-width:600px){
+    body{-webkit-text-size-adjust:100%;}
+    .pad{padding:0 16px;}
+    header{padding:22px 16px 18px;}
+    .dept{position:static;margin-bottom:10px;}
+    header h1{font-size:24px;line-height:1.15;}
+    header .sub{font-size:15.5px;}
+    h2{font-size:20px;}
+    .compare{gap:14px;}
+    .step-shot img{max-width:260px;}
+    table.gloss,table.grid,.drift{font-size:var(--t-small);}
+  }
+  /* ---- on-this-page sidebar ---- */
+  html{scroll-behavior:smooth;}
+  h2{scroll-margin-top:20px;}
+  .toc{position:fixed;top:30px;left:max(16px,calc(50vw - 620px));width:184px;
+       font-family:var(--sans);z-index:30;}
+  .toc .t{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+          color:var(--soft);margin-bottom:10px;}
+  .toc a{display:block;color:var(--accentd);text-decoration:none;font-size:13.5px;
+         line-height:1.3;padding:6px 0 6px calc(13px + 1.55em);text-indent:-1.55em;border-left:2px solid var(--accent);}
+  .toc a:hover{border-left-color:var(--accent);color:var(--ink);background:var(--panel);}
+  .toc a .n{display:inline-block;width:1.55em;text-indent:0;color:var(--soft);font-weight:700;}
+  @media (max-width:1279px){.toc{display:none;}}
+
+  /* ---- house rhythm (2026-07): tables are reference objects; callout tables step down ---- */
+  table{line-height:1.5;}
+  .box .body table{font-size:var(--t-small);line-height:1.5;}
+  /* required banner: this guide is a department standard, not a suggestion */
+  .reqbar{background:var(--ink);color:#fff;font-family:var(--sans);font-size:12px;font-weight:700;
+          letter-spacing:.09em;text-transform:uppercase;padding:9px 46px;border-bottom:2px solid var(--accent);}
+  .reqbar span{font-weight:400;letter-spacing:.02em;text-transform:none;color:#BEC7CC;margin-left:10px;}
+  @media (max-width:600px){.reqbar{padding:9px 16px;font-size:11px;}}
+  /* IPA font. Roman ONLY inside [ ] and / / -- cited forms stay italic. */
+  .ip{font-family:"Charis SIL","Doulos SIL","Gentium Plus","Segoe UI",system-ui,serif;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" aria-label="On this page">
+  <div class="t">On this page</div>
+  <a href="#s1"><span class="n">1</span>What you&rsquo;re making</a>
+  <a href="#s2"><span class="n">2</span>Getting the gloss right</a>
+  <a href="#s3"><span class="n">3</span>Why spaces fail</a>
+  <a href="#s4"><span class="n">4</span>Step by step in Word</a>
+  <a href="#s5"><span class="n">5</span>Copy-ready checklist</a>
+</nav>
+
+<header>
+  <div class="dept">KSU &middot; Department of Linguistics</div>
+  <h1>Perfectly Aligned Examples</h1>
+  <div class="sub">A step-by-step guide to interlinear glossing (IGT) in Microsoft Word</div>
+  <div class="meta"><a href="../index.html" style="color:#fff;text-decoration:none;opacity:.55;">&larr; Back to the Graduate Toolkit</a></div>
+</header>
+
+<div class="reqbar">Department standard &mdash; required<span>Work that does not follow this guide will be sent back.</span></div>
+<div class="pad">
+
+  <p class="lead">This is the skill almost nobody is taught and every reader notices. When you cite a language example, its words and glosses must line up in a neat vertical grid, and the one method that actually holds is a <strong>borderless table, one piece per cell</strong>. Ten minutes here saves you years of fighting your word processor.</p>
+
+  <!-- ========== 1 ========== -->
+  <h2 id="s1">1&nbsp;&nbsp;What you are actually making</h2>
+  <p>The object is called <strong>interlinear glossed text</strong> (IGT). In its standard form it has three lines, and the first two must align vertically, word for word:</p>
+
+  <figure class="igt-card">
+    <div class="cite">Lezgian (Haspelmath 1993:207)</div>
+    <div class="igt">
+      <div class="num">(1)</div>
+      <div>
+        <table class="gloss">
+          <tr class="obj"><td class="obj">abur-u-n</td><td class="obj">ferma</td><td class="obj">hamišaluǧ</td><td class="obj">güǧüna</td><td class="obj">amuq'-da-č</td></tr>
+          <tr><td>they-<span class="sc">obl</span>-<span class="sc">gen</span></td><td>farm</td><td>forever</td><td>behind</td><td>stay-<span class="sc">fut</span>-<span class="sc">neg</span></td></tr>
+        </table>
+        <div class="trans">&lsquo;Now their farm will not stay behind forever.&rsquo;</div>
+      </div>
+    </div>
+  </figure>
+
+  <div class="cols">
+    <div>
+      <p><strong>The three lines do different jobs:</strong></p>
+      <ul class="tight">
+        <li><strong>Object line</strong>: the language under study, italicised, with morphemes split by hyphens.</li>
+        <li><strong>Gloss line</strong>: a morpheme-by-morpheme translation. Grammatical labels go in <span class="sc">small caps</span>; lexical meanings in lower case.</li>
+        <li><strong>Free translation</strong>: idiomatic English in single quotes. It is <em>not</em> column-aligned; it runs the full width, in one merged cell along the bottom.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box note"><div class="bar">Two hard rules</div>
+        <div class="body"><p>The object line and gloss line must contain the <strong>same number of hyphens</strong> per word. Each hyphen pairs one morpheme with one gloss.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 2  glossing ========== -->
+  <h2 id="s2">2&nbsp;&nbsp;Getting the gloss right</h2>
+  <p>Decide the gloss before you build anything. The conventions below do not depend on the tool you use, and they are what you&rsquo;ll need whenever your work cites a language other than English. Get them wrong and a perfectly aligned table is still wrong &mdash; alignment is only geometry; this is the notation the geometry has to carry. The next two sections then show how to lay it out in Word so it never drifts. The complete reference is the <a href="https://www.eva.mpg.de/lingua/pdf/Glossing-Rules.pdf">Leipzig Glossing Rules</a>; here is the core.</p>
+
+  <div class="aside"><div class="ah">Department standard: transcribe in IPA</div><p style="margin:0;color:var(--ink);">The object-language line is <strong>IPA</strong> &mdash; not a romanization, not an area-studies transliteration (IJMES, ALA-LC), and not the loose <code>sh / th / kh / aa</code> habits. Write <code>ʃ θ x</code>, <code>ʕ ħ ʔ</code>, emphatics as <code>sˤ tˤ dˤ ðˤ</code>, long vowels as <code>aː iː uː</code>, and the glide as <code>j</code>. <strong>And it records what the speaker actually said</strong>: for colloquial data, transcribe the realisation (Najdi q&#257;f as <code>ɡ</code>, Cairene j&#299;m as <code>ɡ</code>), never the MSA citation form. Constructed MSA examples with no speaker behind them are given phonemically, in <code>/&nbsp;/</code>, and labelled as such &mdash; do not invent allophonic detail for a sentence nobody uttered. A named transliteration standard (<a href="../arabic/arabic_rtl_in_latex.html">DIN&nbsp;31635</a>) survives only for names and titles in the reference list. <em>Ratified July 2026. New to IPA, or cannot work out how to type these symbols? Read the <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a> &mdash; it starts from zero.</em></p></div>
+
+  <h3>Two symbols carry almost everything</h3>
+  <p>In practice, two marks do the overwhelming majority of the work in any gloss &mdash; reach for them by reflex:</p>
+  <figure class="scrollx"><table class="conv">
+    <tr><td><code>-</code></td><td><strong>hyphen</strong> &mdash; a boundary you can cut: one morpheme on each side</td><td><em>walk-ed</em> &rarr; walk-<span class="sc">pst</span></td></tr>
+    <tr><td><code>.</code></td><td><strong>period</strong> &mdash; one form, several meanings you <em>cannot</em> cut apart</td><td><em>went</em> &rarr; go.<span class="sc">pst</span></td></tr>
+  </table></figure>
+  <p style="font-size:15px;color:#1C1C1C;">The Leipzig Rules define a handful of others &mdash; <code>=</code> for clitics, <code>~</code> for reduplication, <code>&lt;&nbsp;&gt;</code> for infixes, and an optional backslash for ablaut &mdash; but in published work you meet the hyphen and the period far more than all of them combined, so those are the two this guide drills. The <a href="https://www.eva.mpg.de/lingua/pdf/Glossing-Rules.pdf">full set is in the Leipzig Glossing Rules</a> for the day you need one.</p>
+
+  <div class="box warn"><div class="bar">The one that trips everyone: the period</div>
+    <div class="body">
+      <p>Beyond fusing grammatical categories, the period does a second job: when a <strong>single object-language word</strong> simply has no one-word English equivalent, the several English words of its gloss are joined by periods too. The <a href="https://www.eva.mpg.de/lingua/pdf/Glossing-Rules.pdf">Leipzig Rules</a> give Turkish <em>&ccedil;&#305;k-mak</em> &rarr; <strong>come.out</strong>-<span class="sc">inf</span> &lsquo;to come out&rsquo; (Rule&nbsp;4). Arabic does this constantly: <em>ista&#289;far</em> &lsquo;he sought forgiveness&rsquo; is glossed <strong>seek.forgiveness</strong>.<span class="sc">pfv.3sg.m</span> &mdash; two English words, one indivisible Arabic form.</p>
+      <p style="margin-bottom:0;">Keep the difference in mind: <strong>go.<span class="sc">pst</span></strong> joins a <em>lexical</em> gloss to a <em>grammatical</em> one, whereas <strong>come.out</strong> joins two lexical words because English lacks a single term. Both are correct uses of the period.</p>
+    </div>
+  </div>
+
+  <h3>Standard abbreviations</h3>
+  <p>Grammatical glosses are abbreviations in <span class="sc">small caps</span>, drawn from a shared standard list so that any linguist can read them at sight. Use the standard form; spell out and define anything non-standard the first time it appears. One convention worth noting: person and number are written solid &mdash; <span class="sc">3sg</span>, not <span class="sc">3.sg</span> &mdash; with gender added by a period only where you need it: <span class="sc">3sg.m</span> (Arabic <em>katab-at</em> &lsquo;she wrote&rsquo; is write.<span class="sc">pfv</span>-<span class="sc">3sg.f</span>).</p>
+  <figure class="scrollx"><table class="conv">
+    <tr><td><strong>Person&nbsp;&middot;&nbsp;number&nbsp;&middot;&nbsp;gender</strong></td><td><span class="sc">1&nbsp;&nbsp;2&nbsp;&nbsp;3</span> &nbsp;&middot;&nbsp; <span class="sc">sg&nbsp;&nbsp;pl&nbsp;&nbsp;du</span> &nbsp;&middot;&nbsp; <span class="sc">m&nbsp;&nbsp;f&nbsp;&nbsp;n</span></td></tr>
+    <tr><td><strong>Case</strong></td><td><span class="sc">nom&nbsp;&nbsp;acc&nbsp;&nbsp;gen&nbsp;&nbsp;dat&nbsp;&nbsp;obl&nbsp;&nbsp;erg&nbsp;&nbsp;abs</span></td></tr>
+    <tr><td><strong>Tense&nbsp;&middot;&nbsp;aspect&nbsp;&middot;&nbsp;mood</strong></td><td><span class="sc">pst&nbsp;&nbsp;prs&nbsp;&nbsp;fut</span> &nbsp;&middot;&nbsp; <span class="sc">pfv&nbsp;&nbsp;ipfv&nbsp;&nbsp;prf&nbsp;&nbsp;prog</span> &nbsp;&middot;&nbsp; <span class="sc">sbjv&nbsp;&nbsp;imp&nbsp;&nbsp;irr</span></td></tr>
+    <tr><td><strong>Other common</strong></td><td><span class="sc">def&nbsp;&nbsp;indf&nbsp;&nbsp;neg&nbsp;&nbsp;q&nbsp;&nbsp;cop&nbsp;&nbsp;aux&nbsp;&nbsp;pass&nbsp;&nbsp;caus&nbsp;&nbsp;refl&nbsp;&nbsp;rel&nbsp;&nbsp;dem&nbsp;&nbsp;poss</span></td></tr>
+  </table></figure>
+  <div class="box tip"><div class="bar">Keep a key</div>
+    <div class="body"><p>If you use an abbreviation that is not on the standard list, add it to a <strong>list of abbreviations</strong> at the front of the work. Most theses and journals require one anyway, and it costs nothing to build as you go.</p></div>
+  </div>
+
+  <h3>Worked example: Arabic root-and-pattern morphology</h3>
+  <p>Everything above quietly assumes morphology you can slice with a hyphen. Arabic is where that assumption breaks first. In <strong>root-and-pattern</strong> (templatic) morphology the grammatical meaning is woven <em>into</em> the stem, so there is frequently no segment to cut. The boundary symbols were built for exactly this.</p>
+
+  <p><strong>Plural two ways &mdash; the contrast that makes the rule click.</strong></p>
+  <figure class="igt-card">
+    <div class="cite">Arabic &mdash; sound plural (a suffix you can cut)</div>
+    <div class="igt"><div class="num">(a)</div><div>
+      <table class="gloss">
+        <tr class="obj"><td class="obj">muʕallim-uːn</td></tr>
+        <tr><td>teacher-<span class="sc">pl.nom</span></td></tr>
+      </table>
+      <div class="trans">&lsquo;teachers&rsquo; (nominative)</div>
+    </div></div>
+  </figure>
+  <figure class="igt-card">
+    <div class="cite">Arabic &mdash; broken plural (the stem itself reshapes)</div>
+    <div class="igt"><div class="num">(b)</div><div>
+      <table class="gloss">
+        <tr class="obj"><td class="obj">kutub</td></tr>
+        <tr><td>book.<span class="sc">pl</span></td></tr>
+      </table>
+      <div class="trans">&lsquo;books&rsquo; &nbsp;(singular <em>kitaːb</em>)</div>
+    </div></div>
+  </figure>
+  <div class="box note"><div class="bar">Same meaning, two mechanisms</div>
+    <div class="body"><p>Both words mean &lsquo;plural&rsquo;. The <strong>sound plural</strong> adds the suffix <em>-uːn</em> &mdash; a segment you can point to, so it takes a <strong>hyphen</strong> (the <span class="sc">pl.nom</span> after it joins with a period because that one suffix fuses number and case). The <strong>broken plural</strong> reshapes the stem from within (<em>kitaːb</em> &rarr; <em>kutub</em>); there is no segment to put a hyphen <em>before</em>, so the fused meaning takes a <strong>period</strong>: <em>book.<span class="sc">pl</span></em>.</p></div>
+  </div>
+
+  <p><strong>One word, both symbols at work.</strong></p>
+  <figure class="igt-card">
+    <div class="cite">Arabic &mdash; templatic stem&nbsp;+&nbsp;real suffix</div>
+    <div class="igt"><div class="num">(c)</div><div>
+      <table class="gloss">
+        <tr class="obj"><td class="obj">katab-tu</td></tr>
+        <tr><td>write.<span class="sc">pfv</span>-<span class="sc">1sg</span></td></tr>
+      </table>
+      <div class="trans">&lsquo;I wrote&rsquo;</div>
+    </div></div>
+  </figure>
+  <p>The stem <em>katab</em> fuses the root &radic;<em>k-t-b</em> &lsquo;write&rsquo; with perfective aspect through its vowel template &mdash; &lsquo;write&rsquo; and &lsquo;perfective&rsquo; cannot be separated, hence <strong>write.<span class="sc">pfv</span></strong> with a period. The subject suffix <em>-tu</em> (<span class="sc">1sg</span>) <em>is</em> a clean, sliceable affix, hence the <strong>hyphen</strong>.</p>
+
+  <p><strong>When the grammar lives in the template.</strong></p>
+  <figure class="igt-card">
+    <div class="cite">Arabic &mdash; Form&nbsp;II, a templatic causative</div>
+    <div class="igt"><div class="num">(d)</div><div>
+      <table class="gloss">
+        <tr class="obj"><td class="obj">darrasa</td></tr>
+        <tr><td>study.<span class="sc">caus.pfv</span></td></tr>
+      </table>
+      <div class="trans">&lsquo;he taught&rsquo; &nbsp;(&lsquo;caused to study&rsquo;)</div>
+    </div></div>
+  </figure>
+  <p>Form&nbsp;II doubles the middle radical of &radic;<em>d-r-s</em> (<em>darasa</em> &lsquo;study&rsquo; &rarr; <em>darrasa</em>) to add a causative sense, and the form here is <strong>perfective</strong>. The causative and the aspect are both carried by the template &mdash; you cannot hyphenate either off &mdash; so the three meanings join with periods: <strong>study.<span class="sc">caus.pfv</span></strong>, never <em>study-<span class="sc">caus</span></em>. Everything sits in the stem; there is no segment to hyphenate.</p>
+
+  <div class="box tip"><div class="bar">The whole rule in one question</div>
+    <div class="body"><p>A hyphen is a promise that you can cut the word at that point. The article <em>al-</em> (<span class="sc">def</span>-) and suffixes like <em>-tu</em> and <em>-uːn</em> keep that promise; root-and-pattern morphology does not. Before you type a hyphen, ask: <strong>can I physically cut the form here?</strong> If not, use a period.</p></div>
+  </div>
+
+  <!-- ========== 3 ========== -->
+  <h2 id="s3">3&nbsp;&nbsp;Why spaces fail, and the fix</h2>
+  <p>When it comes to putting your example on the page, those two top lines have to sit in a perfect vertical grid. That sounds trivial &mdash; and it is exactly where most people come unstuck.</p>
+  <p>Students reach for the spacebar because it looks like it works on screen. It does not, because Word uses a <em>proportional</em> font: <code>m</code> is wide, <code>i</code> is narrow, and a space is its own width. The start of each gloss word lands wherever the previous word happened to end, never under its partner. Change the font, the zoom, or add one word, and the whole thing slides apart.</p>
+
+  <div class="compare">
+    <div class="pane bad">
+      <div class="h">&#10007; TYPED WITH SPACES</div>
+      <div class="drift">
+        <div class="obj">Mereka di Jakarta sekarang</div>
+        <div>they in Jakarta now</div>
+      </div>
+      <div class="cap bad">the glosses never sit under their words</div>
+    </div>
+    <div class="pane good">
+      <div class="h">&#10003; BORDERLESS TABLE</div>
+      <table class="grid">
+        <tr><td class="obj">Mereka</td><td class="obj">di</td><td class="obj">Jakarta</td><td class="obj">sekarang</td></tr>
+        <tr><td>they</td><td>in</td><td>Jakarta</td><td>now</td></tr>
+      </table>
+      <div class="cap good">one item per cell, borders hidden in the final version</div>
+    </div>
+  </div>
+
+  <div class="box warn"><div class="bar">Don&rsquo;t do this</div>
+    <div class="body"><p><strong>Never align linguistic data with spaces or tabs.</strong> Their widths differ on every machine, so the example that looks perfect on your screen arrives broken on someone else&rsquo;s.</p></div>
+  </div>
+
+  <p><strong>The fix follows directly.</strong> Build the example as a <em>borderless table</em>: each column then has a fixed left edge. Put one <em>whole word</em> of the object line in each top cell (keep its internal hyphens together, because you align word-by-word, not morpheme-by-morpheme), its gloss in the cell directly below, and the free translation in one merged cell along the bottom. Hide the borders at the end, and what remains looks like hand-aligned text that can never drift.</p>
+
+  <div class="gridlabel">one column per word</div>
+  <div class="scrollx"><table class="grid" style="margin:0 auto;">
+    <tr><td class="obj">abur-u-n</td><td class="obj">ferma</td><td class="obj">güǧüna</td><td class="obj">amuq'-da-č</td></tr>
+    <tr><td>they-<span class="sc">obl</span>-<span class="sc">gen</span></td><td>farm</td><td>behind</td><td>stay-<span class="sc">fut</span>-<span class="sc">neg</span></td></tr>
+    <tr><td class="merged" colspan="4">&lsquo;Now their farm will not stay behind forever.&rsquo;</td></tr>
+  </table></div>
+  <div class="gridlabel" style="color:var(--soft);font-weight:400;">3 rows, bottom row merged into one wide cell</div>
+
+  <!-- ========== 4 ========== -->
+  <h2 id="s4">4&nbsp;&nbsp;Step by step in Word</h2>
+  <p>Menu names give <strong>Windows</strong> first, with the <strong>Mac</strong> variant in parentheses where it differs. The logic is identical in Google Docs; only the labels change. The screenshots throughout are taken in <strong>Word for Mac</strong>; the Windows ribbon looks a little different, but the commands are the same. Work with the borders <em>visible</em> the whole time; you need to see the grid. Hide them before you submit.</p>
+
+  <div class="box note"><div class="bar">Don&rsquo;t be intimidated</div>
+    <div class="body"><p>It looks like a lot of steps, but you only walk through them <em>once</em>. Build one clean example, save it as your template, and from then on every new example is just copy, paste, and edit the text.</p></div>
+  </div>
+
+  <ol class="steps">
+    <li><strong>Decide the segmentation first.</strong> Before you touch a table, write the two lines out and split the morphemes with hyphens. Each word in the object line must end up with the <em>same number of hyphens</em> as its gloss. Settle this now. It determines everything below.
+      <figure class="step-shot"><img class="sm" src="screenshots/step01.png" alt="step01" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step01.png):</b> the example written out in two lines with the hyphen breaks marked.</div></figure>
+    </li>
+    <li><strong>Count the words: that is your column count.</strong> You align <em>word by word</em>, not morpheme by morpheme: a hyphenated word such as <em>abur-u-n</em> lives in <em>one</em> cell, hyphens and all. So the number of columns equals the number of words in the object line, no more. (Example&nbsp;(1) has five words, so five columns.)</li>
+    <li><strong>Insert a 3-row table.</strong> <span class="ui">Insert &rarr; Table &rarr; Insert Table&hellip;</span> and type the exact size: <strong>3 rows</strong> (object, gloss, translation) by <strong>N columns</strong> (your word count). Typing the numbers is more reliable than dragging the little grid.</li>
+    <li><strong>Merge the bottom row.</strong> Select all the cells in the third row, then <span class="ui">Layout &rarr; Merge Cells</span> (or right-click <span class="ui">&rarr; Merge Cells</span>). This one full-width cell holds the translation and binds it into the table, creating a unit that moves together with the glossed example and never gets orphaned at a page break.
+      <figure class="step-shot"><img src="screenshots/step04.png" alt="step04" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step04.png):</b> third row selected, Merge Cells highlighted.</div></figure>
+    </li>
+    <li><strong>Fill it in, row by row.</strong> Do the top row first (one word per cell), then the gloss row beneath it (hyphens matching), then the merged bottom row (the idiomatic translation in &lsquo;single quotes&rsquo;). You can paste each piece straight from the two lines you wrote in Step&nbsp;1. Press <span class="kbd">Tab</span> to move from cell to cell. Do <em>not</em> press <span class="kbd">Tab</span> in the very last cell: it spawns a new row; if that happens, press <span class="kbd">Ctrl+Z</span> (Mac <span class="kbd">Cmd+Z</span>).
+      <figure class="step-shot"><img src="screenshots/step05.gif" alt="step05" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step05.png):</b> the table filled with words, glosses, and the merged translation.</div></figure>
+    </li>
+    <li><strong>Make grammatical labels real small caps.</strong> Never type capital letters. Type the label in lower case (<code>sg</code>, <code>pl</code>, <code>pfv</code>), select it, and apply <span class="ui">Small caps</span> via <span class="ui">Home &rarr; Font dialog</span> (the small arrow at the corner of the Font group), or the shortcut <span class="kbd">Ctrl+Shift+K</span> (Mac <span class="kbd">Cmd+Shift+K</span>) in most versions. Real small caps stay searchable and scale cleanly; typed capitals do neither.
+      <figure class="step-shot"><img src="screenshots/step06.png" alt="step06" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step06.png):</b> the Font dialog with &ldquo;Small caps&rdquo; ticked.</div></figure>
+    </li>
+    <li><strong>Number the example.</strong> Keep the number <em>outside</em> the glossing table, in a second table that wraps around it.
+      <ul class="tight">
+        <li>Below your finished glossing table, insert a new table with <strong>three columns</strong> and <strong>one row</strong>.</li>
+        <li>In the <strong>first column</strong>, type the example number: <strong>(1)</strong>, <strong>(2)</strong>, <strong>(32)</strong>, and so on.</li>
+        <li>In the <strong>second column</strong>, type the sub-example letter (<strong>a.</strong>, <strong>b.</strong>, <strong>c.</strong>) if your example has one; leave it empty if it does not.</li>
+        <li>In the <strong>third column</strong>, put the glossing table itself: select it, cut it (<span class="kbd">Ctrl+X</span>; Mac <span class="kbd">Cmd+X</span>), click in the third cell, and paste (<span class="kbd">Ctrl+V</span>; Mac <span class="kbd">Cmd+V</span>), or just drag the whole glossing table into the third cell.</li>
+      </ul>
+      <figure class="step-shot"><img src="screenshots/step07a.gif" alt="cutting the glossing table and pasting it into the third cell of the wrapper table" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step07a.gif):</b> the glossing table cut and pasted into the third cell of the wrapper table.</div></figure>
+      <p>Type the label as <strong>(1)</strong>, <strong>(32)</strong>, even <strong>(32a)</strong>; the cell fits whatever you type. Numbers run consecutively through the whole document.</p>
+
+      <h3>Make it sit straight</h3>
+      <p>A nested table tends to float to the bottom corner of its cell, leaving the number and letter stranded above it. The cure is to set <span class="ui">Text Wrapping</span> to <span class="ui">None</span> on <em>both</em> tables, and the <em>inner</em> glossing table is the one that matters most; it is easy to forget. For each table, click it, open <span class="ui">Table Properties &rarr; Table</span>, and under <span class="ui">Text Wrapping</span> choose <span class="ui">None</span>. Then select the outer table and apply <span class="ui">Layout &rarr; Align Top Left</span> so the number, the letter, and the object line all sit on the same line. If a stubborn gap still pushes the inner table down, delete the empty paragraph Word leaves <em>above</em> it (turn on formatting marks, click that paragraph mark, and forward-delete: <span class="kbd">Delete</span> on Windows, <span class="kbd">Fn+Delete</span> on Mac).</p>
+      <figure class="step-shot"><img src="screenshots/step07b.png" alt="step07b" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step07b.png):</b> Table Properties &rarr; Table tab with Text Wrapping set to None.</div></figure>
+
+      <h3>Adding more sub-examples (b, c, &hellip;)</h3>
+      <p>Only once <strong>a.</strong> sits straight. Don&rsquo;t start a new table; extend this one. To add <strong>b.</strong>:</p>
+      <ul class="tight">
+        <li>Add <strong>two</strong> rows to the bottom of the outer table (<span class="ui">Layout &rarr; Insert Below</span>).</li>
+        <li>Leave the first new row <em>empty</em>: that blank row is the gap between <strong>a.</strong> and <strong>b.</strong></li>
+        <li>In the next row, type <strong>b.</strong> in the letter column and nest its glossing table in the third column, repeating Steps&nbsp;3&ndash;7. Leave the number column blank; the number stays only on <strong>a.</strong></li>
+        <li>Repeat for <strong>c.</strong>, <strong>d.</strong>, &hellip; with an empty spacer row, then the letter and its nested table.</li>
+      </ul>
+      <p>Because the outer table is a <em>single</em> table, its number and letter columns keep one shared width, so the labels line up automatically, while each inner table sizes its own words independently. Remove the borders from every table at the end.</p>
+      <figure class="step-shot"><img src="screenshots/step07c.png" alt="outer table with rows for sub-examples a, b, c and empty spacer rows" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step07c.png):</b> the outer table with a row for each sub-example and an empty spacer row between.</div></figure>
+    </li>
+    <li><strong>Stop it breaking across pages.</strong> Right-click the table and choose <span class="ui">Table Properties</span> (Windows: the <span class="ui">Layout</span> tab &rarr; <span class="ui">Properties</span>), open the <span class="ui">Row</span> tab, and <em>untick</em> &ldquo;Allow row to break across pages.&rdquo; Your example will never split over a page boundary.
+      <figure class="step-shot"><img src="screenshots/step08.png" alt="step08" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step08.png):</b> Table Properties &rarr; Row tab, &ldquo;Allow row to break across pages&rdquo; unticked.</div></figure>
+    </li>
+    <li><strong>Build it once, then reuse it.</strong> Your first table is your template. The quick way: copy the whole table, paste it for the next example, and type over the text. The tidier way: save a <em>blank</em> copy as reusable content. Duplicate the finished, formatted table, then empty it in two parts: click inside the <em>inner</em> glossing table, select its cells, and press forward-delete (<span class="kbd">Delete</span> on Windows, <span class="kbd">Fn+Delete</span> on a Mac) to clear the words; then delete the number and letters from the outer table&rsquo;s cells by hand. (Don&rsquo;t select the whole outer table and delete; that wipes out the nested table.) Save the empty table via <span class="ui">Insert &rarr; Quick Parts &rarr; Save Selection</span> (Windows) or, on a Mac, the <span class="ui">Insert</span> menu in the macOS menu bar at the top of the screen (not the Insert tab in the ribbon) &rarr; <span class="ui">AutoText &rarr; New</span>. Give it any name you like. After that, inserting a fresh example is quick: open AutoText again (on a Mac, the <span class="ui">Insert</span> menu in the menu bar &rarr; <span class="ui">AutoText &rarr; AutoText</span>), type the name you gave it, and insert. A clean glossing table drops in, ready to fill.
+      <figure class="step-shot"><img src="screenshots/step09.png" alt="step09" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step09.png):</b> (Mac) Insert menu &rarr; AutoText &rarr; New.</div></figure>
+      <figure class="step-shot"><img src="screenshots/step09b.png" alt="step09b naming" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step09b.png):</b> the AutoText naming dialog (name it e.g. IGT).</div></figure>
+    </li>
+    <li><strong>Now the finishing touches: size the columns.</strong> The last few steps are cosmetic: do them only once the example is fully built and edited, because tight cells are fiddly to work in. First, run <span class="ui">Layout &rarr; AutoFit &rarr; AutoFit Contents</span> on <em>both</em> tables, the inner glossing table and the outer wrapper: every column shrinks to the width of its widest cell, the snug look of real glossed text, and the fix for any word that has wrapped onto two lines.
+      <figure class="step-shot"><img src="screenshots/step10.png" alt="step10" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step10.png):</b> Layout &rarr; AutoFit &rarr; AutoFit Contents.</div></figure>
+    </li>
+    <li><strong>Tighten the cell padding.</strong> With the inner glossing table selected, <span class="ui">Layout &rarr; Cell Margins</span>: set <strong>Left</strong> and <strong>Right</strong> to about <strong>0.04&ndash;0.05&nbsp;cm</strong>, and <strong>Top</strong> and <strong>Bottom</strong> to <strong>0</strong>. This closes the gaps so the words read as one grid rather than scattered boxes. Give the <em>outer</em> numbering table a little more, about <strong>0.07&nbsp;cm</strong> a side, so the number, letter, and example are not cramped together. Keep the spacing roomy until this point; tightening earlier just makes the cells small and awkward to type in.
+      <figure class="step-shot"><img src="screenshots/step11.png" alt="step11" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step11.png):</b> the Cell Margins dialog with the values entered.</div></figure>
+    </li>
+    <li><strong>Shrink the row height if the lines look too far apart.</strong> Sometimes Word sets a minimum row height (0.52&nbsp;cm in this example, as you can see in Step&nbsp;8) that opens an ugly gap between the object and gloss lines. Select the inner glossing table and open <span class="ui">Table Properties &rarr; Row</span> (the same tab as Step&nbsp;8; right-click <span class="ui">&rarr; Table Properties</span> on a Mac). Untick <strong>Specify height</strong> so each row hugs its text, or, if you need a fixed height, set <span class="ui">Row height is: At least</span> with a small value.
+      <figure class="step-shot"><img src="screenshots/step12.png" alt="row height" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step12.png):</b> Table Properties &rarr; Row tab, &ldquo;Specify height&rdquo; unticked or set low.</div></figure>
+    </li>
+    <li><strong>Remove the borders.</strong> Do this only when the example is finished and you are ready to submit. Do this on <em>each</em> table separately, the inner glossing table and the outer wrapper. For each one, select the table (click the move handle, the small box at its top-left corner), then <span class="ui">Table Design &rarr; Borders &rarr; No Border</span> (Mac: <span class="ui">Table &rarr; Borders &rarr; None</span>). The grid disappears; the alignment stays. Any faint lines left on screen are non-printing <span class="ui">gridlines</span>, not borders; hide them with <span class="ui">Layout &rarr; View Gridlines</span> if they distract you.
+      <figure class="step-shot"><img src="screenshots/step13.png" alt="step12" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="shot" style="display:none"><b>Screenshot pending (step13.png):</b> Borders dropdown with &ldquo;No Border&rdquo; chosen, before and after.</div></figure>
+    </li>
+    <li><strong>And last: italicise the object line.</strong> The top line &mdash; the language data itself &mdash; is set in <em>italics</em>. The gloss line is not, and neither is the translation. Select the object row and press <span class="kbd">Ctrl+I</span> (Mac <span class="kbd">Cmd+I</span>).
+      <p>Leave it to the end deliberately. Italicising as you type makes the cells harder to read while you are still fixing hyphens, and it is the step most often forgotten &mdash; so give it a moment of its own, once everything else is settled. It is the difference between a table of words and a glossed example.</p>
+    </li>
+  </ol>
+
+  <p>Put together, your finished example looks like this:</p>
+  <figure class="step-shot"><img class="sm" src="screenshots/final.png" alt="the finished, formatted glossed example with sub-examples a, b, c"></figure>
+
+  <div class="box note"><div class="bar">When it goes wrong</div>
+    <div class="body">
+      <ul class="tight">
+        <li><strong>A word wrapped onto two lines</strong> &rarr; the column is too narrow (run <span class="ui">AutoFit Contents</span>, Step&nbsp;10), or you pressed <span class="kbd">Enter</span> inside the cell by mistake; delete the stray line break.</li>
+        <li><strong>A gloss is not under its word</strong> &rarr; your rows have different column counts. Recount: columns = words (Step&nbsp;2).</li>
+        <li><strong>An empty row appeared at the bottom</strong> &rarr; you pressed <span class="kbd">Tab</span> in the last cell. Undo it.</li>
+        <li><strong>Faint lines remain after <span class="ui">No Border</span></strong> &rarr; those are non-printing gridlines, not borders; they will not appear in print or PDF.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========== 5 ========== -->
+  <h2 id="s5">5&nbsp;&nbsp;Copy-ready checklist</h2>
+  <div class="cols">
+    <div>
+      <div class="box note"><div class="bar">Before you submit, confirm</div>
+        <div class="body">
+          <ul class="check">
+            <li>Object and gloss have equal hyphen counts.</li>
+            <li>Object line italicised &mdash; gloss and translation are not.</li>
+            <li>Grammatical labels in <span class="sc">small caps</span>, not typed capitals.</li>
+            <li>Non-segmentable meanings joined with a period (go.<span class="sc">pst</span>), not a hyphen.</li>
+            <li>Abbreviations drawn from the standard list, in <span class="sc">small caps</span>.</li>
+            <li>Table borders removed (no visible grid).</li>
+            <li>Cell margins tightened.</li>
+            <li>Translation in &lsquo;single quotes&rsquo;, below the table.</li>
+            <li>Example numbered; numbering continuous.</li>
+            <li>Row set not to break across pages.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="box tip"><div class="bar">One habit worth carrying everywhere</div>
+    <div class="body"><p>Nothing in a thesis or paper should break across a page: not a table, and not a glossed example. Examiners and instructors notice it at once, and a table or example split over two pages reads as inattention. Make Step&nbsp;8 (untick &ldquo;Allow row to break across pages&rdquo;) a reflex for <em>every</em> table you build, not just glossed ones.</p></div>
+  </div>
+
+  <p style="font-size:15px;color:#1C1C1C;margin-top:26px;"><strong>Further reading.</strong> The complete set of conventions is in the <a href="https://www.eva.mpg.de/lingua/pdf/Glossing-Rules.pdf">Leipzig Glossing Rules</a> (PDF).</p>
+  <p class="src"><strong>Source.</strong> Comrie, B., Haspelmath, M. &amp; Bickel, B. <a href="https://www.eva.mpg.de/lingua/pdf/Glossing-Rules.pdf"><em>The Leipzig Glossing Rules: Conventions for interlinear morpheme-by-morpheme glosses</em></a> (PDF). Max Planck Institute for Evolutionary Anthropology &amp; University of Leipzig (revised 2008; last changed 2015). Example (1) Lezgian is drawn from the Rules document.</p>
+
+</div><!-- /pad -->
+</div><!-- /wrap -->
+<p style="color:#586771;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;margin:26px 0 0;">Last reviewed: July&nbsp;2026 &nbsp;&middot;&nbsp; Department of Linguistics, King Saud University</p>
+</body>
+</html>

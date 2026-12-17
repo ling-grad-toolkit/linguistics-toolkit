@@ -1,0 +1,51 @@
+% ===========================================================
+%  Linguistics LaTeX Starter — XeLaTeX / Unicode IPA edition
+%  KSU Department of Linguistics — Graduate Toolkit
+%
+%  >>> COMPILE THIS WITH XeLaTeX, not pdfLaTeX <<<
+%    - Overleaf / Murfy: set the compiler to XeLaTeX.
+%    - On your computer: run  xelatex  instead of  pdflatex.
+%
+%  You also need an IPA-complete font installed: Charis SIL or
+%  Doulos SIL (both free from SIL). Then you type IPA directly.
+%  If a symbol is blank in the PDF, the font is the culprit.
+% ===========================================================
+
+\documentclass{article}
+
+% ---- Packages (order matters: gb4e LAST, after forest) ----
+\usepackage[linguistics]{forest}   % syntax trees
+\usepackage{fontspec}              % choose system fonts (XeLaTeX only)
+\setmainfont{Charis SIL}           % an IPA-complete font: type IPA directly
+\usepackage{gb4e}                  % numbered examples + glosses (keep last!)
+
+\let\eachwordone=\itshape          % italicise the top line of every example
+
+\begin{document}
+
+% ---- 1. A numbered example ----
+\begin{exe}
+\ex The cat chased the bird.
+\ex[*]{The cat chased the.}        % [*] marks it ungrammatical
+\end{exe}
+
+% ---- 2. An interlinear glossed example ----
+\begin{exe}
+\ex
+\gll katab-a l-walad-u risaːlat-an \\
+     write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy.\textsc{sg}-\textsc{nom} letter.\textsc{sg}-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'
+\end{exe}
+
+% ---- 3. A syntax tree ----
+\begin{forest}
+[S
+  [NP [D [the]] [N [boy]]]
+  [VP [V [wrote]] [NP [D [a]] [N [letter]]]]
+]
+\end{forest}
+
+% ---- 4. IPA, typed directly (no \textipa, no input codes) ----
+The vowel in `cat' is [kʰæt]; schwa is [ə].
+
+\end{document}

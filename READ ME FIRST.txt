@@ -1,0 +1,22 @@
+LINGUISTICS GRADUATE TOOLKIT
+Department of Linguistics
+
+HOW TO OPEN IT
+  Double-click  index.html
+  It opens in your web browser. Everything else is reached from that page.
+
+WHAT YOU NEED
+  Nothing. No install, no internet connection required.
+  (With an internet connection the guides use their proper typefaces.
+   Offline they fall back to your system fonts and remain fully readable.)
+
+WORKS ON
+  Mac, Windows, Linux. Any modern browser.
+
+IF THE IPA OR ARABIC SYMBOLS LOOK WRONG
+  Install Charis SIL (free, from SIL International). This is worth doing
+  anyway -- it fixes missing symbols in Word, in slides, and in R as well.
+
+TO SHARE IT
+  Send the whole folder, or zip it. Keep the folder structure intact:
+  the guides link to each other and to their images by relative path.

@@ -1,0 +1,49 @@
+% ===========================================================
+%  Linguistics LaTeX Starter
+%  KSU Department of Linguistics — Graduate Toolkit
+%
+%  A ready-to-compile file. Compile it with pdfLaTeX, then
+%  change things, compile again, and watch what happens.
+%  (Companion to the "LaTeX for Linguistics" guide.)
+% ===========================================================
+
+\documentclass{article}
+
+% ---- Packages -------------------------------------------------
+%  ORDER MATTERS: gb4e must come LAST, after forest.
+\usepackage[linguistics]{forest}   % syntax trees
+\usepackage{tipa}                  % IPA symbols
+\usepackage{gb4e}                  % numbered examples + glosses  (keep last!)
+
+\let\eachwordone=\itshape          % italicise the top line of every example
+
+\begin{document}
+
+% ---- 1. A plain numbered example ------------------------------
+\begin{exe}
+\ex The cat chased the bird.
+\ex[*]{The cat chased the.}        % the [*] marks it ungrammatical
+\end{exe}
+
+% ---- 2. An interlinear glossed example ------------------------
+%  The two lines under \gll must have the SAME number of
+%  space-separated chunks, so they line up column by column.
+\begin{exe}
+\ex
+\gll katab-a l-walad-u \textipa{risa:lat-an} \\
+     write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy.\textsc{sg}-\textsc{nom} letter.\textsc{sg}-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'
+\end{exe}
+
+% ---- 3. A syntax tree -----------------------------------------
+\begin{forest}
+[S
+  [NP [D [the]] [N [boy]]]
+  [VP [V [wrote]] [NP [D [a]] [N [letter]]]]
+]
+\end{forest}
+
+% ---- 4. Some IPA, inline in a sentence ------------------------
+The word \emph{cat} is pronounced \textipa{[k\super h\ae t]}.
+
+\end{document}

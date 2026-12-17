@@ -1,0 +1,91 @@
+% ============================================================
+%  Arabic interlinear — TIGHTENED inter-tier spacing
+%  KSU Department of Linguistics — Graduate Toolkit
+%
+%  >>> COMPILE WITH XeLaTeX <<<  (Overleaf: set compiler to XeLaTeX)
+%
+%  WHAT CHANGED vs. the original starter:
+%  The Arabic citation line (set in Amiri) is very TALL because the
+%  harakat/diacritics add height and depth. gb4e therefore leaves a
+%  large gap before the \gll transcription block. We pull the block
+%  up with the optional argument on the line break:  \\[-\arabicgap]
+%
+%  >>> TUNE ONE NUMBER:  \arabicgap  <<<
+%  Bigger value = tighter (block moves up). Start at 6pt.
+%  If a diacritic ever touches the line below, reduce it (e.g. 4pt).
+% ============================================================
+
+\documentclass{article}
+\usepackage[linguistics]{forest}
+\usepackage{fontspec}
+\setmainfont{Charis SIL}                    % an IPA-complete font: type IPA directly
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{etoolbox}
+\usepackage{gb4e}                            % keep LAST
+
+% ====================================================================
+%  FIX 1 — the gap BETWEEN THE TWO GLOSS TIERS (object line <-> gloss)
+%  This is the gap most people mean by "the lines are too far apart".
+%  In gb4e that gap is one \baselineskip, built from the \strut in each
+%  word box. gb4e also forces \baselinestretch{1}\selectfont inside every
+%  gloss, which SILENTLY OVERRIDES \linespread / \setstretch / \singlespacing
+%  — so those do nothing here. The lever that works is the LEADING the gloss
+%  inherits, reduced per-example via \fontsize. The hook below applies it to
+%  every gb4e example automatically. Verified under XeLaTeX.
+%  >>> TUNE ONE NUMBER: \glosslead  (smaller = tighter; 0.80 tight, 0.95 loose)
+\makeatletter
+\newcommand{\glosslead}{0.85}
+\AtBeginEnvironment{exe}{\@tempdima=\f@size pt \@tempdima=\glosslead\@tempdima
+  \fontsize{\f@size}{\@tempdima}\selectfont}
+\makeatother
+% ====================================================================
+%  FIX 2 — the gap BELOW THE ARABIC SCRIPT (citation) LINE, before \gll.
+%  The Amiri line is tall (harakat add height), so gb4e leaves a big gap
+%  before the transcription block. Pull it up with \\[-\arabicgap].
+%  Bigger \arabicgap = tighter. (This is a DIFFERENT gap from Fix 1.)
+\newlength{\arabicgap}
+\setlength{\arabicgap}{6pt}                  % <-- tune this
+
+\begin{document}
+
+% ============================================================
+% A.  Citation line (Arabic script) over IPA + gloss + translation
+%     This is the layout in your "YOU GET" panels.
+%     The ONLY change from before is  \\[-\arabicgap]  after the
+%     Arabic sentence — it closes the space you circled.
+% ============================================================
+\begin{exe}
+\ex \textarabic{كَتَبَ الْوَلَدُ رِسَالَةً.}\\[-\arabicgap]
+\gll katab-a l-walad-u risaːlat-an \\
+     write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy-\textsc{nom} letter-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'
+\end{exe}
+
+% The coffee example, same fix — apply \\[-\arabicgap] the same way:
+\begin{exe}
+\ex \textarabic{شَرِبَ الْوَلَدُ الْقَهْوَةَ.}\\[-\arabicgap]
+\gll ʃarib-a l-walad-u l-qahwat-a \\
+     drink-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy-\textsc{nom} \textsc{def}-coffee-\textsc{acc} \\
+\glt `The boy drank the coffee.'
+\end{exe}
+
+% ============================================================
+% B.  Fully aligned version (Arabic SCRIPT as its own tier, \glll).
+%     Here the three tiers are one aligned block, so the gap is the
+%     GLUE BETWEEN ROWS, not a \\ break. Reduce it by lowering
+%     \lineskip locally inside the group (uncomment to try):
+% ============================================================
+\begin{exe}
+\ex
+{\let\eachwordone=\arabicfont
+ % \setlength{\lineskip}{-1pt}   % <-- uncomment/tune to tighten rows
+\glll كَتَبَ الْوَلَدُ رِسَالَةً \\
+katab-a l-walad-u risaːlat-an \\
+write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy-\textsc{nom} letter-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'}
+\end{exe}
+
+\end{document}

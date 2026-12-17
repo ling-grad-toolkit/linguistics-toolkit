@@ -1,0 +1,404 @@
+% !TEX program = xelatex
+% =====================================================================
+%  King Saud University — Master's / PhD thesis (LaTeX template)
+%  Linguistics edition · Graduate Toolkit, KSU Dept. of Linguistics
+%
+%  >>> HOW TO TURN THIS FILE INTO A PDF <<<
+%  Build with XeLaTeX (NOT the usual pdfLaTeX), or the fonts and the
+%  Arabic text will not come out right.
+%     - On Overleaf: click "Menu" (top-left) and set Compiler = XeLaTeX.
+%       Overleaf builds the reference list for you automatically.
+%     - On your own computer: build with "latexmk" (set this up once in
+%       your editor — see the README). It runs every step for you,
+%       including the reference list.
+%  (For the curious: a full build behind the scenes is
+%   xelatex -> biber -> xelatex -> xelatex. latexmk just does it for you.)
+%
+%  Based on KSU's official Word template ("صيغة تجريبية لقوالب رسائل
+%  الماجستير والدكتوراه"). Matches: US Letter; 1 in margins with a
+%  1.5 in left binding margin; Times New Roman 12 pt; double-spaced
+%  body; roman front-matter / arabic body page numbers (top-right);
+%  bilingual (English + Arabic) title page and abstract.
+%
+%  !! VERIFY against the current Deanship of Graduate Studies rules
+%     before you submit — official specs change. (Template built 2026.)
+% =====================================================================
+\documentclass[12pt,letterpaper]{report}
+
+% ---------- Fonts (XeLaTeX) -------------------------------------------
+\usepackage{fontspec}
+% KSU requires Times New Roman -- but that is a Microsoft font. It comes with
+% Windows and Mac, yet it cannot be shared freely, so free online editors like
+% Overleaf do not have it. "TeX Gyre Termes" (used here) is a FREE font built
+% to look identical to Times New Roman in print, so the template looks right
+% AND works everywhere with nothing to install. Leave this line as is.
+\setmainfont{TeX Gyre Termes}
+% Only on your own computer, if you actually have Times New Roman and want the
+% literal Microsoft font, swap the line above for the one below. (Don't use it
+% for a project you share online -- Overleaf won't have it.)
+%     \setmainfont{Times New Roman}
+
+% ---------- Arabic (for the bilingual title + abstract) ---------------
+% This sets up the Arabic used on the title page and abstract, with the
+% free "Amiri" font (already on Overleaf). If you build on your own
+% computer and the Arabic looks wrong or missing, install Amiri (free) —
+% or change "Amiri" on the line below to another Arabic font you have,
+% such as "Scheherazade New" or "Noto Naskh Arabic".
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}   % Script=Arabic = letter-joining
+
+% ---------- Page geometry: Letter, 1in margins, 1.5in left (binding) --
+\usepackage[letterpaper,top=1in,right=1in,bottom=1in,left=1.5in]{geometry}
+
+% ---------- Double spacing (body) ------------------------------------
+\usepackage{setspace}
+\doublespacing
+
+% ---------- Graphics (KSU logo) --------------------------------------
+\usepackage{graphicx}
+
+% ---------- Tables & captions (figure/table examples) ----------------
+\usepackage{booktabs}              % professional table rules (\toprule etc.)
+\usepackage[labelsep=period]{caption} % "Figure 1." / "Table 1." (period, not colon)
+\usepackage{float}                 % [H] placement when you want it exactly here
+
+% =====================================================================
+%  LAYOUT FORMATTING  (page numbers, heading style, table of contents)
+%  The next few blocks set up the official KSU look automatically.
+%  You normally do NOT need to change anything here — if you just want to
+%  write your thesis, skip down to "EDIT YOUR DETAILS HERE".
+% =====================================================================
+
+% ---------- Page numbers: top-right, no rule -------------------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{titlesec}
+\AtBeginDocument{%
+  \titleformat{\chapter}[hang]{\normalfont\large\filcenter}{}{0pt}{\MakeUppercase}%
+  \titleformat{name=\chapter,numberless}[hang]{\normalfont\large\filcenter}{}{0pt}{\MakeUppercase}%
+  \titlespacing*{\chapter}{0pt}{0pt}{16pt}%
+  \titleformat{\section}[hang]{\normalfont\normalsize\filcenter}{}{0pt}{\MakeUppercase}%
+  \titlespacing*{\section}{0pt}{12pt}{4pt}%
+  % subsection: left-aligned, bold, normal size (a clear step below sections)
+  \titleformat{\subsection}[hang]{\normalfont\normalsize\bfseries}{}{0pt}{}%
+  \titlespacing*{\subsection}{0pt}{10pt}{3pt}%
+}
+
+% ---------- Table of contents styling (non-bold chapter entries) ----
+\usepackage{tocloft}
+\renewcommand{\cftchapfont}{\normalfont}      % chapter titles: not bold
+\renewcommand{\cftchappagefont}{\normalfont}  % chapter page numbers: not bold
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}} % dot leaders for chapters
+\setlength{\cftbeforechapskip}{6pt}
+% ToC / LoF / LoT titles: non-bold, centered (deferred so bidi cannot re-bold them)
+\AtBeginDocument{%
+  \renewcommand{\cfttoctitlefont}{\hfill\normalfont\large}%
+  \renewcommand{\cftaftertoctitle}{\hfill}%
+  \renewcommand{\cftloftitlefont}{\hfill\normalfont\large}%
+  \renewcommand{\cftafterloftitle}{\hfill}%
+  \renewcommand{\cftlottitlefont}{\hfill\normalfont\large}%
+  \renewcommand{\cftafterlottitle}{\hfill}%
+}
+
+% ---------- Syntax trees (forest) ------------------------------------
+% Lets you draw syntax trees (there is a ready example in the
+% Introduction chapter below). Keep it above the gb4e block that follows.
+\usepackage[linguistics]{forest}   % syntax trees
+
+% =====================================================================
+%  REFERENCES  (bibliography + in-text citations)
+% =====================================================================
+%  Your sources live in the file "references.bib". You cite them in the
+%  text with \textcite{key} or \parencite{key}, and the reference list at
+%  the end of the thesis is built automatically from the ones you cite.
+%
+%  >> IMPORTANT: references only show up if you compile with "biber", not
+%     XeLaTeX alone. Overleaf runs biber for you automatically. On your
+%     own computer, build with latexmk so it does the same (see README).
+%     If your reference list is empty, biber did not run.
+%
+%  STYLE: This template uses "authoryear". It is built into LaTeX, so the
+%  template compiles on ANY computer or editor with nothing extra to
+%  install. It is very close to the Unified Style Sheet for Linguistics.
+%
+%  Want the EXACT Unified Style Sheet? It needs one free add-on called
+%  "biblatex-unified". What you do depends on WHERE you write:
+%
+%     - If you write online (Overleaf or a similar website):
+%       nothing to install. Go straight to the next step.
+%
+%     - If you write on your own computer:
+%       install the add-on ONE time. Open the "Terminal" app, type the
+%       line below, and press Enter (you only ever do this once):
+%           tlmgr install biblatex-unified
+%
+%  Then, on the \usepackage line below, change   style=authoryear
+%  to   style=unified   and leave everything else exactly as it is.
+%
+%  The two name options below already match the Unified Style Sheet:
+%     maxcitenames=2  -> in the TEXT: 1-2 authors are named in full;
+%                        3 or more become "Smith et al."
+%     maxbibnames=99  -> in the LIST: every author is spelled out in full
+%                        (the Unified Style Sheet never uses "et al." there)
+% ---------------------------------------------------------------------
+\usepackage{csquotes}   % recommended companion to biblatex (correct quote marks)
+\usepackage[backend=biber,style=authoryear,maxcitenames=2,maxbibnames=99,language=american]{biblatex}
+\addbibresource{references.bib}   % <-- your bibliography file
+\AtBeginBibliography{\raggedright}
+
+% ---------- Linguistics examples & glosses (gb4e) --------------------
+% gb4e creates numbered examples and word-by-word ("interlinear") glosses
+% (see the ready example in the Introduction chapter below).
+% IMPORTANT: keep this as the LAST package loaded and do not move it above
+% the others — it must come last or you may get confusing errors.
+\usepackage{etoolbox}              % (needed by the gloss-spacing fix below)
+\usepackage{gb4e}                  % numbered examples + interlinear glosses
+\noautomath                        % keep this line: without it, the ^ and _
+                                   % symbols misbehave and images can break
+\let\eachwordone=\itshape          % shows the example (object-language) line in italics
+
+% --- Tighten the gap between the object line and the gloss line ---------
+% This document is double-spaced, but gb4e already single-spaces glosses,
+% so double-spacing is NOT the cause of a loose gloss. The real gap is one
+% \baselineskip built into gb4e's word struts, and gb4e overrides
+% \linespread/\setstretch inside glosses — so the only thing that works is
+% reducing the LEADING the gloss inherits. This hook does that for every
+% example automatically.  Tune \glosslead: smaller = tighter (0.80–0.95).
+\makeatletter
+\newcommand{\glosslead}{0.85}
+\AtBeginEnvironment{exe}{\@tempdima=\f@size pt \@tempdima=\glosslead\@tempdima
+  \fontsize{\f@size}{\@tempdima}\selectfont}
+\makeatother
+
+% =====================================================================
+%  EDIT YOUR DETAILS HERE
+% =====================================================================
+\newcommand{\Title}{TITLE OF THESIS / DISSERTATION}
+% Type your Arabic title/name between the { } below. If it looks "flipped"
+% (left-to-right) in your editor, that's just the editor — the PDF is fine.
+% (See the fuller note at the Arabic abstract.) Don't retype it backwards.
+\newcommand{\TitleAR}{\textarabic{عنوان رسالة الماجستير/الدكتوراه باللغة العربية}}
+\newcommand{\Author}{STUDENT NAME}
+\newcommand{\AuthorAR}{\textarabic{اسم الطالب/ة}}
+\newcommand{\StudentID}{445123456}
+% To finalize for a single program, delete the option that does not apply
+% (and the " / " separator) in \Degree below.
+\newcommand{\Degree}{Master of Arts in Theoretical Linguistics / Doctor of Philosophy in Linguistics}
+\newcommand{\Dept}{Department of Linguistics}
+\newcommand{\College}{College of Language Sciences}
+\newcommand{\Supervisor}{Dr. Supervisor Name}
+\newcommand{\YearGH}{2026 G / 1447 H}
+
+\begin{document}
+
+% =====================================================================
+%  TITLE PAGE  (page i, no number printed)
+% =====================================================================
+\thispagestyle{empty}
+% --- Title page only: center content on the physical page (cancel the 0.5in
+%     left binding offset just for this page; body keeps the 1.5in margin). ---
+\newgeometry{letterpaper,top=1in,right=1.25in,bottom=1in,left=1.25in}
+\vspace*{-2.3cm}
+\noindent\hspace*{-0.25in}%   logo flush to the true left (binding) margin, matching the KSU template
+\makebox[0pt][l]{%
+  \IfFileExists{img/ksu_logo.png}%
+    {\includegraphics[width=5cm]{img/ksu_logo.png}}%
+    {[KSU logo here --- upload img/ksu_logo.png to your project]}%
+}\par
+\vspace{1.2cm}
+\begin{center}
+  {\Title}\par
+  \vspace{4pt}
+  {\TitleAR}\par
+\end{center}
+\vspace{0.8cm}
+
+\begin{spacing}{2}
+\noindent A thesis/dissertation submitted in partial fulfillment of the
+requirements for the \Degree{}, \Dept{}, \College{},
+King Saud University.
+\end{spacing}
+
+\vfill
+\begin{center}
+  BY\par
+  \Author\par
+  \StudentID\par
+  \vspace{1.2cm}
+  Supervised by\par
+  \Supervisor\par
+\end{center}
+\vfill
+\begin{center}\YearGH\end{center}
+\clearpage
+\restoregeometry   % back to 1.5in left binding margin for the rest of the thesis
+
+% =====================================================================
+%  FRONT MATTER  (roman numerals, starting at ii)
+% =====================================================================
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+% ---------- Approval / signature page (ii) ----------------------------
+\begin{center}
+  \Title\par
+  \Author\par
+\end{center}
+\vspace{6pt}
+\begin{spacing}{2}
+\noindent This thesis/dissertation is approved as a creditable and
+independent investigation by a candidate for the \Degree{}
+and is acceptable for meeting the thesis requirements for this degree.
+\end{spacing}
+\vspace{2.2cm}
+
+% Signature blocks (right-hand side). Repeat / remove as needed.
+\newcommand{\sigline}[2]{%
+  \par\vspace{1.1cm}\hfill\begin{minipage}{0.62\textwidth}%
+  \rule{\textwidth}{0.4pt}\\[2pt]%
+  \begin{onehalfspacing}#1\\ #2\hfill Date\end{onehalfspacing}%
+  \end{minipage}}
+\sigline{Advisor Name, Ph.D.}{Thesis Advisor}
+\sigline{Committee Member Name, Ph.D.}{Committee Member}
+\sigline{Committee Member Name, Ph.D.}{Committee Member}
+\clearpage
+
+% ---------- Dedication (iii) ------------------------------------------
+\begin{center}\vspace*{3cm}\textit{This thesis is dedicated to \ldots}\end{center}
+\clearpage
+
+% ---------- Acknowledgements (iv) -------------------------------------
+\begin{center}ACKNOWLEDGEMENTS\end{center}
+\vspace{6pt}
+Write your acknowledgements here in full sentences.
+\clearpage
+
+% ---------- Abstract — English (v) ------------------------------------
+\begin{center}
+  ABSTRACT\par
+  \Title\par
+  \Author\par
+  \YearGH\par
+\end{center}
+\vspace{6pt}
+Write your abstract here. (No more than 350 words.)
+\clearpage
+
+% ---------- Abstract — Arabic / الخلاصة (vi) --------------------------
+% ABOUT THE ARABIC BELOW: some editors show Arabic text "flipped"
+% (left-to-right) on screen. That is only how your editor draws it — the
+% text is stored correctly and the PDF always comes out right-to-left as
+% it should. Do NOT try to "fix" it by retyping the letters backwards;
+% that would actually break it.
+\begin{Arabic}
+\begin{center}
+  الخلاصة\par
+  عنوان رسالة الماجستير/الدكتوراه\par
+  اسم الطالب/ة\par
+  ٢٠٢٦ م / ١٤٤٧ هـ\par
+\end{center}
+\vspace{6pt}
+أكتب الخلاصة هنا
+\end{Arabic}
+\clearpage
+
+% ---------- Contents / Lists ------------------------------------------
+% Suppress tocloft auto-titles; print our own centered, non-bold headings
+\renewcommand{\contentsname}{}
+\renewcommand{\listfigurename}{}
+\renewcommand{\listtablename}{}
+\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftaftertoctitleskip}{0pt}
+\setlength{\cftbeforeloftitleskip}{0pt}\setlength{\cftafterloftitleskip}{0pt}
+\setlength{\cftbeforelottitleskip}{0pt}\setlength{\cftafterlottitleskip}{0pt}
+\newcommand{\frontheading}[1]{\begin{center}{\normalfont\large\MakeUppercase{#1}}\end{center}\vspace{6pt}}
+\begin{singlespacing}
+\frontheading{Contents}
+\tableofcontents
+\clearpage
+\frontheading{List of Figures}
+\listoffigures
+\clearpage
+\frontheading{List of Tables}
+\listoftables
+\clearpage
+\end{singlespacing}
+
+% =====================================================================
+%  BODY  (arabic numerals, starting at 1)
+% =====================================================================
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+Write your introduction here. You can cite work like \textcite{leipzig2008}
+and \textcite{carnie2021}, and the references list itself follows the
+Unified Style Sheet for Linguistics.
+
+% Numbered, glossed example (gb4e) — ready to use:
+\begin{exe}
+\ex
+\gll katab-a l-walad-u risaːlat-an \\
+     write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy.\textsc{sg}-\textsc{nom} letter.\textsc{sg}-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'
+\end{exe}
+
+% A syntax tree (forest):
+\begin{center}
+\begin{forest}
+[S [NP [D [the]] [N [boy]]] [VP [V [wrote]] [NP [D [a]] [N [letter]]]]]
+\end{forest}
+\end{center}
+
+% =====================================================================
+%  EXAMPLE FIGURE (caption below) and TABLE (caption above) — KSU style
+% =====================================================================
+
+% ---- Figure: vowel formant chart ----
+% TIP: crop blank margins out of the image FILE (this sample already is),
+% rather than with trim={...} in LaTeX — then this line stays simple and works
+% for ANY figure you drop in. Also keep image filenames space-free.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{img/vowel_chart.pdf}
+  \caption{F1-F2 vowel chart for English monophthongs (approximate adult-male
+           formant values). Axes are reversed so that the layout mirrors the
+           articulatory vowel space.}
+  \label{fig:vowels}
+\end{figure}
+
+% ---- Table: Leipzig glossing abbreviations, captioned above (booktabs) ----
+\begin{table}[H]
+  \centering
+  \caption{Leipzig glossing abbreviations used in example~(1).}
+  \label{tab:glosses}
+  \begin{tabular}{l l l}
+    \toprule
+    Abbreviation & Category & Gloss \\
+    \midrule
+    \textsc{pfv} & Aspect      & perfective        \\
+    \textsc{def} & Determiner  & definite article  \\
+    \textsc{nom} & Case        & nominative        \\
+    \textsc{acc} & Case        & accusative        \\
+    \textsc{indf}& Determiner  & indefinite        \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\chapter{Background}
+Write the next chapter here.
+
+\chapter{Conclusion}
+Write your conclusion here.
+
+% =====================================================================
+%  REFERENCES  (Unified Style Sheet)
+% =====================================================================
+\printbibliography[title={REFERENCES}]
+
+\end{document}

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managing References — Zotero, Word, and the Unified Style Sheet</title>
+<style>
+  :root{
+    --ink:#1C1C1C; --accent:#008DC3; --accentd:#00709C; --warn:#6A0320;
+    --good:#2E7D52; --bad:#B23A48; --panel:#F4F3F1; --panelln:#E9ECEE; --soft:#586771; --aubergine:#6E3B52;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    /* ---- house type scale: six steps, no ad-hoc sizes ---- */
+    --t-h2:23px; --t-h3:17px; --t-lead:17px;
+    --t-body:16px;   /* ALL reading text: prose, boxes, lists (NOT tables) */
+    --t-small:14px;  /* captions, side-notes, sources, TABLES */
+    --t-label:12px;  /* uppercase labels, table heads, tags */
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#F4F3F1;color:var(--ink);font-family:var(--serif);
+       font-size:var(--t-body);line-height:1.6;}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;padding:0 0 60px;
+        box-shadow:0 0 24px rgba(0,0,0,.06);}
+  .pad{padding:0 46px;}
+  p{margin:0 0 16px;text-wrap:pretty;}
+  li{text-wrap:pretty;}
+  em{font-style:italic;}
+  /* ---- title banner ---- */
+  header{position:relative;background:var(--ink);color:#fff;padding:30px 46px 24px;border-bottom:4px solid var(--accent);}
+  .dept{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:8px;}
+  header h1{font-family:var(--sans);font-weight:800;font-size:30px;margin:0 0 8px;letter-spacing:.2px;text-wrap:balance;}
+  header .sub{font-family:var(--sans);font-size:18px;font-weight:500;opacity:.95;}
+  header .meta{font-family:var(--sans);font-size:11.5px;margin-top:18px;}
+  .lead{font-size:var(--t-lead);margin-top:24px;}
+  /* ---- headings ---- */
+  h2{font-family:var(--sans);font-weight:700;font-size:var(--t-h2);color:var(--ink);
+     margin:34px 0 0;padding-bottom:7px;border-bottom:2px solid var(--accent);text-wrap:balance;}
+  h3{font-family:var(--sans);font-weight:700;font-size:var(--t-h3);color:var(--accentd);margin:22px 0 4px;}
+  /* ---- callout boxes ---- */
+  .box{border-radius:5px;overflow:hidden;margin:18px 0;border:1px solid var(--panelln);}
+  .box .bar{font-family:var(--sans);font-weight:700;padding:7px 14px;font-size:var(--t-body);}
+  .box .body{background:#fff;padding:12px 16px;}
+  .box .body p:first-child{margin-top:0;} .box .body p:last-child{margin-bottom:0;}
+  .warn .bar{background:var(--warn);color:#fff;} .warn{border-color:var(--warn);}
+  .warn .body{background:#fff;}
+  .note .bar,.tip .bar{background:var(--panel);color:var(--accentd);border-bottom:1px solid var(--panelln);}
+  .cs{border:0;border-left:3px solid var(--aubergine);border-radius:0;background:transparent;}
+  .cs .bar{display:inline-block;background:var(--aubergine);color:#fff;margin:0 0 9px 20px;padding:3px 11px 4px;border-radius:3px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+  .cs .body{background:transparent;padding:0 0 4px 20px;}
+  /* ---- small caps glosses, ui, keys ---- */
+  .sc{font-variant:small-caps;text-transform:lowercase;letter-spacing:.3px;}
+  .ui{font-family:var(--sans);font-size:.93em;font-weight:600;color:var(--aubergine);white-space:nowrap;}
+  .kbd{font-family:var(--sans);font-size:.82em;background:#E9ECEE;border:1px solid #E9ECEE;
+       border-radius:4px;padding:1px 6px;color:#1C1C1C;white-space:nowrap;}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#E9ECEE;
+       padding:1px 5px;border-radius:4px;}
+  /* ---- reference / bib examples ---- */
+  figure{margin:18px 0;}
+  .refcard{border:1px solid var(--panelln);border-radius:6px;padding:14px 18px;background:#fff;}
+  .refcard .cap{font-family:var(--sans);font-size:var(--t-label);font-weight:700;letter-spacing:.07em;
+       text-transform:uppercase;color:var(--soft);margin-bottom:10px;}
+  .bib{padding-left:1.6em;text-indent:-1.6em;margin:.45em 0;font-size:var(--t-body);line-height:1.45;}
+  .intext{font-size:var(--t-body);margin:.4em 0;}
+  /* ---- mock Word ribbon ---- */
+  .ribbon{border:1px solid var(--panelln);border-radius:6px;overflow:hidden;margin:14px 0;font-family:var(--sans);}
+  .ribbon .tabs{display:flex;gap:0;background:#F4F3F1;border-bottom:1px solid var(--panelln);font-size:var(--t-label);}
+  .ribbon .tabs span{padding:7px 13px;color:var(--soft);}
+  .ribbon .tabs span.on{color:#fff;background:var(--accentd);font-weight:700;}
+  .ribbon .btns{display:flex;flex-wrap:wrap;gap:7px;padding:11px 13px;background:#F4F3F1;}
+  .ribbon .btns b{display:inline-block;font-size:var(--t-label);font-weight:600;color:#1C1C1C;
+       border:1px solid var(--panelln);border-radius:5px;padding:6px 11px;background:#fff;}
+  .ribbon .btns b.k{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .cap2{font-size:var(--t-small);color:var(--soft);margin-top:6px;}
+  /* ---- compare panes ---- */
+  .compare{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 4px;}
+  .pane{flex:1;min-width:255px;border:1px solid var(--panelln);border-radius:6px;padding:12px 15px;}
+  .pane .h{font-family:var(--sans);font-weight:700;font-size:var(--t-small);margin-bottom:8px;}
+  .pane.bad{border-color:#E9C9D2;background:#F6E8EC;} .pane.bad .h{color:var(--bad);}
+  .pane.good{border-color:#bfdfcd;background:#f5fbf8;} .pane.good .h{color:var(--good);}
+  /* ---- steps ---- */
+  ol.steps{padding-left:26px;} ol.steps>li{margin:14px 0;padding-left:6px;}
+  ol.steps>li::marker{font-family:var(--sans);font-weight:700;color:var(--accentd);}
+  ul.tight{margin:6px 0;padding-left:22px;} ul.tight li{margin:5px 0;}
+  /* ---- style comparison table ---- */
+  table.styles{border-collapse:collapse;font-size:var(--t-small);margin:14px 0;width:100%;line-height:1.5}
+  table.styles th{font-family:var(--sans);font-size:var(--t-label);text-transform:uppercase;letter-spacing:.05em;
+       text-align:left;background:var(--ink);color:#fff;padding:8px 12px;vertical-align:bottom;}
+  table.styles td{border-bottom:1px solid var(--panelln);padding:8px 12px;vertical-align:top;}
+  table.styles td:first-child{font-weight:700;white-space:nowrap;}
+  /* ---- checklist ---- */
+  .check li{list-style:none;margin:6px 0;display:flex;gap:8px;align-items:baseline;} .check{padding-left:0;}
+  .check li::before{content:"\2610";color:var(--accent);flex-shrink:0;}
+  .cols{display:flex;gap:26px;flex-wrap:wrap;}
+  .cols>div{flex:1;min-width:280px;}
+  .src{color:var(--soft);font-size:var(--t-small);border-top:2px solid var(--accent);
+       margin-top:30px;padding-top:12px;}
+  .src a{color:var(--accentd);}
+  a{color:var(--accentd);}
+  .scrollx{overflow-x:auto;}
+  /* ---- mobile ---- */
+  @media (max-width:600px){
+    body{-webkit-text-size-adjust:100%;}
+    .pad{padding:0 16px;}
+    header{padding:22px 16px 18px;}
+    .dept{position:static;margin-bottom:10px;}
+    header h1{font-size:24px;line-height:1.15;}
+    header .sub{font-size:15.5px;}
+    h2{font-size:20px;}
+    .compare{gap:14px;}
+    table.styles{font-size:var(--t-small);}
+  }
+  /* ---- on-this-page sidebar ---- */
+  html{scroll-behavior:smooth;}
+  h2{scroll-margin-top:20px;}
+  .toc{position:fixed;top:30px;left:max(16px,calc(50vw - 620px));width:184px;
+       font-family:var(--sans);z-index:30;}
+  .toc .t{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+          color:var(--soft);margin-bottom:10px;}
+  .toc a{display:block;color:var(--accentd);text-decoration:none;font-size:13.5px;
+         line-height:1.3;padding:6px 0 6px calc(13px + 1.55em);text-indent:-1.55em;border-left:2px solid var(--panelln);}
+  .toc a:hover{border-left-color:var(--accent);color:var(--ink);background:var(--panel);}
+  .toc a .n{display:inline-block;width:1.55em;text-indent:0;color:var(--soft);font-weight:700;}
+  @media (max-width:1279px){.toc{display:none;}}
+
+  /* ---- house rhythm (2026-07): tables are reference objects; callout tables step down ---- */
+  table{line-height:1.5;}
+  .box .body table{font-size:var(--t-small);line-height:1.5;}
+  /* required banner: this guide is a department standard, not a suggestion */
+  .reqbar{background:var(--ink);color:#fff;font-family:var(--sans);font-size:12px;font-weight:700;
+          letter-spacing:.09em;text-transform:uppercase;padding:9px 46px;border-bottom:2px solid var(--accent);}
+  .reqbar span{font-weight:400;letter-spacing:.02em;text-transform:none;color:#BEC7CC;margin-left:10px;}
+  @media (max-width:600px){.reqbar{padding:9px 16px;font-size:11px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" aria-label="On this page">
+  <div class="t">On this page</div>
+  <a href="#s1"><span class="n">1</span>Why a reference manager</a>
+  <a href="#s2"><span class="n">2</span>Which manager?</a>
+  <a href="#s3"><span class="n">3</span>Install Zotero &amp; the Word add-in</a>
+  <a href="#s4"><span class="n">4</span>Build a clean library</a>
+  <a href="#s5"><span class="n">5</span>Choose your style</a>
+  <a href="#s6"><span class="n">6</span>Cite as you write in Word</a>
+  <a href="#s7"><span class="n">7</span>Arabic &amp; non-Latin names</a>
+  <a href="#s8"><span class="n">8</span>If you write in LaTeX</a>
+  <a href="#s9"><span class="n">9</span>Habits &amp; checklist</a>
+</nav>
+
+<header>
+  <div class="dept">KSU &middot; Department of Linguistics</div>
+  <h1>Managing References Without Losing Your Mind</h1>
+  <div class="sub">Zotero and Microsoft Word for the linguistics graduate student</div>
+  <div class="meta"><a href="../index.html" style="color:#fff;text-decoration:none;opacity:.55;">&larr; Back to the Graduate Toolkit</a></div>
+</header>
+
+<div class="reqbar">Department standard &mdash; required<span>Work that does not follow this guide will be sent back.</span></div>
+<div class="pad">
+
+  <p class="lead">Formatting citations by hand is a tax you pay on every paper, and you pay it again every time a journal wants a different style. A reference manager removes the tax: you store each source once, cite it from inside Word, and the bibliography builds and reformats itself. This guide sets up <strong>Zotero with the Word add-in</strong>, because that is what most of you will write in — and points to the LaTeX path at the end for those who don&rsquo;t.</p>
+
+  <div class="box note"><div class="bar">What you&rsquo;ll have by the end</div>
+    <div class="body"><p>Zotero installed with its Word toolbar live; a library you can fill from your browser in one click; the <strong>Unified Style Sheet for Linguistics</strong> installed as your default; and a working cite-as-you-write loop in Word that renumbers and reformats your whole bibliography on demand.</p></div>
+  </div>
+
+  <!-- ========== 1 ========== -->
+  <h2 id="s1">1&nbsp;&nbsp;Why a reference manager (and why Zotero)</h2>
+  <p>Three problems make hand-managed citations fail, and a reference manager solves all three at once:</p>
+  <ul class="tight">
+    <li><strong>Citations rot.</strong> You move a paragraph, an in-text citation loses its reference, a page number drifts. The manager keeps every citation linked to its source, so nothing is orphaned.</li>
+    <li><strong>Styles change.</strong> One journal wants the Unified Style Sheet, the next wants APA. The manager reformats the entire document from one menu — you never retype a reference.</li>
+    <li><strong>Sources scatter.</strong> PDFs in Downloads, citations in a Word file, notes on paper. The manager is one place for the metadata, the PDF, and your notes.</li>
+  </ul>
+  <p>Zotero is the standard recommendation in linguistics for honest reasons: it is free and open-source, it is not tied to a subscription or a publisher, and it ships with the canonical, linguist-maintained <strong>Unified Style Sheet for Linguistics</strong> style (EndNote and Mendeley can produce it too &mdash; see &sect;2). It works with Word, LibreOffice, and Google Docs. The current release is <strong>Zotero 7</strong>.</p>
+
+  <div class="box cs"><div class="bar">Aside: a Zotero library is a small database</div>
+    <div class="body"><p>This is the same idea you meet in a databases or data-management course. Your library is <em>structured data</em> — each source is a record with typed fields (author, year, container-title, page). A citation <em>style</em> is a separate <em>declarative transformation</em> that says how to render those fields as text. Zotero&rsquo;s styles are written in CSL, an XML format, and switching style is just swapping the transformation while the data stays put. Separating content from presentation is exactly why one click can reformat a hundred references — the same separation behind HTML/CSS and behind XSLT. The connection is real, not a metaphor: it&rsquo;s why the work is reusable.</p></div>
+  </div>
+
+  <!-- ========== 2 ========== -->
+  <h2 id="s2">2&nbsp;&nbsp;Which manager? Zotero, EndNote, or Mendeley</h2>
+  <p>Three tools dominate, and KSU provides EndNote free, so this is a real choice. They are close enough on features &mdash; all three cite from inside Word, and all three can produce Unified Style Sheet output &mdash; that the deciding question is not features but <strong>portability versus institutional backing</strong>.</p>
+
+  <div class="scrollx">
+  <table class="styles">
+    <thead><tr><th>Manager</th><th>Cost to you</th><th>Unified Style Sheet</th><th>The catch</th></tr></thead>
+    <tbody>
+      <tr><td>Zotero</td><td>Free for life, any affiliation</td><td>Native &mdash; the canonical CSL style, maintained by linguists</td><td>You self-support; free online sync ~300&nbsp;MB (local storage unlimited)</td></tr>
+      <tr><td>EndNote</td><td>Free <em>now</em> via the KSU site licence</td><td>Yes &mdash; USS-derived <code>.ens</code> styles (e.g. De&nbsp;Gruyter Mouton)</td><td>Licence tied to KSU; you lose access at graduation unless you pay (~US$250+)</td></tr>
+      <tr><td>Mendeley</td><td>Free (Elsevier account)</td><td>Reads CSL, but a smaller style library</td><td>Owned by Elsevier, which discontinued Mendeley Desktop in 2022 &mdash; lock-in risk</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><strong>EndNote</strong> is a legitimate choice precisely because it is already paid for and supported &mdash; library training and a helpdesk behind it &mdash; and it is the strongest of the three on very large libraries. Its limit is ownership: the licence belongs to KSU, so the tool does not follow you to your next institution, and a reference library is a career-long asset.</p>
+
+  <p><strong>Mendeley</strong> is the one to skip for thesis-length work. Elsevier&rsquo;s discontinuation of Mendeley Desktop in 2022 is a real precedent for dropping the product you have poured years of reading into, and it offers a linguist no advantage over the other two.</p>
+
+  <div class="box note"><div class="bar">Our recommendation, and the honest trade-off</div>
+    <div class="body"><p>This guide walks through <strong>Zotero</strong> because it is free wherever you study next, open, and yours to keep for life &mdash; the safest home for a library you will use across a career. But if you value an institutional helpdesk and are content being tied to KSU&rsquo;s licence, <strong>EndNote is a defensible call</strong>, and the cite-as-you-write logic below transfers to its Word toolbar almost step for step. The one we would steer you away from is Mendeley.</p></div>
+  </div>
+
+  <!-- ========== 3 ========== -->
+  <h2 id="s3">3&nbsp;&nbsp;Install Zotero and the Word add-in</h2>
+  <p>Two pieces do two jobs. <strong>Zotero</strong> (the desktop app) is your library. The <strong>Zotero Connector</strong> (a browser extension) saves sources into it. The <strong>Word add-in</strong> comes bundled with the desktop app — you do not download it separately.</p>
+  <ol class="steps">
+    <li>Install the <strong>Zotero desktop app</strong> from <a href="https://www.zotero.org/download/">zotero.org/download</a> (Windows, macOS, Linux). Create a free account if you want sync across machines.</li>
+    <li>Install the <strong>Zotero Connector</strong> for your browser from the same page. This is the button that grabs a paper while you&rsquo;re reading it.</li>
+    <li><strong>Close Word completely, then open Zotero once.</strong> On first launch it installs the Word add-in automatically. Re-open Word: a <span class="ui">Zotero</span> tab should now sit in the ribbon.</li>
+  </ol>
+
+  <figure>
+    <div class="ribbon">
+      <div class="tabs"><span>Home</span><span>Insert</span><span>References</span><span class="on">Zotero</span><span>Review</span></div>
+      <div class="btns">
+        <b class="k">Add/Edit Citation</b><b>Add/Edit Bibliography</b><b>Document Preferences</b><b>Refresh</b><b>Unlink Citations</b>
+      </div>
+    </div>
+    <div class="cap2">The Zotero tab in Word. Five buttons do everything in this guide; <b>Add/Edit Citation</b> is the one you&rsquo;ll use most.</div>
+  </figure>
+
+  <div class="box warn"><div class="bar">If the Zotero tab never appears</div>
+    <div class="body"><p>Open Zotero and go to <span class="ui">Settings &rarr; Cite &rarr; Word Processors</span> and click <span class="ui">Install Microsoft Word Add-in</span>. Word must be fully closed while you do this. This single step fixes the large majority of &ldquo;the tab is missing&rdquo; cases.</p></div>
+  </div>
+
+  <!-- ========== 4 ========== -->
+  <h2 id="s4">4&nbsp;&nbsp;Build a clean library</h2>
+  <p>Saving a source takes one click; the discipline is in checking what gets saved. A reference manager is only ever as accurate as its metadata. A wrong field is invisible until it surfaces, misformatted, in your bibliography the night before a deadline.</p>
+  <h3>Getting sources in</h3>
+  <ul class="tight">
+    <li><strong>From the browser:</strong> on a journal article, database record, or library catalogue page, click the <strong>Zotero Connector</strong> button. It pulls the metadata, and often the PDF, straight into your library.</li>
+    <li><strong>From a PDF you already have:</strong> drag it onto the Zotero window. Zotero tries to retrieve the metadata; if it can&rsquo;t, right-click and add it by hand.</li>
+    <li><strong>By identifier:</strong> the green <span class="ui">Add Item by Identifier</span> wand takes a DOI, ISBN, or arXiv ID and fetches the record.</li>
+  </ul>
+
+  <h3>The fields that bite authors</h3>
+  <p>Open a saved item and check these before you trust it — they are where automatic capture is weakest, and where our style is fussiest:</p>
+  <ul class="tight">
+    <li><strong>Item Type.</strong> A book chapter saved as a &ldquo;Journal Article&rdquo; will never format correctly. Fix the type first; the right fields appear once you do.</li>
+    <li><strong>Author names.</strong> Each author needs their own row, family name and given name in the correct boxes. Watch for institutional authors and for names auto-captured as <code>last, first</code> in a single field.</li>
+    <li><strong>Title case.</strong> The Unified Style Sheet wants article and book titles in <em>sentence case</em> (&ldquo;Frequency vs. iconicity in explaining grammatical asymmetries&rdquo;), but databases often deliver Title Case. Zotero won&rsquo;t down-case for you. Right-click the title field &rarr; <span class="ui">Sentence case</span>, then re-capitalise proper nouns and language names by hand.</li>
+    <li><strong>Diacritics and IPA in titles.</strong> Confirm that special characters survived capture intact; copy-paste from a PDF sometimes mangles them.</li>
+  </ul>
+
+  <!-- ========== 5 ========== -->
+  <h2 id="s5">5&nbsp;&nbsp;Choose your style</h2>
+  <p>Two styles cover almost everything a linguistics graduate student writes. Pick by subfield and by where the work is going.</p>
+
+  <div class="scrollx">
+  <table class="styles">
+    <thead><tr><th>Style</th><th>Use it for</th><th>Where it&rsquo;s the norm</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Unified Style Sheet for Linguistics</td>
+        <td>Theoretical and descriptive linguistics &mdash; syntax, semantics, phonology, typology, documentation</td>
+        <td><em>Language</em>, <em>Glossa</em>, <em>Semantics &amp; Pragmatics</em>, Language Science Press</td>
+      </tr>
+      <tr>
+        <td>APA (7th edn.)</td>
+        <td>Experimental and psycholinguistics, language acquisition, anything with a quantitative/behavioural method</td>
+        <td>Most psychology-adjacent and cognitive-science venues</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="box note"><div class="bar">Department rule</div><p>For coursework, the MA research project and the PhD thesis, the Department requires <strong>APA (7th edition)</strong>. The Unified Style Sheet is what you will meet when you write for linguistics journals, so know both: set APA in Zotero for your course papers and thesis and switch when a journal asks for something else.</p></div>
+
+  <p>Both ship inside Zotero. If a style isn&rsquo;t already in your list, go to <span class="ui">Settings &rarr; Cite &rarr; Styles &rarr; Get additional styles&hellip;</span> and search the Zotero Style Repository — it holds thousands, including journal-specific ones like <em>Linguistic Inquiry</em> and Springer&rsquo;s <em>Natural Language &amp; Linguistic Theory</em> for the venues that keep their own house style.</p>
+
+  <p>Here is what the Unified Style Sheet produces, so you know the target:</p>
+
+  <figure class="refcard">
+    <div class="cap">Unified Style Sheet &mdash; bibliography</div>
+    <div class="bib">Comrie, Bernard. 1989. <em>Language universals and linguistic typology</em>. 2nd edn. Chicago: University of Chicago Press.</div>
+    <div class="bib">Haspelmath, Martin. 2008. Frequency vs. iconicity in explaining grammatical asymmetries. <em>Cognitive Linguistics</em> 19(1). 1&ndash;33.</div>
+    <div class="bib">Bybee, Joan. 2003. Cognitive processes in grammaticalization. In Michael Tomasello (ed.), <em>The new psychology of language</em>, vol. 2, 145&ndash;167. Mahwah, NJ: Erlbaum.</div>
+    <div class="cap" style="margin:12px 0 4px;">In-text</div>
+    <div class="intext">&hellip; as has long been noted (Haspelmath 2008: 12).</div>
+  </figure>
+  <p class="cap2">Note the field&rsquo;s signatures: full given names, year straight after the author, sentence-case titles, journal volume(issue), an en-dash in page ranges, and a colon before the page in citations.</p>
+
+  <div class="box warn"><div class="bar">An honest limit: no style file is perfect</div>
+    <div class="body"><p>The Unified Style Sheet CSL is community-maintained (last substantially updated in 2022), and the underlying style sheet leaves some cases underspecified. Known rough edges show up with <em>multiple works by the same author</em>, some <em>page-label</em> and locator situations, and unusual item types. Treat the output as a strong draft, not gospel: <strong>read your bibliography line by line before submitting</strong> and hand-correct the stragglers. This is true of every reference manager in every style — the tool removes the bulk labour, not your responsibility for the result.</p></div>
+  </div>
+
+  <!-- ========== 6 ========== -->
+  <h2 id="s6">6&nbsp;&nbsp;Cite as you write in Word</h2>
+  <p>This is the loop you&rsquo;ll run hundreds of times. Learn it once.</p>
+  <ol class="steps">
+    <li><strong>Set the style first.</strong> The very first time you cite in a document, Zotero asks for a style — pick it, or change it any time via <span class="ui">Document Preferences</span>.</li>
+    <li><strong>Insert a citation.</strong> Put the cursor where it goes and click <span class="ui">Add/Edit Citation</span>. A search bar appears; type an author or title, pick the source, press <span class="kbd">Enter</span>.</li>
+    <li><strong>Add a page or a prefix.</strong> Click the citation bubble before pressing Enter to add a <strong>page number</strong> (it becomes the <code>: 12</code>), a prefix like &ldquo;cf.&rdquo;, or to suppress the author when you&rsquo;ve named them in the sentence. This is how you cite the source of a glossed example precisely.</li>
+    <li><strong>Drop in the bibliography.</strong> At the end of the document, click <span class="ui">Add/Edit Bibliography</span> once. It now updates itself every time you add a citation.</li>
+    <li><strong>Refresh and switch.</strong> <span class="ui">Refresh</span> re-syncs after you&rsquo;ve corrected metadata in Zotero. To change styles for the whole document, open <span class="ui">Document Preferences</span> and pick another — the entire paper reformats.</li>
+  </ol>
+
+  <div class="compare">
+    <div class="pane bad">
+      <div class="h">Don&rsquo;t — type over a citation</div>
+      <p style="margin:.3em 0;font-size:15.5px;">Editing the grey citation text by hand in Word. Your fix vanishes the next time the field refreshes, silently.</p>
+    </div>
+    <div class="pane good">
+      <div class="h">Do — edit through the dialog</div>
+      <p style="margin:.3em 0;font-size:15.5px;">Click the citation, then <span class="ui">Add/Edit Citation</span>, and change it there. The edit is stored in the field and survives refreshes.</p>
+    </div>
+  </div>
+
+  <div class="box tip"><div class="bar">Before you hand the file to anyone else</div>
+    <div class="body"><p>Zotero citations are <em>live fields</em>, not plain text. A co-author or copyeditor without Zotero can break them. When the manuscript is truly final, <strong>save a separate copy</strong> and run <span class="ui">Unlink Citations</span> on it — this flattens every citation to ordinary text. Keep your linked original; once unlinked, Zotero can no longer reformat that copy.</p></div>
+  </div>
+
+  <!-- ========== 7 ========== -->
+  <h2 id="s7">7&nbsp;&nbsp;Arabic and non-Latin author names</h2>
+  <p>When you cite a work by an author whose name is written in Arabic (or another non-Latin script), Latin-script venues expect a transliterated name in the reference. For consistency across your bibliography, the department standard is <strong>DIN 31635</strong> — the standard most friendly to linguistics because it is strictly one-to-one and avoids the <code>th / kh / sh</code> digraphs that collide with phoneme sequences. (Some Middle-East-studies venues mandate IJMES or ALA-LC instead; follow the target journal when it says so.)</p>
+  <ul class="tight">
+    <li>Enter the author&rsquo;s name <strong>transliterated</strong> in the family/given fields so it alphabetises and formats with the rest of the bibliography.</li>
+    <li>Keep the original-script name in the <span class="ui">Extra</span> field or your notes if you want it on record — it won&rsquo;t disrupt formatting there.</li>
+    <li>Be consistent: one transliteration per author across the whole document, so the same scholar doesn&rsquo;t appear twice under two spellings.</li>
+  </ul>
+  <p>This mirrors the transcription decisions in the toolkit&rsquo;s <a href="../arabic/arabic_rtl_in_latex.html">Arabic &amp; RTL guide</a>: <strong>IPA for language data</strong> (ratified July&nbsp;2026 &mdash; all transcription, MSA and colloquial alike), <strong>DIN&nbsp;31635 for names in the bibliography</strong>. The two are different jobs: one records how a word is <em>said</em>, the other renders a proper name in the Latin alphabet so a reader can look it up. The IPA decision does <em>not</em> reach into your reference list &mdash; an author&rsquo;s name transcribed phonetically would be unsearchable. The <a href="../ipa/ipa_and_unicode.html#s8">IPA &amp; Unicode guide &sect;8</a> gives the DIN&harr;IPA mapping, so the two are one system in different glyphs rather than two standards to learn.</p>
+
+  <!-- ========== 8 ========== -->
+  <h2 id="s8">8&nbsp;&nbsp;If you write in LaTeX instead</h2>
+  <p>Most coursework and many theses are written in Word, which is why this guide leads with it. If you write in LaTeX, the same Zotero library feeds that workflow too — you just export to BibTeX rather than citing through a Word toolbar.</p>
+  <ul class="tight">
+    <li>Install the <strong>Better BibTeX</strong> plugin for Zotero. It gives every item a stable citation key and can keep a <code>.bib</code> file auto-updated as your library grows.</li>
+    <li>Cite with <code>\textcite{}</code> / <code>\parencite{}</code> under <strong>biblatex + biber</strong>, and load the matching linguistics style so output follows the Unified Style Sheet.</li>
+    <li>The toolkit&rsquo;s thesis template already includes a <code>references.bib</code> you can point Zotero&rsquo;s export at.</li>
+  </ul>
+  <p>For the writing side of that path, see the <a href="../latex/latex_for_linguistic_examples.html">LaTeX for Linguistics</a> guide.</p>
+
+  <!-- ========== 9 ========== -->
+  <h2 id="s9">9&nbsp;&nbsp;Habits worth keeping &amp; a checklist</h2>
+  <div class="cols">
+    <div>
+      <h3>Three habits</h3>
+      <ul class="tight">
+        <li><strong>One library, synced.</strong> Sign in so your library backs up and follows you between machines. Losing it is losing years of reading.</li>
+        <li><strong>Fix metadata at the source.</strong> Correct the item in Zotero, then <span class="ui">Refresh</span> — never patch the wording in Word.</li>
+        <li><strong>Proofread the bibliography every time.</strong> No style file is flawless; the last pass is always yours.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box note"><div class="bar">Before you submit</div>
+        <div class="body">
+          <ul class="check">
+            <li>Every item has the correct Item Type.</li>
+            <li>Author names split into family/given fields.</li>
+            <li>Titles in sentence case; proper nouns restored.</li>
+            <li>Correct style set in Document Preferences.</li>
+            <li>Bibliography read line by line for stragglers.</li>
+            <li>Final copy has citations unlinked (separate file).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:15px;color:#1C1C1C;margin-top:26px;"><strong>Further reading.</strong> The full specification is the LSA&rsquo;s <a href="https://langsci-press.org/unifiedstylesheet">Unified Style Sheet for Linguistics</a> (2007). Zotero&rsquo;s own <a href="https://www.zotero.org/support/word_processor_integration">Word Processor Plugins</a> documentation covers every button in detail.</p>
+
+  <p class="src"><strong>Sources.</strong> Zotero, <a href="https://www.zotero.org/support/word_processor_integration"><em>Word Processor Plugins</em></a> and <a href="https://www.zotero.org/support/word_processor_plugin_installation"><em>Installing the Zotero Word Processor Plugins</em></a> (Zotero Documentation, 2026). The Unified Style Sheet CSL implementation by Mark Dingemanse et&nbsp;al. is in the <a href="https://github.com/citation-style-language/styles/blob/master/unified-style-sheet-for-linguistics.csl">Citation Style Language repository</a> (updated 2022); the underlying specification is the LSA <a href="https://langsci-press.org/unifiedstylesheet"><em>Unified Style Sheet for Linguistics</em></a> (2007). Adoption noted in Dingemanse, M., <a href="https://ideophone.org/unified-style-sheet-for-linguistics-journals/">&ldquo;Unified Style Sheet for Linguistics Journals&rdquo;</a> (The Ideophone).</p>
+  <p class="src" style="border-top:none;margin-top:6px;padding-top:0;">Department of Linguistics &nbsp;&bull;&nbsp; Graduate Toolkit</p>
+
+</div><!-- /pad -->
+</div><!-- /wrap -->
+<p style="color:#586771;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;margin:26px 0 0;">Last reviewed: July&nbsp;2026 &nbsp;&middot;&nbsp; Department of Linguistics, King Saud University</p>
+</body>
+</html>

@@ -1,0 +1,79 @@
+% ============================================================
+%  GUIDE PANELS — regenerates the three Arabic example images
+%  for arabic_rtl_in_latex.html, with the TIGHTENED gloss spacing.
+%  KSU Department of Linguistics — Graduate Toolkit
+%
+%  >>> COMPILE WITH XeLaTeX <<<  (Overleaf/Murfy: set compiler to XeLaTeX)
+%
+%  Output is 3 pages, one example each:
+%     page 1  ->  img/cite.png     (the boy wrote a letter — citation + gloss)
+%     page 2  ->  img/ipacite.png  (the boy drank the coffee)
+%     page 3  ->  img/hero.png     (fully aligned: Arabic script over gloss)
+%
+%  TO INSTALL THE PANELS (either way — filenames are unchanged, so the
+%  guide needs no edits):
+%   (a) export each page as PNG, name them as above, drop into arabic/img/; OR
+%   (b) just compile and leave panels.pdf in this folder, and I'll slice it
+%       into the three correctly-named PNGs for you.
+%
+%  Spacing is identical to arabic-examples-tight.tex (the version you approved):
+%  \glosslead tightens the object<->gloss gap; \arabicgap closes the space
+%  under the Arabic citation line.
+% ============================================================
+\documentclass{article}
+\usepackage[a4paper,margin=12mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Charis SIL}                     % an IPA-complete font: type IPA directly
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{etoolbox}
+\usepackage{gb4e}                            % keep LAST
+
+% ---- tighten the object-line -> gloss-line gap (every example) ----
+\makeatletter
+\newcommand{\glosslead}{0.85}                % smaller = tighter
+\AtBeginEnvironment{exe}{\@tempdima=\f@size pt \@tempdima=\glosslead\@tempdima
+  \fontsize{\f@size}{\@tempdima}\selectfont}
+\makeatother
+
+% ---- close the gap under the tall Arabic citation line ----
+\newlength{\arabicgap}
+\setlength{\arabicgap}{6pt}
+
+\pagestyle{empty}
+\begin{document}
+
+% ===== page 1 -> img/cite.png =====
+\setcounter{exx}{0}
+\begin{exe}
+\ex \textarabic{كَتَبَ الْوَلَدُ رِسَالَةً.}\\[-\arabicgap]
+\gll katab-a l-walad-u risaːlat-an \\
+     write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy-\textsc{nom} letter-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'
+\end{exe}
+\clearpage
+
+% ===== page 2 -> img/ipacite.png =====
+\setcounter{exx}{0}
+\begin{exe}
+\ex \textarabic{شَرِبَ الْوَلَدُ الْقَهْوَةَ.}\\[-\arabicgap]
+\gll ʃarib-a l-walad-u l-qahwat-a \\
+     drink-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy-\textsc{nom} \textsc{def}-coffee-\textsc{acc} \\
+\glt `The boy drank the coffee.'
+\end{exe}
+\clearpage
+
+% ===== page 3 -> img/hero.png =====
+\setcounter{exx}{0}
+\begin{exe}
+\ex
+{\let\eachwordone=\arabicfont
+\glll كَتَبَ الْوَلَدُ رِسَالَةً \\
+katab-a l-walad-u risaːlat-an \\
+write-\textsc{pfv}.3\textsc{sg}.\textsc{m} \textsc{def}-boy-\textsc{nom} letter-\textsc{acc}.\textsc{indf} \\
+\glt `The boy wrote a letter.'}
+\end{exe}
+
+\end{document}

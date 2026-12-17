@@ -1,0 +1,21 @@
+Subject,Dialect,Item,SessionType,Context,DurationSec,DecRate,AccRate,MeanRate
+S1,Levantine,1,Speech,Politics,104,4.3,4.5,4.4
+S1,Levantine,2,Fireside Chat,Strategic Development,141,4.4,5.6,5.0
+S1,Levantine,3,TV Interview,Tourism,274,4.9,5.7,5.3
+S1,Levantine,4,TV Interview,Tourism,199,5.1,5.9,5.5
+S1,Levantine,5,TV Interview,Tourism,247,5.2,6.1,5.65
+S2,Saudi,1,TV Interview,Sports,342,4.1,4.9,4.5
+S2,Saudi,2,TV Interview,Sports,197,4.2,4.8,4.5
+S2,Saudi,3,TV Interview,Sports,139,3.9,4.7,4.3
+S2,Saudi,4,Virtual Seminar,Artificial Intelligence,327,4.1,4.8,4.45
+S2,Saudi,5,Virtual Seminar,Artificial Intelligence,161,4.2,5.0,4.6
+S3,Egyptian,1,Keynote Speech,Energy,49,5.2,5.7,5.45
+S3,Egyptian,2,Keynote Speech,Politics,51,5.1,5.6,5.35
+S3,Egyptian,3,Speech,Investment,356,5.3,5.6,5.45
+S3,Egyptian,4,Speech,Investment,131,5.1,5.7,5.4
+S3,Egyptian,5,Speech,Politics,374,4.9,5.5,5.2
+S4,Sudanese,1,Speech,Aviation,301,4.1,5.0,4.55
+S4,Sudanese,2,Panel Discussion,Finance,107,4.5,5.3,4.9
+S4,Sudanese,3,Speech,International Standards,172,4.7,5.4,5.05
+S4,Sudanese,4,Speech,International Standards,180,4.6,5.4,5.0
+S4,Sudanese,5,Speech,Investment,161,4.3,5.4,4.85
