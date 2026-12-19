@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expectations of Graduate Students</title>
+<style>
+  :root{
+    --ink:#1C1C1C; --accent:#008DC3; --accentd:#00709C; --warn:#6A0320;
+    --panel:#F4F3F1; --panelln:#E9ECEE; --soft:#586771; --rule:#BEC7CC;
+    --aubergine:#6E3B52; --amber:#C8841C; --amberfill:#FBF3E4; --amberlab:#A66A12;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --arab:"Amiri","Scheherazade New","Geeza Pro","Noto Naskh Arabic",serif;
+    --ipa:"Charis SIL","Doulos SIL","Gentium Plus","Segoe UI",system-ui,serif;
+    --t-h2:23px; --t-h3:17px; --t-lead:17px; --t-body:16px; --t-small:14px; --t-label:12px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#F4F3F1;color:var(--ink);font-family:var(--serif);
+       font-size:var(--t-body);line-height:1.6;}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;padding:0 0 60px;
+        box-shadow:0 0 24px rgba(0,0,0,.06);}
+  .pad{padding:0 46px;}
+  p{margin:0 0 16px;text-wrap:pretty;} li{text-wrap:pretty;}
+
+  header{background:var(--ink);color:#fff;padding:30px 46px 24px;border-bottom:4px solid var(--accent);}
+  .dept{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+        text-transform:uppercase;margin-bottom:8px;}
+  header h1{font-family:var(--sans);font-weight:800;font-size:30px;margin:0 0 8px;letter-spacing:.2px;text-wrap:balance;}
+  header .sub{font-family:var(--sans);font-size:18px;font-weight:500;opacity:.95;}
+  header .meta{font-family:var(--sans);font-size:11.5px;margin-top:18px;}
+  header .meta a{color:#fff;text-decoration:none;opacity:.55;}
+  .lead{font-size:var(--t-lead);line-height:1.65;margin-top:24px;}
+
+  h2{font-family:var(--sans);font-weight:700;font-size:var(--t-h2);color:var(--ink);
+     margin:34px 0 0;padding-bottom:7px;border-bottom:2px solid var(--accent);text-wrap:balance;
+     scroll-margin-top:20px;}
+  h3{font-family:var(--sans);font-weight:700;font-size:var(--t-h3);color:var(--accentd);margin:22px 0 4px;}
+
+  /* callout 1 — general */
+  .box{background:var(--panel);border-left:3px solid var(--rule);padding:14px 20px;margin:18px 0;}
+  .box .h{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.08em;
+          text-transform:uppercase;color:var(--soft);margin-bottom:7px;}
+  .box p:last-child{margin-bottom:0;}
+  /* callout 2 — editorial note */
+  .ednote{background:var(--amberfill);border-left:3px solid var(--amber);padding:14px 20px;margin:18px 0;}
+  .ednote .h{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.08em;
+             text-transform:uppercase;color:var(--amberlab);margin-bottom:7px;}
+  .ednote p:last-child{margin-bottom:0;}
+  /* callout 3 — caution */
+  .caution{border:1px solid var(--warn);margin:18px 0;}
+  .caution .bar{background:var(--warn);color:#fff;font-family:var(--sans);font-weight:700;
+                font-size:var(--t-body);padding:8px 15px;}
+  .caution .bar .tag{font-size:var(--t-label);font-weight:700;letter-spacing:.08em;
+                     text-transform:uppercase;margin-right:9px;opacity:.72;}
+  .caution .body{background:#fff;padding:13px 16px;}
+  .caution .body p:last-child{margin-bottom:0;}
+  /* aside — plum rule + chip */
+  .aside{border-left:3px solid var(--aubergine);padding:2px 0 4px 20px;margin:18px 0;}
+  .aside .ah{display:inline-block;font-family:var(--sans);font-weight:700;font-size:11px;
+             letter-spacing:.08em;text-transform:uppercase;background:var(--aubergine);color:#fff;
+             padding:3px 11px 4px;border-radius:3px;margin:0 0 9px;}
+  .aside p{margin:10px 0 0;} .aside p:first-of-type{margin-top:0;} .aside p:last-child{margin-bottom:0;}
+
+  .start{border-left:3px solid var(--accent);padding:2px 0 4px 20px;margin:20px 0 4px;}
+  .start .h{display:inline-block;font-family:var(--sans);font-weight:700;font-size:11px;
+            letter-spacing:.08em;text-transform:uppercase;background:var(--accentd);color:#fff;
+            padding:3px 11px 4px;border-radius:3px;margin-bottom:9px;}
+  .start ol{margin:0;padding-left:20px;} .start li{margin:4px 0;}
+
+  table.rw{border-collapse:collapse;width:100%;font-size:var(--t-small);line-height:1.5;margin:14px 0 18px;}
+  table.rw th{font-family:var(--sans);font-size:var(--t-label);text-transform:uppercase;
+    letter-spacing:.05em;text-align:left;background:var(--ink);color:#fff;padding:7px 11px;}
+  table.rw td{border-bottom:1px solid var(--panelln);padding:8px 11px;vertical-align:top;}
+  table.rw td:first-child{font-weight:600;}
+  table.rw .n{color:var(--soft);}
+
+  ul.tight{margin:10px 0 16px;padding-left:22px;} ul.tight li{margin:7px 0;}
+  ul.tight ul.tight{margin:6px 0 0;}
+  ul.tight li::marker{color:var(--accent);}
+  ol.tight{margin:10px 0 16px;padding-left:22px;} ol.tight li{margin:7px 0;}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:var(--panelln);
+       padding:1px 5px;border-radius:3px;}
+  .ip{font-family:var(--ipa);} .ar{font-family:var(--arab);font-size:1.15em;}
+  .small{font-size:var(--t-small);color:var(--soft);}
+  a{color:var(--accentd);}
+  .src{color:var(--soft);font-size:var(--t-small);border-top:2px solid var(--accent);
+       margin-top:30px;padding-top:12px;}
+  .src a{color:var(--accentd);}
+  .back{font-family:var(--sans);font-size:var(--t-small);font-weight:600;display:inline-block;margin-top:26px;}
+  .close{font-size:var(--t-lead);line-height:1.65;border-left:3px solid var(--accent);
+         padding:2px 0 4px 20px;margin:26px 0 0;}
+  .scrollx{overflow-x:auto;}
+
+  html{scroll-behavior:smooth;}
+  .toc{position:fixed;top:30px;left:max(16px,calc(50vw - 620px));width:184px;
+       font-family:var(--sans);z-index:30;}
+  .toc .t{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+          color:var(--soft);margin-bottom:10px;}
+  .toc a{display:block;color:var(--accentd);text-decoration:none;font-size:13.5px;
+         line-height:1.3;padding:6px 0 6px calc(13px + 1.55em);text-indent:-1.55em;
+         border-left:2px solid var(--accent);}
+  .toc a:hover{color:var(--ink);background:var(--panel);}
+  .toc a .n{display:inline-block;width:1.55em;text-indent:0;color:var(--soft);font-weight:700;}
+  @media (max-width:1180px){ .toc{display:none;} }
+  @media (max-width:600px){
+    body{-webkit-text-size-adjust:100%;}
+    .pad{padding:0 16px;} header{padding:22px 16px 18px;}
+    header h1{font-size:24px;line-height:1.15;} header .sub{font-size:15.5px;}
+    h2{font-size:20px;}
+  }
+  .email{border:1px solid var(--panelln);margin:14px 0 18px;font-size:var(--t-small);line-height:1.6;}
+  .email .eh{background:var(--panel);font-family:var(--sans);font-size:var(--t-label);font-weight:700;
+             letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:7px 14px;}
+  .email .eb{padding:12px 16px;}
+  .email .eb p{margin:0 0 8px;} .email .eb p:last-child{margin-bottom:0;}
+  .email .subj{font-family:var(--sans);font-weight:700;}
+  .email[dir="rtl"] .eb{font-family:var(--arab);font-size:16px;line-height:1.8;}
+  .step{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:3px;
+        background:var(--accent);color:#fff;font-family:var(--sans);font-size:12px;font-weight:700;margin-right:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" aria-label="On this page">
+  <div class="t">On this page</div>
+  <a href="#s1"><span class="n">1</span>Where to look first</a>
+  <a href="#s2"><span class="n">2</span>Who to contact</a>
+  <a href="#s3"><span class="n">3</span>Emails and meetings</a>
+  <a href="#s4"><span class="n">4</span>Exams and grades</a>
+  <a href="#s5"><span class="n">5</span>What the programme expects</a>
+</nav>
+
+<header>
+  <div class="dept">KSU &middot; Department of Linguistics</div>
+  <h1>Expectations of Graduate Students</h1>
+  <div class="sub">Where to look first, who to contact, and how</div>
+  <div class="meta"><a href="../index.html">&larr; Back to the Graduate Toolkit</a></div>
+</header>
+
+<div class="pad">
+
+  <p class="lead">Most questions graduate students send to the department are already answered in the Deanship&rsquo;s regulations, the degree guide or the course syllabus. This guide shows where to look, who to contact when the answer is not there, and how to write so that your request can be dealt with the first time.</p>
+
+  <div class="start">
+    <div class="h">At a glance</div>
+    <ol>
+      <li><strong>The Deanship of Graduate Studies comes first.</strong> Its regulations bind students and faculty alike (&sect;1).</li>
+      <li><strong>Follow the department roadmap.</strong> Start with step 1 and move up only if the matter is not resolved (&sect;2).</li>
+      <li><strong>Put the whole request in the email,</strong> with your name, university ID and course or programme (&sect;3).</li>
+      <li><strong>Raise problems before a deadline or exam,</strong> not after the result (&sect;4).</li>
+    </ol>
+  </div>
+
+  <!-- ========== 1 ========== -->
+  <h2 id="s1">1&nbsp;&nbsp;Where to look first</h2>
+
+  <p>Check these sources in this order. The Deanship of Graduate Studies is the authority for every graduate programme at KSU, and its regulations apply to students, instructors and the department.</p>
+
+  <div class="scrollx"><table class="rw">
+    <tr><th style="width:34%">Source</th><th>Answers questions about</th></tr>
+    <tr><td><a href="https://graduatestudies.ksu.edu.sa/" target="_blank" rel="noopener">Deanship of Graduate Studies</a></td><td>Admission, registration, postponement, withdrawal, deadlines, forms and e-services, the comprehensive exam, thesis procedures and graduation.</td></tr>
+    <tr><td><a href="https://graduatestudies.ksu.edu.sa/sites/graduatestudies.ksu.edu.sa/files/imce_images/dlyl_tlb_ldrst_lly.pdf" target="_blank" rel="noopener">Graduate Student Guide</a><br><span class="ar" dir="rtl" lang="ar">دليل طلبة الدراسات العليا</span></td><td>The Deanship&rsquo;s summary of the rules for students.</td></tr>
+    <tr><td><a href="https://graduatestudies.ksu.edu.sa/sites/graduatestudies.ksu.edu.sa/files/users/user127/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%84%D8%A7%D9%8A%D9%94%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7%20%D8%A8%D8%AC%D8%A7%D9%85%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%20%D8%B3%D8%B9%D9%88%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB.pdf" target="_blank" rel="noopener">Executive Rules of the Graduate Studies Regulations</a></td><td>The full regulations. When a guide and the regulations differ, the regulations apply.</td></tr>
+    <tr><td>Your degree guide</td><td>The <a href="../pg-guides/ma_memoir_ling599.html">MA memoir</a> or the <a href="../pg-guides/phd_thesis_guide.html">doctoral thesis</a>: stages, milestones, formatting.</td></tr>
+    <tr><td>The course syllabus</td><td>Course content, assessments and their weights, due dates, and the instructor&rsquo;s policies.</td></tr>
+  </table></div>
+
+  <div class="box">
+    <div class="h">If you still need to ask</div>
+    <p>Information worded differently often means the same thing. Before you report a contradiction, reread both sources.</p>
+    <p>In your message, state what you checked and what the problem is, briefly and directly. &ldquo;The syllabus gives the due date as 10 March, but Blackboard shows 3 March&rdquo; can be answered in one line.</p>
+  </div>
+
+  <!-- ========== 2 ========== -->
+  <h2 id="s2">2&nbsp;&nbsp;Who to contact</h2>
+
+  <p>The department&rsquo;s <a href="inquiries_and_complaints_roadmap.pdf">Inquiries &amp; Complaints Roadmap</a> sets out two paths. Always start with step 1, and move to the next step only if the matter is not resolved.</p>
+
+  <h3>Academic matters</h3>
+  <div class="scrollx"><table class="rw">
+    <tr><th style="width:34%">Step</th><th>For</th></tr>
+    <tr><td><span class="step">1</span>Course instructor</td><td>Course content, assignments, exams, grades, and any difficulty you are having with the course.</td></tr>
+    <tr><td><span class="step">2</span>Academic advisor</td><td>Additional support.</td></tr>
+    <tr><td><span class="step">3</span>Chair&rsquo;s assistant</td><td>Female students. Male students go directly to step 4.</td></tr>
+    <tr><td><span class="step">4</span>Head of department</td><td>Matters still unresolved.</td></tr>
+  </table></div>
+  <!-- Restore when the programme coordinator role is in place:
+  <p class="small">For general questions about the programme, contact the programme coordinator.</p>
+  -->
+
+  <h3>Administrative matters</h3>
+  <div class="scrollx"><table class="rw">
+    <tr><th style="width:34%">Contact</th><th>For</th><th>Not for</th></tr>
+    <tr><td>Department secretary</td><td>Follow-up on admission, postponement and withdrawal requests; other logistics.</td><td>Academic questions, or taking your question to the head of department for you.</td></tr>
+    <tr><td>Graduate studies coordinator</td><td>Graduate studies procedures.</td><td></td></tr>
+  </table></div>
+
+  <!-- ========== 3 ========== -->
+  <h2 id="s3">3&nbsp;&nbsp;Emails and meetings</h2>
+
+  <p>Faculty and staff deal with many students, so each email has to make sense on its own.</p>
+
+  <ul class="tight">
+    <li><strong>Use your university email.</strong></li>
+    <li><strong>Write to one person at a time,</strong> following the order in &sect;2. Do not copy the head of department into a first email.</li>
+    <li><strong>Subject line:</strong> course code and topic, for example <em>LING 523: question about Assignment 2</em>.</li>
+    <li><strong>After the greeting, add one line identifying you:</strong> your full name and university ID, then the details that person needs to deal with your request. What those are depends on who you are writing to and why.
+      <ul class="tight">
+        <li><strong>Course instructor:</strong> course code and section.</li>
+        <li><strong>Academic advisor or supervisor:</strong> your programme (MA or PhD) and year of study. No course is needed unless the matter concerns one.</li>
+        <li><strong>Department secretary or graduate studies coordinator:</strong> your programme and your situation, for example newly admitted, taking supplementary courses before starting the PhD, requesting postponement, or requesting withdrawal.</li>
+        <li><strong>Head of department:</strong> your programme, the course if the matter concerns one, and who you have already contacted about it (&sect;2).</li>
+      </ul>
+    </li>
+    <li><strong>Then your question or request.</strong> Be direct and concise.</li>
+    <li><strong>Make every email self-contained.</strong> Write the full request in the email itself, even if you discussed the matter with the instructor minutes earlier. An email with only an attachment does not say what you need. If you attach a file, say what it is and what you want done with it.</li>
+    <li><strong>Send the email even if you have raised the matter on WhatsApp or in person.</strong> WhatsApp is for quick announcements. Requests, documents and anything that needs a decision go by email, with the full details.</li>
+    <li><strong>Allow two working days</strong> for a reply before you follow up.</li>
+  </ul>
+
+  <div class="email" dir="rtl" lang="ar">
+    <div class="eh" dir="ltr">Model email to a course instructor &middot; Arabic</div>
+    <div class="eb">
+      <p class="subj">الموضوع: LING 523 &ndash; استفسار عن موعد تسليم الواجب الثاني</p>
+      <p>السلام عليكم ورحمة الله وبركاته،</p>
+      <p>د. [اسم الأستاذ]،</p>
+      <p>[الاسم الكامل] &middot; الرقم الجامعي [٤٤٥٠٠٠٠٠٠] &middot; LING 523، الشعبة [٠٠٠٠٠]</p>
+      <p>ورد في خطة المقرر أن موعد تسليم الواجب الثاني هو ١٠ مارس، بينما يظهر في نظام البلاك بورد ٣ مارس. فأيّ الموعدين المعتمد؟</p>
+      <p>وشكرًا لكم،<br>[الاسم الكامل]</p>
+    </div>
+  </div>
+
+  <div class="email" lang="en">
+    <div class="eh">Model email to a course instructor &middot; English</div>
+    <div class="eb">
+      <p class="subj">Subject: LING 523: question about the Assignment 2 deadline</p>
+      <p>Dear Dr [surname],</p>
+      <p>[full name] &middot; university ID [445000000] &middot; LING 523, section [00000]</p>
+      <p>The syllabus gives the deadline for Assignment 2 as 10 March, but Blackboard shows 3 March. Which date applies?</p>
+      <p>Kind regards,<br>[full name]</p>
+    </div>
+  </div>
+
+  <h3>Meeting in person</h3>
+  <p>You may drop by a faculty member&rsquo;s office with a quick question. For a serious matter that needs their full attention, book an appointment first.</p>
+
+  <!-- ========== 4 ========== -->
+  <h2 id="s4">4&nbsp;&nbsp;Exams and grades</h2>
+
+  <div class="scrollx"><table class="rw">
+    <tr><th style="width:34%">Situation</th><th>What to do</th></tr>
+    <tr><td>Something will stop you sitting an exam or meeting a deadline</td><td>Tell the course instructor before the exam or deadline, and submit the supporting document through the procedure in the regulations.</td></tr>
+    <tr><td>Something affected you during an exam</td><td>Tell the course instructor on the day, not after the results.</td></tr>
+    <tr><td>You think a grade was calculated wrongly</td><td>Write to the course instructor (step 1), naming the assessment and what you think is wrong. A formal appeal follows the Deanship&rsquo;s procedure.</td></tr>
+    <tr><td>You are disappointed with a grade</td><td>Grades come from the assessments listed in the syllabus.</td></tr>
+  </table></div>
+
+  <!-- ========== 5 ========== -->
+  <h2 id="s5">5&nbsp;&nbsp;What the programme expects</h2>
+
+  <ul class="tight">
+    <li><strong>You track your own deadlines</strong> from the syllabus and the Deanship&rsquo;s academic calendar.</li>
+    <li><strong>Graduate courses assume active participation:</strong> reading before class, asking questions and bringing your own ideas. Your instructor and advisor can only support work you have started.</li>
+    <li><strong>You raise problems early,</strong> while something can still be done.</li>
+    <li><strong>Your supervisor advises; you do the research.</strong> Bring an agenda and your own drafts to each meeting.</li>
+    <li><strong>Academic integrity rules</strong> apply to every assignment, including the use of AI tools. Follow the college&rsquo;s policy and your instructor&rsquo;s course rules.</li>
+  </ul>
+
+  <p class="back"><a href="../index.html">&larr; Back to the Graduate Toolkit</a></p>
+
+</div>
+</div>
+<p style="color:#586771;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;margin:26px 0 0;">Last reviewed: December&nbsp;2026 &nbsp;&middot;&nbsp; Department of Linguistics, King Saud University</p>
+</body>
+</html>

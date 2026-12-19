@@ -148,16 +148,16 @@
 
 <div class="pad">
 
-  <p class="lead">A syntax tree is graded as much on its <strong>form</strong> as its content: straight branches, every node labelled, terminals lined up, branches that never cross. You can produce trees that look exactly like the textbook without touching LaTeX, using one of four free web apps. This guide shows the conventions that get marked, the bracket notation two of the tools share, and which tool to reach for depending on the job.</p>
+  <p class="lead">Syntax trees are marked on <strong>form</strong> as well as content: straight branches, every node labelled, terminals lined up, branches that never cross. You can produce trees that look exactly like the textbook without touching LaTeX, using one of four free web apps. This guide shows the conventions that get marked, the bracket notation two of the tools share, and which tool to reach for depending on the job.</p>
 
   <div class="box note">
     <div class="bar">Where LaTeX fits</div>
-    <div class="body"><p>LaTeX (the <code>forest</code> and <code>tikz-qtree</code> packages) is the professional endgame and the only method that scales painlessly to dissertation-length work with movement arrows and feature notation. It is also a genuinely separate skill with its own learning curve, so it is treated separately &mdash; in <a href="../latex/latex_for_linguistic_examples.html#s6">&sect;6 of the LaTeX guide</a>. Everything below is the fast, no-install path that covers coursework, handouts, and slides.</p></div>
+    <div class="body"><p>LaTeX (the <code>forest</code> and <code>tikz-qtree</code> packages) is the standard for publication and scales best to dissertation-length work with movement arrows and feature notation. It is a separate skill with its own learning curve, so it is treated separately, in <a href="../latex/latex_for_linguistic_examples.html#s6">&sect;6 of the LaTeX guide</a>. Everything below is the fast, no-install path that covers coursework, handouts, and slides.</p></div>
   </div>
 
   <!-- ========== 1 ========== -->
-  <h2>1&nbsp;&nbsp;What you are actually making</h2>
-  <p>A tree is a diagram of constituent structure. Read the vocabulary off the picture below — markers will use these words, so it helps to share them.</p>
+  <h2>1&nbsp;&nbsp;What you are making</h2>
+  <p>A tree is a diagram of constituent structure. Read the vocabulary off the picture below; markers will use these words, so it helps to share them.</p>
 
   <figure class="tree-card">
     <svg viewBox="-140 0 700 272" role="img" aria-label="Labelled tree for the sentence the cat chased the bird" width="700" height="272">
@@ -210,7 +210,7 @@
 
   <div class="cols">
     <div>
-      <p><strong>The rules markers actually check:</strong></p>
+      <p><strong>The rules markers check:</strong></p>
       <ul class="tight">
         <li><strong>Every node has a label.</strong> No bare dots or blank nodes.</li>
         <li><strong>Branches are straight lines</strong> and <strong>never cross</strong> each other.</li>
@@ -222,19 +222,19 @@
     <div>
       <div class="aside">
         <p class="ah">A note on conventions</p>
-        <p>Categories differ by framework — an intro course may use <code>S</code> and <code>NP</code>, while an X-bar course wants <code>TP</code>, <code>DP</code>, and intermediate <code>X&prime;</code> (X-bar) nodes. The drawing mechanics are identical; only your labels change.</p>
-        <p>Match whatever your syllabus and instructor use, and <strong>be consistent within a single document</strong> — every example in this guide stays in the <code>S</code>/<code>NP</code>/<code>VP</code> family for exactly that reason.</p>
+        <p>Categories differ by framework: an intro course may use <code>S</code> and <code>NP</code>, while an X-bar course wants <code>TP</code>, <code>DP</code>, and intermediate <code>X&prime;</code> (X-bar) nodes. The drawing mechanics are identical; only your labels change.</p>
+        <p>Match whatever your syllabus and instructor use, and <strong>be consistent within a single document</strong>: every example in this guide stays in the <code>S</code>/<code>NP</code>/<code>VP</code> family for exactly that reason.</p>
       </div>
     </div>
   </div>
 
   <!-- ========== 2 ========== -->
-  <h2>2&nbsp;&nbsp;The mistake that actually costs marks</h2>
-  <p>A wrong tree rarely looks messy — it is usually a tidy diagram that groups the words <em>incorrectly</em>. By far the most common beginner error is <strong>flattening the structure</strong>: hanging the subject, the verb, and the object all directly under <code>S</code>, with no <code>VP</code>. The two trees below analyse the same sentence, <em>the cat chased the bird</em>; only one gets the constituents right.</p>
+  <h2>2&nbsp;&nbsp;The most common mistake</h2>
+  <p>A wrong tree rarely looks messy; it is usually a tidy diagram that groups the words <em>incorrectly</em>. A common beginner error is <strong>flattening the structure</strong>: hanging the subject, the verb, and the object all directly under <code>S</code>, with no <code>VP</code>. The two trees below analyse the same sentence, <em>the cat chased the bird</em>; only one gets the constituents right.</p>
 
   <div class="compare">
     <div class="pane bad">
-      <div class="h">&#10007;&nbsp; COMMON ERROR — no VP</div>
+      <div class="h">&#10007;&nbsp; COMMON ERROR: no VP</div>
       <svg viewBox="0 0 340 250" role="img" aria-label="Flat tree with no VP node" width="340" height="250">
         <path class="edge badedge" d="M170,32 L72,78"/>
         <path class="edge badedge" d="M170,32 L170,78"/>
@@ -262,10 +262,10 @@
         <text class="term" x="247" y="212" text-anchor="middle">the</text>
         <text class="term" x="293" y="212" text-anchor="middle">bird</text>
       </svg>
-      <div class="cap bad">The verb and its object hang loose under <code>S</code>. But <em>chased the bird</em> behaves as a unit (you can replace it: <em>the cat did so</em>) — so it must be a constituent.</div>
+      <div class="cap bad">The verb and its object hang loose under <code>S</code>. But <em>chased the bird</em> behaves as a unit (you can replace it: <em>the cat did so</em>), so it must be a constituent.</div>
     </div>
     <div class="pane good">
-      <div class="h">&#10003;&nbsp; CORRECT — verb + object form a VP</div>
+      <div class="h">&#10003;&nbsp; CORRECT: verb + object form a VP</div>
       <svg viewBox="0 0 340 258" role="img" aria-label="Correct tree with a VP containing the verb and object" width="340" height="258">
         <path class="edge" d="M170,32 L92,76"/>
         <path class="edge" d="M170,32 L238,76"/>
@@ -295,18 +295,18 @@
         <text class="term" x="272" y="242" text-anchor="middle">the</text>
         <text class="term" x="316" y="242" text-anchor="middle">bird</text>
       </svg>
-      <div class="cap good"><em>chased the bird</em> sits inside its own <code>VP</code>. The object <code>NP</code> is a sister of the verb, embedded in the predicate — not loose under <code>S</code>.</div>
+      <div class="cap good"><em>chased the bird</em> sits inside its own <code>VP</code>. The object <code>NP</code> is a sister of the verb, embedded in the predicate, not loose under <code>S</code>.</div>
     </div>
   </div>
 
   <div class="box tip">
     <div class="bar">Let constituency, not the software, decide structure</div>
-    <div class="body"><p>The tools below draw whatever brackets or clicks you give them — they will happily render a flat, VP-less tree. Decide the structure first with constituency tests (substitution, movement, coordination), then let the app handle the geometry. And never draw branches by hand with a word processor's line tool: they drift and never stay straight.</p></div>
+    <div class="body"><p>The tools below draw whatever brackets or clicks you give them. They will happily render a flat, VP-less tree. Decide the structure first with constituency tests (substitution, movement, coordination), then let the app handle the geometry. And never draw branches by hand with a word processor's line tool: they drift and never stay straight.</p></div>
   </div>
 
   <!-- ========== 3 ========== -->
   <h2>3&nbsp;&nbsp;Four tools, and when to use each</h2>
-  <p>There are two families of browser tool: <strong>drag-and-drop</strong> editors, where you build the tree by clicking, and <strong>bracket-based</strong> generators, where you type the structure as text and the picture renders automatically. All four are free, need no installation, and export an image you can drop into a document. <strong>Each tool&rsquo;s name in the table below is a link</strong> &mdash; click it to open the tool in a new tab.</p>
+  <p>There are two families of browser tool: <strong>drag-and-drop</strong> editors, where you build the tree by clicking, and <strong>bracket-based</strong> generators, where you type the structure as text and the picture renders automatically. All four are free, need no installation, and export an image you can drop into a document. <strong>Each tool&rsquo;s name in the table below is a link</strong>. Click it to open the tool in a new tab.</p>
 
   <div class="scrollx">
   <table class="cmp">
@@ -340,19 +340,19 @@
 
   <div class="box note">
     <div class="bar">Which should you start with?</div>
-    <div class="body"><p>If you have never drawn a tree in software, the click-based <strong>Sapling</strong> is the gentlest first step. But the notation worth investing in is bracket-based, and of the two bracket tools, <strong>RSyntaxTree</strong> is the one to settle on: it gives the most polished output, exports a print-ready PDF, and &mdash; crucially when you are starting out &mdash; offers <em>Auto-close brackets</em> and a <em>Check brackets</em> button that catch the single most common mistake before it bites. <strong>jsSyntaxTree</strong> is the lighter alternative, rendering live as you type with the most minimal markup &mdash; ideal for a quick sketch. Reach for <strong>TreeBuilder</strong> when you want to place things by hand or need a vector (SVG) file. Many students settle on two: a bracket tool for the structure, then a quick touch-up elsewhere for arrows.</p>
-    <p>One thing no guide can do for you: reading about these tools will not make you fluent. Before you need them under deadline, open all four and draw the same short sentence &mdash; <em>the cat chased the bird</em> &mdash; in each. You will know within ten minutes which one fits the way you think. The skill builds by doing; this page can only point.</p></div>
+    <div class="body"><p>If you have never drawn a tree in software, the click-based <strong>Sapling</strong> is the gentlest first step. But the notation worth investing in is bracket-based, and of the two bracket tools, <strong>RSyntaxTree</strong> is the one to settle on: it gives the most polished output, exports a print-ready PDF, and offers <em>Auto-close brackets</em> and a <em>Check brackets</em> button that catch unbalanced brackets. <strong>jsSyntaxTree</strong> is the lighter alternative, rendering live as you type with the most minimal markup, ideal for a quick sketch. Reach for <strong>TreeBuilder</strong> when you want to place things by hand or need a vector (SVG) file. Many students settle on two: a bracket tool for the structure, then a quick touch-up elsewhere for arrows.</p>
+    <p>Before you need them under deadline, open all four and draw the same short sentence (<em>the cat chased the bird</em>) in each. You will know within ten minutes which one fits the way you think.</p></div>
   </div>
 
   <!-- ========== 4 ========== -->
   <h2>4&nbsp;&nbsp;Labelled bracket notation (the shared language)</h2>
-  <p>Both jsSyntaxTree and most other generators read the same scheme. It is worth ten minutes because it is the lingua franca of tree software, and because it forces you to be explicit about structure.</p>
+  <p>Both jsSyntaxTree and most other generators read the same scheme. Most tree software uses it, and it makes you state the structure explicitly.</p>
 
   <p>The rule: <strong>an open bracket starts a node, the first word after it is that node&rsquo;s label, and everything until the matching close bracket is its content.</strong> Nesting brackets nests the tree. This is what you type into the generator:</p>
 
   <pre><span class="bk0">[</span><span class="b">S</span> <span class="bk1">[</span><span class="b">NP</span> <span class="bk2">[</span><span class="b">D</span> the<span class="bk2">]</span> <span class="bk2">[</span><span class="b">N</span> cat<span class="bk2">]</span> <span class="bk1">]</span> <span class="bk1">[</span><span class="b">VP</span> <span class="bk2">[</span><span class="b">V</span> chased<span class="bk2">]</span> <span class="bk2">[</span><span class="b">NP</span> <span class="bk3">[</span><span class="b">D</span> the<span class="bk3">]</span> <span class="bk3">[</span><span class="b">N</span> bird<span class="bk3">]</span> <span class="bk2">]</span> <span class="bk1">]</span> <span class="bk0">]</span></pre>
 
-  <p>If the brackets look like a wall of punctuation, the trick is to find each bracket&rsquo;s <em>partner</em>: every <code>[</code> has exactly one <code>]</code> that closes it. Below, <strong>matching pairs share a colour</strong>, and the indenting (which the tools ignore) shows the same nesting as the tree &mdash; reading top to bottom is reading the tree top to bottom:</p>
+  <p>If the brackets look like a wall of punctuation, the trick is to find each bracket&rsquo;s <em>partner</em>: every <code>[</code> has exactly one <code>]</code> that closes it. Below, <strong>matching pairs share a colour</strong>, and the indenting (which the tools ignore) shows the same nesting as the tree; reading top to bottom is reading the tree top to bottom:</p>
 
   <pre><span class="bk0">[</span><span class="b">S</span>
    <span class="bk1">[</span><span class="b">NP</span> <span class="bk2">[</span><span class="b">D</span> the<span class="bk2">]</span> <span class="bk2">[</span><span class="b">N</span> cat<span class="bk2">]</span> <span class="bk1">]</span>
@@ -361,51 +361,51 @@
    <span class="bk1">]</span>
 <span class="bk0">]</span></pre>
   <p class="bkey">Each colour marks one level of nesting; an opening bracket and the closing bracket that ends it always share a colour. <span class="bk0">[ &hellip; ]</span> the whole <code>S</code> &middot; <span class="bk1">[ &hellip; ]</span> the subject <code>NP</code> and the <code>VP</code> &middot; <span class="bk2">[ &hellip; ]</span> their parts (incl. the object <code>NP</code>) &middot; <span class="bk3">[ &hellip; ]</span> the object&rsquo;s words.</p>
-  <p style="color:var(--soft);font-size:14px;">Both blocks describe the same tree as section 1: an <code>S</code> made of an <code>NP</code> (<code>the</code> + <code>cat</code>) and a <code>VP</code> (<code>chased</code> + the object <code>NP</code> <code>the bird</code>). The colours and indenting are just reading aids &mdash; type it on one line and the tool draws the tree.</p>
+  <p style="color:var(--soft);font-size:14px;">Both blocks describe the same tree as section 1: an <code>S</code> made of an <code>NP</code> (<code>the</code> + <code>cat</code>) and a <code>VP</code> (<code>chased</code> + the object <code>NP</code> <code>the bird</code>). The colours and indenting are just reading aids; type it on one line and the tool draws the tree.</p>
 
   <div class="box note">
     <div class="bar">You will meet this notation in print, too</div>
-    <div class="body"><p>Labelled bracketing is not only a way to talk to software. In journal articles and textbooks you will often see authors give structure as brackets <em>instead of</em> a drawn tree &mdash; e.g. &ldquo;the analysis is <code>[<span class="sc">vp</span> [<span class="sc">v</span> chased] [<span class="sc">np</span> the bird]]</code>&rdquo; &mdash; because it sits inline in a sentence and saves the space a full diagram would take. A tree and its bracketing carry exactly the same information; learning to read one is learning to read the other.</p></div>
+    <div class="body"><p>Labelled bracketing is not only a way to talk to software. In journal articles and textbooks you will often see authors give structure as brackets <em>instead of</em> a drawn tree (e.g. &ldquo;the analysis is <code>[<span class="sc">vp</span> [<span class="sc">v</span> chased] [<span class="sc">np</span> the bird]]</code>&rdquo;) because it sits inline in a sentence and saves the space a full diagram would take. A tree and its bracketing carry exactly the same information; learning to read one is learning to read the other.</p></div>
   </div>
 
-  <h3>Unbalanced brackets — too few, or too many</h3>
+  <h3>Unbalanced brackets: too few, or too many</h3>
   <p>The generator only draws a tree when every <code>[</code> has exactly one matching <code>]</code>. It goes wrong in two opposite ways: a bracket is missing, or there is one too many. Both throw an error or render a mangled half-tree. Our sentence needs <strong>five</strong> of each:</p>
 
-  <p class="fixline"><span class="g">&#10003; Balanced</span> &mdash; five opens, five closes; the highlighted <code>]</code> is the one that finally closes <code>[S</code>:</p>
+  <p class="fixline"><span class="g">&#10003; Balanced</span>. Five opens, five closes; the highlighted <code>]</code> is the one that finally closes <code>[S</code>:</p>
   <div class="bk-demo">[S [NP the cat] [VP [V chased] [NP the bird]]<span class="ok"> ]</span></div>
 
-  <p class="fixline"><span class="w">&#10007; One too few</span> &mdash; the closing <code>]</code> for <code>[S</code> never arrives. The dashed slot marks where it belongs:</p>
+  <p class="fixline"><span class="w">&#10007; One too few</span>. The closing <code>]</code> for <code>[S</code> never arrives. The dashed slot marks where it belongs:</p>
   <div class="bk-demo">[S [NP the cat] [VP [V chased] [NP the bird]] <span class="ghost">]</span></div>
 
-  <p class="fixline"><span class="w">&#10007; One too many</span> &mdash; an extra <code>]</code> with no open bracket left to close. Delete the struck-through one:</p>
+  <p class="fixline"><span class="w">&#10007; One too many</span>. An extra <code>]</code> with no open bracket left to close. Delete the struck-through one:</p>
   <div class="bk-demo">[S [NP the cat] [VP [V chased] [NP the bird]] ]<span class="extra"> ]</span></div>
 
-  <p class="bkey">Counting tip: scan left to right and tally <code>[</code> as +1 and <code>]</code> as &minus;1. You should pass through zero only at the very end &mdash; never go negative, and never finish above zero.</p>
+  <p class="bkey">Counting tip: scan left to right and tally <code>[</code> as +1 and <code>]</code> as &minus;1. You should pass through zero only at the very end; never go negative, and never finish above zero.</p>
 
   <div class="box note">
-    <div class="bar">The slip can hide in the middle &mdash; watch complex VPs</div>
+    <div class="bar">The slip can hide in the middle: watch complex VPs</div>
     <div class="body">
-      <p>The miscount is not always at the end. A bracket can be dropped or misplaced in the <em>middle</em> of the string &mdash; and the total can even still come to five while the tree is wrong, because a node was closed too early or too late. That is exactly why the running tally above must never dip below zero <em>at any point</em>, not just balance overall.</p>
-      <p>This bites hardest in a <strong>complex VP</strong> &mdash; one holding a <code>PP</code> or an embedded clause. The two strings below are <em>both</em> bracket-balanced, so each draws a tree without complaint &mdash; but they differ by a single bracket, and they are not the same tree:</p>
+      <p>The miscount is not always at the end. A bracket can be dropped or misplaced in the <em>middle</em> of the string, and the total can even still come to five while the tree is wrong, because a node was closed too early or too late. That is why the running tally above must never dip below zero <em>at any point</em>, not just balance overall.</p>
+      <p>This matters most in a <strong>complex VP</strong>: one holding a <code>PP</code> or an embedded clause. The two strings below are <em>both</em> bracket-balanced, so each draws a tree without complaint, but they differ by a single bracket, and they are not the same tree:</p>
       <p style="margin:6px 0 0;"><span style="color:var(--soft);font-weight:700;">(a)</span> <code>[VP [V chased] [NP the bird] [PP in the garden]]</code></p>
       <p style="margin:8px 0 0;"><span style="color:var(--soft);font-weight:700;">(b)</span> <code>[VP [V chased] [NP the bird]] [PP in the garden]</code></p>
-      <p style="margin:9px 0 0;font-size:14px;color:var(--soft);">Only one bracket moves between them. Spot it, then work out where the <code>PP</code> lands in each &mdash; inside the <code>VP</code>, or outside? Draw both and check.</p>
+      <p style="margin:9px 0 0;font-size:14px;color:var(--soft);">Only one bracket moves between them. Spot it, then work out where the <code>PP</code> lands in each: inside the <code>VP</code>, or outside? Draw both and check.</p>
     </div>
   </div>
 
   <div class="box tip">
     <div class="bar">Best practice: break it on purpose</div>
-    <div class="body"><p>Do not just read these &mdash; paste each broken example above into one of the tools and watch what it does. The one-bracket-short string errors out or renders a stump; the early-closed <code>VP</code> draws a perfectly neat tree that is quietly <em>wrong</em>, with the <code>PP</code> hanging beside the <code>VP</code> instead of inside it. Then hunt down the slip, fix it, and watch the tree snap into place. Diagnosing a broken bracket string is the fastest way to learn to read one &mdash; and it is the same skill as proofreading your own.</p></div>
+    <div class="body"><p>Paste each broken example above into one of the tools to see what it does. The one-bracket-short string errors out or renders a stump; the early-closed <code>VP</code> draws a perfectly neat tree that is quietly <em>wrong</em>, with the <code>PP</code> hanging beside the <code>VP</code> instead of inside it. Then hunt down the slip, fix it, and watch the tree snap into place. Diagnosing a broken bracket string is the fastest way to learn to read one, and it is the same skill as proofreading your own.</p></div>
   </div>
 
   <div class="box warn">
     <div class="bar">Label vs. content: the first-word trap</div>
     <div class="body"><p>The word immediately after <code>[</code> is always read as the <em>node label</em>, not as a terminal. <code>[NP the cat]</code> makes an <code>NP</code> whose words are <em>the cat</em>. If you write <code>[the cat]</code>, the tool thinks the node is called &ldquo;the&rdquo;. To make a leaf, give it a category: <code>[N cat]</code>.</p>
-    <p><strong>Spaces do part of the work here.</strong> A single space is what separates a label from its content: <code>[NP the cat]</code> is fine, but <code>[NPthe cat]</code> reads the label as &ldquo;NPthe&rdquo;. Within a leaf, the words you separate with spaces are what show on the bottom line (<code>[NP the cat]</code> prints <em>the cat</em>). What does <em>not</em> matter is <em>extra</em> spacing &mdash; double spaces, line breaks, and the indenting shown earlier are all ignored, so you can lay a long string out across several lines to keep your brackets straight.</p></div>
+    <p><strong>Spaces do part of the work here.</strong> A single space is what separates a label from its content: <code>[NP the cat]</code> is fine, but <code>[NPthe cat]</code> reads the label as &ldquo;NPthe&rdquo;. Within a leaf, the words you separate with spaces are what show on the bottom line (<code>[NP the cat]</code> prints <em>the cat</em>). What does <em>not</em> matter is <em>extra</em> spacing: double spaces, line breaks, and the indenting shown earlier are all ignored, so you can lay a long string out across several lines to keep your brackets straight.</p></div>
   </div>
 
   <h3>Triangles and arrows</h3>
-  <p>A <strong>triangle</strong> is shorthand for a constituent you are not expanding &mdash; it says &ldquo;this is an NP (or whatever), internal details omitted.&rdquo; You draw it over a whole multi-word phrase instead of branching the phrase out node by node:</p>
+  <p>A <strong>triangle</strong> is shorthand for a constituent you are not expanding: it says &ldquo;this is an NP (or whatever), internal details omitted.&rdquo; You draw it over a whole multi-word phrase instead of branching the phrase out node by node:</p>
 
   <figure class="tree-card">
     <svg viewBox="0 0 280 150" role="img" aria-label="A triangle drawn over a multi-word noun phrase" width="280" height="150">
@@ -415,19 +415,19 @@
       <text class="node" x="140" y="30" text-anchor="middle">NP</text>
       <text class="term" x="140" y="120" text-anchor="middle">the angry dog</text>
     </svg>
-    <figcaption>A triangle over an <code>NP</code> &mdash; its internal <code>D</code>/<code>A</code>/<code>N</code> structure deliberately left unshown.</figcaption>
+    <figcaption>A triangle over an <code>NP</code>, its internal <code>D</code>/<code>A</code>/<code>N</code> structure deliberately left unshown.</figcaption>
   </figure>
 
-  <p>One catch in some tools: a triangle wants <em>more than one word</em> beneath it. jsSyntaxTree will not put a triangle over a single word (add a placeholder, or use another tool), and in Sapling the same limit shows up as &ldquo;the label needs a space.&rdquo; RSyntaxTree sidesteps it &mdash; prefix the leaf with <code>^</code> (e.g. <code>[NP ^trees]</code>) to force a triangle even over one word.</p>
+  <p>One catch in some tools: a triangle wants <em>more than one word</em> beneath it. jsSyntaxTree will not put a triangle over a single word (add a placeholder, or use another tool), and in Sapling the same limit shows up as &ldquo;the label needs a space.&rdquo; RSyntaxTree sidesteps it: prefix the leaf with <code>^</code> (e.g. <code>[NP ^trees]</code>) to force a triangle even over one word.</p>
 
   <p><strong>Movement arrows</strong> record that a word or phrase has moved: it appears in one place but started in another. Three pieces of notation do this, and they always travel together:</p>
   <ul class="tight">
-    <li><strong>The trace.</strong> In the spot the phrase moved <em>out of</em>, you leave a <strong>trace</strong> &mdash; traditionally a lower-case, <em>italic</em> letter <em>t</em>. It marks the now-empty original position.</li>
-    <li><strong>The index.</strong> Put a small <strong>subscript</strong> letter on <em>both</em> the moved phrase and its trace &mdash; <code>What<sub>i</sub></code> at the front, <em>t</em><sub>i</sub> in the gap it left. That matching subscript is the part that actually says &ldquo;these two are one and the same element.&rdquo; If something else moves as well, give it the next letter (<em>j</em>, then <em>k</em>, &hellip;) so the pairs never blur together.</li>
-    <li><strong>The arrow.</strong> Draw a curved line from the trace up to where the phrase landed. The arrow adds nothing the indices have not already stated &mdash; it just makes the link easy to see at a glance.</li>
+    <li><strong>The trace.</strong> In the spot the phrase moved <em>out of</em>, you leave a <strong>trace</strong>, traditionally a lower-case, <em>italic</em> letter <em>t</em>. It marks the now-empty original position.</li>
+    <li><strong>The index.</strong> Put a small <strong>subscript</strong> letter on <em>both</em> the moved phrase and its trace: <code>What<sub>i</sub></code> at the front, <em>t</em><sub>i</sub> in the gap it left. That matching subscript says &ldquo;these two are one and the same element.&rdquo; If something else moves as well, give it the next letter (<em>j</em>, then <em>k</em>, &hellip;) so the pairs never blur together.</li>
+    <li><strong>The arrow.</strong> Draw a curved line from the trace up to where the phrase landed. The arrow adds nothing the indices have not already stated; it just makes the link easy to see at a glance.</li>
   </ul>
   <p style="font-size:14px;color:var(--soft);">(More recent work often leaves a struck-through copy of the moved phrase instead of <em>t</em>, but the italic <em>t</em> with a subscript index is the traditional notation and what most courses start with.)</p>
-  <p>In the tools: jsSyntaxTree&rsquo;s <em>Auto subscript</em> setting turns what you type as <code>What_i</code> into <code>What<sub>i</sub></code>, and its <code>-&gt;</code> / <code>&lt;-</code> markers draw the arrow for you. RSyntaxTree writes the subscript with underscores (<code>What_i_</code>) and draws the arrow by giving the two linked nodes a shared path ID &mdash; e.g. <code>+1</code> on the trace and <code>+&gt;1</code> on the landing site. TreeBuilder lets you drag an arrow between two nodes; and with any tool you can add the arrow by hand on the exported image.</p>
+  <p>In the tools: jsSyntaxTree&rsquo;s <em>Auto subscript</em> setting turns what you type as <code>What_i</code> into <code>What<sub>i</sub></code>, and its <code>-&gt;</code> / <code>&lt;-</code> markers draw the arrow for you. RSyntaxTree writes the subscript with underscores (<code>What_i_</code>) and draws the arrow by giving the two linked nodes a shared path ID, e.g. <code>+1</code> on the trace and <code>+&gt;1</code> on the landing site. TreeBuilder lets you drag an arrow between two nodes; and with any tool you can add the arrow by hand on the exported image.</p>
 
   <figure class="tree-card">
     <svg viewBox="0 0 500 390" role="img" aria-label="Tree showing wh-movement with an arrow from the trace to the fronted phrase" width="500" height="390">
@@ -470,13 +470,13 @@
       <!-- movement arrow: trace up to fronted What -->
       <path class="move" d="M474,336 C490,374 150,378 112,166" marker-end="url(#mv)"/>
     </svg>
-    <figcaption>Movement shown with an arrow: <em>What did you see?</em> — the object originates low (trace <em>t<sub>i</sub></em>) and the arrow links it to the fronted <em>What<sub>i</sub></em>. Kept in the same <code>S</code>/<code>NP</code>/<code>VP</code> labels as the trees above, with <code>CP</code> added only because the fronted phrase needs somewhere to land. Use whatever labels your course expects.</figcaption>
+    <figcaption>Movement shown with an arrow: <em>What did you see?</em>. The object originates low (trace <em>t<sub>i</sub></em>) and the arrow links it to the fronted <em>What<sub>i</sub></em>. Kept in the same <code>S</code>/<code>NP</code>/<code>VP</code> labels as the trees above, with <code>CP</code> added only because the fronted phrase needs somewhere to land. Use whatever labels your course expects.</figcaption>
   </figure>
 
   <p>That is a <strong>single</strong> movement. In brackets it is one index pair and one trace (type it exactly like this; the tool turns <code>_i</code> into a subscript):</p>
   <pre>[CP [NP What<span class="l">_i</span>] [C' [C did] [S [NP you] [VP [V see] [NP t<span class="l">_i</span>]]]]]</pre>
 
-  <p><strong>More than one movement?</strong> Nothing new to learn &mdash; each movement just gets its own letter, its own trace, and its own arrow. <em>What did you see?</em> actually involves two: the object <em>What</em> fronts to Spec-<code>CP</code> (index <em>i</em>), and the auxiliary <em>did</em> raises from inside the clause up to <code>C</code> (index <em>j</em>):</p>
+  <p><strong>More than one movement?</strong> Each movement gets its own letter, its own trace, and its own arrow. <em>What did you see?</em> actually involves two: the object <em>What</em> fronts to Spec-<code>CP</code> (index <em>i</em>), and the auxiliary <em>did</em> raises from inside the clause up to <code>C</code> (index <em>j</em>):</p>
   <pre>[CP [NP What<span class="l">_i</span>] [C' [C did<span class="l">_j</span>] [S [NP you] [Aux t<span class="l">_j</span>] [VP [V see] [NP t<span class="l">_i</span>]]]]]</pre>
 
   <figure class="tree-card">
@@ -511,7 +511,7 @@
       <path class="move" d="M508,334 C522,404 150,408 110,168" marker-end="url(#mv1)"/>
       <path d="M404,282 C404,348 300,344 282,224" style="stroke:var(--accent);stroke-width:1.5;fill:none;stroke-dasharray:4 3;" marker-end="url(#mv2)"/>
     </svg>
-    <figcaption>Two movements, two index pairs: <em>What<sub>i</sub></em> &hellip; <em>t<sub>i</sub></em> (wh-movement, purple) and <em>did<sub>j</sub></em> &hellip; <em>t<sub>j</sub></em> (head movement, teal) &mdash; one arrow per pair. The two arrows are tinted differently only to tell them apart; by convention both would be the same colour. An <code>Aux</code> node and a three-way <code>S</code> give the auxiliary somewhere to start.</figcaption>
+    <figcaption>Two movements, two index pairs: <em>What<sub>i</sub></em> &hellip; <em>t<sub>i</sub></em> (wh-movement, purple) and <em>did<sub>j</sub></em> &hellip; <em>t<sub>j</sub></em> (head movement, teal); one arrow per pair. The two arrows are tinted differently only to tell them apart; by convention both would be the same colour. An <code>Aux</code> node and a three-way <code>S</code> give the auxiliary somewhere to start.</figcaption>
   </figure>
 
   <!-- ========== 5 ========== -->
@@ -525,14 +525,14 @@
     <li>For movement, add an index (e.g. <code>-&gt;1</code>) per the on-page hint to draw an arrow between linked nodes.</li>
     <li>Click to download as <strong>PNG</strong> (drops into any document) or <strong>SVG</strong> (stays sharp at any size).</li>
   </ol>
-  <p style="font-size:14px;color:var(--soft);"><a href="https://yohasebe.com/rsyntaxtree/" target="_blank" rel="noopener">RSyntaxTree</a> works the same way &mdash; type the same bracket string &mdash; with a few markup differences (subscripts as <code>DP_i_</code>, a <em>Check brackets</em> button, and styled <span class="ui">Color</span> themes), plus a <strong>PDF</strong> download. Reach for it when you want the most polished result.</p>
+  <p style="font-size:14px;color:var(--soft);"><a href="https://yohasebe.com/rsyntaxtree/" target="_blank" rel="noopener">RSyntaxTree</a> works the same way (type the same bracket string) with a few markup differences (subscripts as <code>DP_i_</code>, a <em>Check brackets</em> button, and styled <span class="ui">Color</span> themes), plus a <strong>PDF</strong> download. Reach for it when you want the most polished result.</p>
 
   <h3>The click route (Sapling or TreeBuilder)</h3>
   <ol class="steps">
     <li>Open <a href="https://groverburger.github.io/sapling/" target="_blank" rel="noopener">Sapling</a> (gentlest) or <a href="https://nifty-morse-4f2438.netlify.app/" target="_blank" rel="noopener">TreeBuilder</a> (more manual control).</li>
     <li>Click a node to edit its label; click a branch edge to grow a new branch beneath it. In TreeBuilder, <span class="kbd">Shift</span>+click branches upward-right, and right-click any branch for add / delete / make-ternary / toggle-triangle.</li>
     <li>Drag arms to fix spacing if the auto-layout looks cramped.</li>
-    <li>Save the editable file (<strong>JSON</strong>) so you can reopen and revise the tree later — both tools support this.</li>
+    <li>Save the editable file (<strong>JSON</strong>) so you can reopen and revise the tree later; both tools support this.</li>
     <li>Export the picture: TreeBuilder gives <strong>SVG</strong> (drag the file straight into a Word document); Sapling exports an image for your document.</li>
   </ol>
 
@@ -541,15 +541,15 @@
   <p>However you made it, you are inserting a picture, not editable text. Two formats matter:</p>
   <div class="cols">
     <div>
-      <p><strong>PNG</strong> — a bitmap. Universally accepted, looks fine on screen and in print at the size exported, but blurs if you enlarge it. Export at the largest size the tool offers so it stays crisp.</p>
+      <p><strong>PNG</strong>: a bitmap. Universally accepted, looks fine on screen and in print at the size exported, but blurs if you enlarge it. Export at the largest size the tool offers so it stays crisp.</p>
     </div>
     <div>
-      <p><strong>SVG</strong> — vector. Stays razor-sharp at any size and is ideal for slides and print. In Word you can often drag an <code>.svg</code> file straight onto the page; if a venue rejects SVG, re-export as a high-resolution PNG.</p>
+      <p><strong>SVG</strong>: vector. Stays razor-sharp at any size and is ideal for slides and print. In Word you can often drag an <code>.svg</code> file straight onto the page; if a venue rejects SVG, re-export as a high-resolution PNG.</p>
     </div>
   </div>
   <div class="box tip">
     <div class="bar">Save the source, not just the picture</div>
-    <div class="body"><p>Always keep the editable original — the bracket string for jsSyntaxTree, or the JSON file from Sapling/TreeBuilder. Markers send trees back for one small fix constantly, and rebuilding from a flat image wastes an evening. A line of bracket text in your notes is the cheapest insurance there is.</p></div>
+    <div class="body"><p>Always keep the editable original: the bracket string for jsSyntaxTree, or the JSON file from Sapling/TreeBuilder. If a tree needs correcting later, you edit the original instead of rebuilding it from an image.</p></div>
   </div>
 
   <p class="src">
@@ -558,7 +558,7 @@
     <a href="https://nifty-morse-4f2438.netlify.app/" target="_blank" rel="noopener">TreeBuilder</a> (E. Haas, Univ. of Geneva) &middot;
     <a href="https://ironcreek.net/syntaxtree/" target="_blank" rel="noopener">jsSyntaxTree</a> (A.&nbsp;&amp; M. Eisenbach, IronCreek) &middot;
     <a href="https://yohasebe.com/rsyntaxtree/" target="_blank" rel="noopener">RSyntaxTree</a> (Y. Hasebe).<br>
-    <strong>On conventions &amp; methods:</strong> Carnie, A. (2021). <em>Syntax: A Generative Introduction</em> (4th ed.). Wiley-Blackwell — chapters on constituency, trees, and X-bar theory. &middot; Sportiche, Koopman &amp; Stabler (2014). <em>An Introduction to Syntactic Analysis and Theory</em>. Wiley-Blackwell. &middot; Ahn, B. <em>Methods for Tree-Drawing</em> (Princeton Linguistics teaching handout) — comparison of drag-and-drop, bracket-based, and LaTeX tools.
+    <strong>On conventions &amp; methods:</strong> Carnie, A. (2021). <em>Syntax: A Generative Introduction</em> (4th ed.). Wiley-Blackwell, chapters on constituency, trees, and X-bar theory. &middot; Sportiche, Koopman &amp; Stabler (2014). <em>An Introduction to Syntactic Analysis and Theory</em>. Wiley-Blackwell. &middot; Ahn, B. <em>Methods for Tree-Drawing</em> (Princeton Linguistics teaching handout), comparison of drag-and-drop, bracket-based, and LaTeX tools.
   </p>
 
   <p class="src" style="border-top:none;margin-top:6px;padding-top:0;">Department of Linguistics &nbsp;&bull;&nbsp; Graduate Toolkit</p>

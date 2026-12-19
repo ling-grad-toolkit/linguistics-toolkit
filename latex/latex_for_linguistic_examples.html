@@ -171,18 +171,18 @@
 
 <div class="pad">
 
-  <p class="lead">LaTeX (roughly &ldquo;LAH-tek&rdquo;) is the typesetting system most of linguistics is written in. Instead of dragging things into place as you would in a word processor, you write plain text marked with short commands, and the computer renders a polished PDF for you. This guide is meant to <strong>get you started, not to cover everything</strong>: it shows what LaTeX is and the handful of things it does so well that linguists rarely write papers any other way &mdash; numbered examples, aligned glosses, trees, and IPA. You will meet each of those as you go. The aim here is just to get you writing; fluency comes with practice, and the manuals at the end cover the rest.</p>
+  <p class="lead">LaTeX (roughly &ldquo;LAH-tek&rdquo;) is the typesetting system most of linguistics is written in. Instead of dragging things into place as you would in a word processor, you write plain text marked with short commands, and the computer renders a polished PDF for you. This guide is meant to <strong>get you started, not to cover everything</strong>: it shows what LaTeX is and the handful of things it does so well that linguists rarely write papers any other way: numbered examples, aligned glosses, trees, and IPA. You will meet each of those as you go. The aim here is just to get you writing; fluency comes with practice, and the manuals at the end cover the rest.</p>
 
   <div class="box note">
     <div class="bar">Six words to know first</div>
     <div class="body">
-      <p>LaTeX has a small vocabulary of its own. These six terms cover almost everything below &mdash; skim them now and they will click the first time you see them at work.</p>
+      <p>LaTeX has a small vocabulary of its own. These six terms cover almost everything below. Skim them now; they come up throughout.</p>
       <table class="kw">
         <tr><td>Command</td><td>An instruction that starts with a backslash, like <code>\ex</code>. It tells LaTeX to <em>do</em> something rather than print the text literally.</td></tr>
-        <tr><td>Package</td><td>An add-on that gives LaTeX an ability it lacks out of the box &mdash; a special font, a bibliography style, glossed examples. You load each one in the preamble with <code>\usepackage</code>: <code>\usepackage{gb4e}</code> for glossed examples, <code>\usepackage{tipa}</code> for IPA, and so on.</td></tr>
+        <tr><td>Package</td><td>An add-on that gives LaTeX an ability it lacks out of the box: a special font, a bibliography style, glossed examples. You load each one in the preamble with <code>\usepackage</code>: <code>\usepackage{gb4e}</code> for glossed examples, <code>\usepackage{tipa}</code> for IPA, and so on.</td></tr>
         <tr><td>Preamble</td><td>The top of the file, before the document body begins, where you load your packages and set things up.</td></tr>
-        <tr><td>Environment</td><td>A block you open with <code>\begin{&hellip;}</code> and close with <code>\end{&hellip;}</code> &mdash; like the <code>forest</code> block that holds the tree in the picture below, or the <code>exe</code> block that holds your examples.</td></tr>
-        <tr><td>Compile (or build)</td><td>The step that turns your marked-up text into the finished PDF. You &ldquo;compile&rdquo; &mdash; some editors label the button <em>Build</em> or <em>Recompile</em> &mdash; each time you want to see the result.</td></tr>
+        <tr><td>Environment</td><td>A block you open with <code>\begin{&hellip;}</code> and close with <code>\end{&hellip;}</code>, like the <code>forest</code> block that holds the tree in the picture below, or the <code>exe</code> block that holds your examples.</td></tr>
+        <tr><td>Compile (or build)</td><td>The step that turns your marked-up text into the finished PDF. You &ldquo;compile&rdquo; (some editors label the button <em>Build</em> or <em>Recompile</em>) each time you want to see the result.</td></tr>
         <tr><td>Label &amp; reference</td><td>A unique identifier you attach to an example so you can refer to it elsewhere; LaTeX supplies the number for you and renumbers everything automatically whenever you add, delete, or reorder examples or sections.</td></tr>
       </table>
     </div>
@@ -193,7 +193,7 @@
     <table>
       <tr><td class="cmd"><code>\textit{&hellip;}</code></td><td><em>italics</em></td></tr>
       <tr><td class="cmd"><code>\textbf{&hellip;}</code></td><td><strong>bold</strong></td></tr>
-      <tr><td class="cmd"><code>\textsc{&hellip;}</code></td><td><span class="sc">small caps</span> &mdash; the form your gloss labels take</td></tr>
+      <tr><td class="cmd"><code>\textsc{&hellip;}</code></td><td><span class="sc">small caps</span>, the form your gloss labels take</td></tr>
     </table>
     <p class="foot">The shape never changes: the command, then your text in braces <code>{&nbsp;}</code>.</p>
   </div>
@@ -201,7 +201,7 @@
   <figure style="margin:24px 0 8px;">
     <div style="display:flex;flex-direction:column;gap:16px;">
       <div class="pane">
-        <div class="h">You write this &mdash; your <em>source</em> file (<code>main.tex</code>), compiled with <strong>XeLaTeX</strong></div>
+        <div class="h">You write this: your <em>source</em> file (<code>main.tex</code>), compiled with <strong>XeLaTeX</strong></div>
         <pre><span class="c">% Compile with XeLaTeX (not pdfLaTeX) &mdash; then you type IPA directly.</span>
 <span class="b">\documentclass</span>{<span class="l">article</span>}
 <span class="b">\usepackage</span>[linguistics]{<span class="l">forest</span>}   <span class="c">% for trees</span>
@@ -233,23 +233,23 @@
         <div class="tree-card" style="padding:14px 12px;max-width:430px;margin:0 auto;"><img src="img/staple_output.png" alt="A numbered, glossed Arabic example and its syntax tree, as rendered by LaTeX" style="display:block;width:100%;height:auto;"></div>
       </div>
     </div>
-    <figcaption>The source you write, above; the finished page LaTeX builds from it, below. You never typed the number <code>(1)</code>, never lined up the gloss by hand, never drew a branch &mdash; LaTeX did all three. This is the whole guide in miniature; everything below simply unpacks these commands.</figcaption>
-    <p style="font-size:13px;color:var(--soft);margin:10px 0 0;text-align:center;line-height:1.8;"><span style="color:var(--accentd);font-weight:700;">teal</span> = commands, the instructions you give LaTeX &nbsp;&middot;&nbsp; <span style="color:var(--aubergine);font-weight:700;">purple</span> = the names of packages and environments &nbsp;&middot;&nbsp; <span style="color:var(--soft);font-style:italic;">grey</span> = comments &mdash; anything after a <code>%</code> is ignored: it stays in your source but never appears in the PDF</p>
+    <figcaption>The source you write, above; the finished page LaTeX builds from it, below. You never typed the number <code>(1)</code>, never lined up the gloss by hand, never drew a branch; LaTeX did all three.</figcaption>
+    <p style="font-size:13px;color:var(--soft);margin:10px 0 0;text-align:center;line-height:1.8;"><span style="color:var(--accentd);font-weight:700;">teal</span> = commands, the instructions you give LaTeX &nbsp;&middot;&nbsp; <span style="color:var(--aubergine);font-weight:700;">purple</span> = the names of packages and environments &nbsp;&middot;&nbsp; <span style="color:var(--soft);font-style:italic;">grey</span> = comments, anything after a <code>%</code> is ignored: it stays in your source but never appears in the PDF</p>
   </figure>
 
   <div class="box tip">
     <div class="bar">A word you will hear: &ldquo;source&rdquo;</div>
-    <div class="body"><p>That text file you write in &mdash; the panel above &mdash; is your <strong>source</strong>. It is an ordinary text file with a <code>.tex</code> ending (often <code>main.tex</code>). When a guide, an editor, or a colleague says &ldquo;open your source,&rdquo; &ldquo;the <code>.tex</code> file,&rdquo; or &ldquo;the source,&rdquo; they all mean this. LaTeX reads your source and <em>builds</em> the PDF from it; you never edit the PDF directly.</p></div>
+    <div class="body"><p>That text file you write in (the panel above) is your <strong>source</strong>. It is an ordinary text file with a <code>.tex</code> ending (often <code>main.tex</code>). When a guide, an editor, or a colleague says &ldquo;open your source,&rdquo; &ldquo;the <code>.tex</code> file,&rdquo; or &ldquo;the source,&rdquo; they all mean this. LaTeX reads your source and <em>builds</em> the PDF from it; you never edit the PDF directly.</p></div>
   </div>
 
   <div class="box tip">
     <div class="bar">You do not need LaTeX for everything</div>
-    <div class="body"><p>For a handout, a quiz, or a single glossed example in a seminar paper, the borderless-table method in the <a href="../glossing/perfectly_aligned_examples.html">Perfectly Aligned Examples</a> guide is faster and needs no new software. LaTeX earns its learning curve on <em>long</em> documents &mdash; a thesis, a qualifying paper, a manuscript for a journal &mdash; where you have dozens of examples to keep numbered and cross-referenced, and where the venue may expect LaTeX source. Pick the tool to fit the job.</p></div>
+    <div class="body"><p>For a handout, a quiz, or a single glossed example in a seminar paper, the borderless-table method in the <a href="../glossing/perfectly_aligned_examples.html">Perfectly Aligned Examples</a> guide is faster and needs no new software. LaTeX is most useful for <em>long</em> documents (a thesis, a qualifying paper, a manuscript for a journal) where you have dozens of examples to keep numbered and cross-referenced, and where the venue may expect LaTeX source.</p></div>
   </div>
 
   <!-- ========== 1 ========== -->
-  <h2 id="s1">1&nbsp;&nbsp;Where to write it &mdash; no install needed to start</h2>
-  <p>You can write LaTeX entirely in a browser, so there is no reason to let installation be the thing that stops you. There are three routes, and they are not mutually exclusive &mdash; because the source file is plain text (<code>.tex</code>), you can move the <em>same</em> file between all of them without rewriting a line. Start wherever gets you compiling fastest, and migrate later for free.</p>
+  <h2 id="s1">1&nbsp;&nbsp;Where to write it: no install needed to start</h2>
+  <p>You can write LaTeX entirely in a browser. There are three routes, and they are not mutually exclusive: because the source file is plain text (<code>.tex</code>), you can move the <em>same</em> file between all of them without rewriting a line.</p>
 
   <div class="scrollx">
   <table class="cmp">
@@ -257,19 +257,19 @@
     <tr>
       <td class="tool">Overleaf<br><span style="font-weight:400;font-size:13px;color:var(--soft)">browser, the standard</span></td>
       <td>The field-standard online editor. Live PDF preview, every linguistics package pre-installed, nothing to set up.</td>
-      <td>It is the standard across linguistics &mdash; many journals and departments expect or use it &mdash; so it has by far the largest community, the most templates, and the easiest help to find when you are stuck.</td>
+      <td>It is the standard across linguistics (many journals and departments expect or use it), so it has by far the largest community, the most templates, and the easiest help to find when you are stuck.</td>
       <td>On the free plan, Overleaf limits how long each build may take and how often you can build, so the constant edit-then-build rhythm of <em>learning</em> keeps getting interrupted. (The paid plan removes those limits.) A great place to share and submit finished work, but a frustrating one to practise in.</td>
     </tr>
     <tr>
       <td class="tool">Local install<br><span style="font-weight:400;font-size:13px;color:var(--soft)">on your machine</span></td>
       <td>A TeX distribution (<strong>MiKTeX</strong> on Windows, <strong>MacTeX</strong> on Mac, <strong>TeX&nbsp;Live</strong> on Linux) plus a free editor like <strong>TeXstudio</strong> or VS&nbsp;Code with the LaTeX&nbsp;Workshop extension.</td>
-      <td>Free forever, no compile limits, no timeouts, works offline. The best place to actually <em>learn and experiment</em>, because recompiling is instant and unlimited.</td>
+      <td>Free forever, no compile limits, no timeouts, works offline. The best place to <em>learn and experiment</em>, because recompiling is instant and unlimited.</td>
       <td>A one-time setup (a largish download to install), and there is no built-in way to edit the same file together with someone in real time the way Overleaf allows. Once installed, though, it stays out of your way.</td>
     </tr>
     <tr>
       <td class="tool">AI-assisted editors<br><span style="font-weight:400;font-size:13px;color:var(--soft)">browser, newer</span></td>
-      <td><strong>Prism</strong> (OpenAI, launched Jan&nbsp;2026, built on the former Crixet) and <strong>Murfy</strong> &mdash; Overleaf-style editors with a built-in AI that explains and fixes errors.</td>
-      <td>The &ldquo;Fix&nbsp;with&nbsp;AI&rdquo; button is a genuine lifeline when LaTeX&rsquo;s error messages are still opaque to you. Worth a look to see what is possible.</td>
+      <td><strong>Prism</strong> (OpenAI, launched Jan&nbsp;2026, built on the former Crixet) and <strong>Murfy</strong>, Overleaf-style editors with a built-in AI that explains and fixes errors.</td>
+      <td>The &ldquo;Fix&nbsp;with&nbsp;AI&rdquo; button helps when LaTeX&rsquo;s error messages are hard to read.</td>
       <td>Both are young and still changing (Prism needs an OpenAI account; Murfy added paid tiers in Feb&nbsp;2026). Read the data/privacy policy before putting unpublished thesis work into any AI editor.</td>
     </tr>
   </table>
@@ -277,14 +277,14 @@
 
   <div class="box tip">
     <div class="bar">A sensible path for a beginner</div>
-    <div class="body"><p>Learn and tinker where recompiling is free and instant &mdash; a <strong>local install</strong>, or an AI editor if you want the error help &mdash; then keep your shared and submitted work on <strong>Overleaf</strong>, where your collaborators and the largest pool of help already live. The portable <code>.tex</code> file is what makes this painless: the same source compiles identically everywhere, so nothing locks you in.</p></div>
+    <div class="body"><p>Learn and tinker where recompiling is free and instant (a <strong>local install</strong>, or an AI editor if you want the error help), then keep your shared and submitted work on <strong>Overleaf</strong>, where your collaborators and the largest pool of help already live. The portable <code>.tex</code> file compiles identically everywhere, so nothing locks you in.</p></div>
   </div>
 
   <!-- ========== 3 ========== -->
   <h2 id="s2">2&nbsp;&nbsp;The smallest document that works</h2>
-  <p>Every LaTeX document has the same shape: a <em>preamble</em> that loads the packages you need, then the body between <code>\begin{document}</code> and <code>\end{document}</code>. For linguistics, three packages cover almost everything in this guide. Paste this into any editor above and compile. You should get a single numbered line &mdash; <code>(1)&nbsp;&nbsp;The cat chased the bird.</code> &mdash; which is proof your setup works. Getting that one line to appear is the milestone worth reaching first: once it compiles, everything after this is just adding to a file that already works.</p>
+  <p>Every LaTeX document has the same shape: a <em>preamble</em> that loads the packages you need, then the body between <code>\begin{document}</code> and <code>\end{document}</code>. For linguistics, three packages cover almost everything in this guide. Paste this into any editor above and compile. You should get a single numbered line, <code>(1)&nbsp;&nbsp;The cat chased the bird.</code>, which shows your setup works. Getting that one line to appear is the milestone worth reaching first: once it compiles, everything after this is just adding to a file that already works.</p>
 
-  <p>Note it is <strong>not glossed yet</strong>: a plain <code>\ex</code> only <em>numbers</em> an example. Adding the gloss is the next step &mdash; put a <code>\gll</code> block inside the <code>\ex</code> (section&nbsp;4) and the same example gains its aligned gloss. The figure at the top of this guide is simply this document with a gloss and a tree added.</p>
+  <p>Note it is <strong>not glossed yet</strong>: a plain <code>\ex</code> only <em>numbers</em> an example. Adding the gloss is the next step: put a <code>\gll</code> block inside the <code>\ex</code> (section&nbsp;4) and the same example gains its aligned gloss. The figure at the top of this guide is simply this document with a gloss and a tree added.</p>
 
   <pre><span class="b">\documentclass</span>{article}
 <span class="b">\usepackage</span>[linguistics]{forest}  <span class="c">% syntax trees</span>
@@ -300,16 +300,16 @@
 <span class="b">\end</span>{document}</pre>
 
   <div class="box note">
-    <div class="bar">Preamble order can matter &mdash; and you rarely start from scratch</div>
+    <div class="bar">Preamble order can matter, and you rarely start from scratch</div>
     <div class="body">
-      <p>The order you load packages in is not always free: some must come before others, or the document will not build. You do not need to memorise the rules &mdash; just know that load order <em>can</em> be the culprit when a file that should work suddenly produces no PDF. The one case in this guide: <strong><code>gb4e</code> must come last</strong>, after <code>forest</code>. The preamble above is already in the right order, so copying it keeps you safe.</p>
-      <p>And you seldom build a preamble by hand. Ready-made <strong>templates</strong> are everywhere &mdash; the <a href="https://www.overleaf.com/latex/templates" target="_blank" rel="noopener">Overleaf template gallery</a>, journal and conference packs, a colleague&rsquo;s file. To get you going, this toolkit includes a <a href="starter.tex">ready-to-compile starter file</a>: download it, open it in any editor above, compile, then change things and watch what happens.</p>
+      <p>The order you load packages in is not always free: some must come before others, or the document will not build. You do not need to memorise the rules; just know that load order <em>can</em> be the culprit when a file that should work suddenly produces no PDF. The one case in this guide: <strong><code>gb4e</code> must come last</strong>, after <code>forest</code>. The preamble above is already in the right order, so copying it keeps you safe.</p>
+      <p>And you seldom build a preamble by hand. Ready-made <strong>templates</strong> are everywhere: the <a href="https://www.overleaf.com/latex/templates" target="_blank" rel="noopener">Overleaf template gallery</a>, journal and conference packs, a colleague&rsquo;s file. To get you going, this toolkit includes a <a href="starter.tex">ready-to-compile starter file</a>: download it, open it in any editor above, compile, then change things and watch what happens.</p>
     </div>
   </div>
 
   <!-- ========== 4 ========== -->
   <h2 id="s3">3&nbsp;&nbsp;Numbered examples with <code>gb4e</code></h2>
-  <p>We teach <strong>gb4e</strong> because it is the package you will see most often in published linguistics, and the simplest to start with. Everything lives inside an <code>exe</code> environment, and each <code>\ex</code> is one numbered example:</p>
+  <p>This guide uses <strong>gb4e</strong>, which is widely used in published linguistics and simple to start with. Everything lives inside an <code>exe</code> environment, and each <code>\ex</code> is one numbered example:</p>
 
   <div class="compare">
     <div class="pane">
@@ -329,13 +329,13 @@
       </div>
     </div>
   </div>
-  <p>The optional <code>[&hellip;]</code> after <code>\ex</code> holds a <strong>judgment mark</strong> &mdash; <code>*</code> for ungrammatical, <code>?</code> or <code>??</code> for degraded, <code>#</code> for semantically/pragmatically odd. When you use it, wrap the example itself in <code>{&nbsp;}</code> as shown.</p>
+  <p>The optional <code>[&hellip;]</code> after <code>\ex</code> holds a <strong>judgment mark</strong>: <code>*</code> for ungrammatical, <code>?</code> or <code>??</code> for degraded, <code>#</code> for semantically/pragmatically odd. When you use it, wrap the example itself in <code>{&nbsp;}</code> as shown.</p>
 
   <div class="box tip">
     <div class="bar">The payoff: the numbers look after themselves</div>
     <div class="body">
-      <p>Notice you never typed <code>(1)</code>, <code>(2)</code>, <code>(3)</code> &mdash; <code>\ex</code> generated them. That is the whole point. Say you later decide to add an example <em>between</em> the current (2) and (3): you just drop a new <code>\ex</code> line there, and on the next compile it becomes the new <strong>(3)</strong>, the old (3) quietly shifts to <strong>(4)</strong>, and every example after it moves up by one to match. A paper with forty examples renumbers itself correctly the instant you reorder anything.</p>
-      <p>And here is the part that feels like magic the first time you see it: <strong>the renumbering reaches into your sentences, too.</strong> When you write &ldquo;as we saw in&nbsp;(3)&rdquo; in your running text, you do not type that <code>3</code> either &mdash; you point at the example by a <em>label</em> (shown just below), and LaTeX fills in the live number. Reorder your examples and every reference in the prose re-numbers itself to match. The number in your sentence and the number on the example can never drift apart, because you only ever wrote one of them &mdash; the other is always computed. Nothing to renumber by hand, ever: not the examples, not the references to them.</p>    </div>
+      <p>Notice you never typed <code>(1)</code>, <code>(2)</code>, <code>(3)</code>: <code>\ex</code> generated them. If you later decide to add an example <em>between</em> the current (2) and (3): you just drop a new <code>\ex</code> line there, and on the next compile it becomes the new <strong>(3)</strong>, the old (3) quietly shifts to <strong>(4)</strong>, and every example after it moves up by one to match.</p>
+      <p><strong>The renumbering also applies to references in your text.</strong> When you write &ldquo;as we saw in&nbsp;(3)&rdquo; in your running text, you do not type that <code>3</code> either; you point at the example by a <em>label</em> (shown just below), and LaTeX fills in the live number. Reorder your examples and every reference in the prose re-numbers itself to match.</p>    </div>
   </div>
 
   <h3>Sub-examples (the lettered list)</h3>
@@ -362,13 +362,13 @@
   </div>
 
   <h3>Cross-referencing</h3>
-  <p>Here is how it works in practice. Tag an example with <code>\label{&hellip;}</code>, then cite it anywhere with <code>\ref{&hellip;}</code>. LaTeX prints the live number, and it stays right no matter how you reorder the document:</p>
+  <p>Tag an example with <code>\label{&hellip;}</code>, then cite it anywhere with <code>\ref{&hellip;}</code>. LaTeX prints the live number, and it stays right no matter how you reorder the document:</p>
   <pre><span class="b">\begin</span>{exe}
 <span class="b">\ex</span><span class="b">\label</span>{ex:cat} The cat chased the bird.
 <span class="b">\end</span>{exe}
 
 As we saw in (<span class="b">\ref</span>{ex:cat}), the object is a full DP.</pre>
-  <p>The same mechanism works for more than examples: put <code>\label{&hellip;}</code> straight after a <code>\section</code> (or a figure or table) and <code>\ref</code> prints its number too &mdash; so &ldquo;see section&nbsp;<code>\ref{sec:method}</code>&rdquo; stays correct when the sections move. Many linguists use <code>\autoref{&hellip;}</code> here, which prints the label and number together (&ldquo;section&nbsp;4&rdquo;) so you never type the word &ldquo;section&rdquo; yourself.</p>
+  <p>The same mechanism works for more than examples: put <code>\label{&hellip;}</code> straight after a <code>\section</code> (or a figure or table) and <code>\ref</code> prints its number too, so &ldquo;see section&nbsp;<code>\ref{sec:method}</code>&rdquo; stays correct when the sections move. Many linguists use <code>\autoref{&hellip;}</code> here, which prints the label and number together (&ldquo;section&nbsp;4&rdquo;) so you never type the word &ldquo;section&rdquo; yourself.</p>
   <div class="box note">
     <div class="bar">Compile twice</div>
     <div class="body"><p>Cross-references resolve on a <em>second</em> pass: the first compile records where every label lands, the second fills in the numbers. If a reference shows up as <code>??</code> in the PDF, just compile again. (Overleaf and most editors do this for you automatically.)</p></div>
@@ -376,7 +376,7 @@ As we saw in (<span class="b">\ref</span>{ex:cat}), the object is a full DP.</pr
 
   <!-- ========== 5 ========== -->
   <h2 id="s4">4&nbsp;&nbsp;Interlinear glosses</h2>
-  <p>The interlinear glossed example (IGT) is the reason most linguists reach for LaTeX. Inside an <code>\ex</code>, the command <code>\gll</code> takes <strong>two lines</strong> &mdash; the object language and the gloss &mdash; each ended with <code>\\</code>, followed by <code>\glt</code> for the free translation. The package aligns the two lines word by word automatically:</p>
+  <p>The interlinear glossed example (IGT) is a common reason linguists use LaTeX. Inside an <code>\ex</code>, the command <code>\gll</code> takes <strong>two lines</strong> (the object language and the gloss), each ended with <code>\\</code>, followed by <code>\glt</code> for the free translation. The package aligns the two lines word by word automatically:</p>
 
   <div class="compare">
     <div class="pane">
@@ -406,18 +406,18 @@ As we saw in (<span class="b">\ref</span>{ex:cat}), the object is a full DP.</pr
 
   <div class="box warn">
     <div class="bar">The alignment rule: count your words</div>
-    <div class="body"><p>gb4e splits each line on <strong>spaces</strong> and pairs them up left to right, so the two lines must have the <em>same number of space-separated chunks</em>. <code>bark-\textsc{3sg}</code> is deliberately one chunk (no space inside) so it sits under <code>bell-t.</code> If a gloss drifts one column to the right, you have an extra space &mdash; or a missing one &mdash; somewhere on that line.</p></div>
+    <div class="body"><p>gb4e splits each line on <strong>spaces</strong> and pairs them up left to right, so the two lines must have the <em>same number of space-separated chunks</em>. <code>bark-\textsc{3sg}</code> is deliberately one chunk (no space inside) so it sits under <code>bell-t.</code> If a gloss drifts one column to the right, you have an extra space (or a missing one) somewhere on that line.</p></div>
   </div>
 
-  <p>For glosses with three tiers &mdash; say, a morpheme-by-morpheme line between the source and the gloss &mdash; use <code>\glll</code> instead of <code>\gll</code> and supply three aligned lines before <code>\glt</code>.</p>
+  <p>For glosses with three tiers (say, a morpheme-by-morpheme line between the source and the gloss), use <code>\glll</code> instead of <code>\gll</code> and supply three aligned lines before <code>\glt</code>.</p>
 
   <h3>Grammatical glosses in small caps</h3>
-  <p>By the Leipzig Glossing Rules, grammatical category labels are written in <span class="sc">small caps</span> (<span class="sc">pst</span>, <span class="sc">3sg</span>, <span class="sc">nom</span>), while lexical glosses are lower case. In LaTeX that is <code>\textsc{pst}</code>. If you write a lot of them, the <code>leipzig</code> package predefines the standard abbreviations as commands so they stay consistent across a document &mdash; but plain <code>\textsc{}</code> is all you need to start. For what the abbreviations mean and when to use them, see the <a href="../glossing/perfectly_aligned_examples.html">glossing guide</a>; this page only covers how to typeset them.</p>
+  <p>By the Leipzig Glossing Rules, grammatical category labels are written in <span class="sc">small caps</span> (<span class="sc">pst</span>, <span class="sc">3sg</span>, <span class="sc">nom</span>), while lexical glosses are lower case. In LaTeX that is <code>\textsc{pst}</code>. If you write a lot of them, the <code>leipzig</code> package predefines the standard abbreviations as commands so they stay consistent across a document, but plain <code>\textsc{}</code> is all you need to start. For what the abbreviations mean and when to use them, see the <a href="../glossing/perfectly_aligned_examples.html">glossing guide</a>; this page only covers how to typeset them.</p>
 
-  <p>One more convention: the <strong>object-language line is usually set in italics</strong>. Rather than italicise every word by hand, add <code>\let\eachwordone=\itshape</code> to your preamble once, and gb4e italicises the top line of every <code>\gll</code> for you &mdash; which is what you saw in the figure at the top of this guide.</p>
+  <p>One more convention: the <strong>object-language line is usually set in italics</strong>. Rather than italicise every word by hand, add <code>\let\eachwordone=\itshape</code> to your preamble once, and gb4e italicises the top line of every <code>\gll</code> for you, which is what you saw in the figure at the top of this guide.</p>
 
   <h3>An Arabic example</h3>
-  <p>The same machinery handles the root-and-pattern morphology you will gloss constantly. Here the consonantal root <em>k-t-b</em> &lsquo;writing&rsquo; surfaces inside a verbal pattern:</p>
+  <p>The same machinery handles the root-and-pattern morphology you will often gloss. Here the consonantal root <em>k-t-b</em> &lsquo;writing&rsquo; surfaces inside a verbal pattern:</p>
 
   <div class="compare">
     <div class="pane">
@@ -446,8 +446,8 @@ As we saw in (<span class="b">\ref</span>{ex:cat}), the object is a full DP.</pr
   </div>
   <div class="box note">
     <div class="bar">The department standard: transcribe in IPA</div>
-    <div class="body"><p><strong>This is settled as of July&nbsp;2026: language data is transcribed in IPA</strong> &mdash; no <code>sh/th/kh</code> digraphs, no dotted Arabist letters, no doubled <code>aa</code> for length. Write <code>ʃ θ x ʕ ħ ʔ</code>, <code>sˤ tˤ dˤ ðˤ</code>, <code>aː iː uː</code>, glide <code>j</code>. And for colloquial data it means the <em>realisation</em>, not the MSA citation form. The <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a> has the chart and the rules; romanization (DIN&nbsp;31635) survives only for names in the bibliography.</p>
-    <p>New to IPA? The <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a> covers the chart, the phonemic/phonetic distinction, and how to type the symbols. That decision has a direct consequence for this page: <strong>IPA symbols are Unicode, and Unicode wants XeLaTeX</strong> (&sect;5). Compile with XeLaTeX and you simply type the characters &mdash; which is why the example above reads a plain <code>risaːlat-an</code>. If you are starting a project today, start it in XeLaTeX. (<code>tipa</code>, in &sect;5, is the fallback for pdfLaTeX.) (If you want Arabic script typeset right-to-left in the source line rather than romanized, that needs XeLaTeX with the <code>polyglossia</code>/<code>bidi</code> packages, which has its own guide, <a href="../arabic/arabic_rtl_in_latex.html">Arabic &amp; Right-to-Left in LaTeX</a>.)</p></div>
+    <div class="body"><p><strong>This is settled as of July&nbsp;2026: language data is transcribed in IPA</strong>, no <code>sh/th/kh</code> digraphs, no dotted Arabist letters, no doubled <code>aa</code> for length. Write <code>ʃ θ x ʕ ħ ʔ</code>, <code>sˤ tˤ dˤ ðˤ</code>, <code>aː iː uː</code>, glide <code>j</code>. And for colloquial data it means the <em>realisation</em>, not the MSA citation form. The <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a> has the chart and the rules; romanization (DIN&nbsp;31635) survives only for names in the bibliography.</p>
+    <p>New to IPA? The <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a> covers the chart, the phonemic/phonetic distinction, and how to type the symbols. That decision has a direct consequence for this page: <strong>IPA symbols are Unicode, and Unicode wants XeLaTeX</strong> (&sect;5). Compile with XeLaTeX and you simply type the characters, which is why the example above reads a plain <code>risaːlat-an</code>. If you are starting a project today, start it in XeLaTeX. (<code>tipa</code>, in &sect;5, is the fallback for pdfLaTeX.) (If you want Arabic script typeset right-to-left in the source line rather than romanized, that needs XeLaTeX with the <code>polyglossia</code>/<code>bidi</code> packages, which has its own guide, <a href="../arabic/arabic_rtl_in_latex.html">Arabic &amp; Right-to-Left in LaTeX</a>.)</p></div>
   </div>
 
   <!-- ========== 6 ========== -->
@@ -455,38 +455,38 @@ As we saw in (<span class="b">\ref</span>{ex:cat}), the object is a full DP.</pr
   <p>There are two ways to get IPA into a document, and they differ in <em>which compiler</em> you run and how you type the symbols. For a project you will keep adding to, the first is the one worth setting up once; for a stray symbol on the default compiler, the second always works.</p>
 
   <h3>Recommended for a new project: Unicode + XeLaTeX</h3>
-  <p>This is the route that makes IPA painless &mdash; you type the actual characters and they print. It is also the same engine right-to-left Arabic needs later, so setting it up now pays off twice. Three one-time steps:</p>
+  <p>With this route you type the actual characters and they print. Right-to-left Arabic needs the same engine. Three one-time steps:</p>
   <ol class="steps">
     <li><strong>Switch the compiler to XeLaTeX.</strong> On Overleaf: <span class="ui">Menu &rarr; Compiler &rarr; XeLaTeX</span>. Locally: run <code>xelatex</code> in place of <code>pdflatex</code>. (gb4e and forest both compile fine under XeLaTeX.)</li>
-    <li><strong>Load an IPA-complete font</strong> in the preamble &mdash; <strong>Charis SIL</strong> (readable for running text) or <strong>Doulos SIL</strong> (the reference IPA face).</li>
-    <li><strong>Type the IPA directly</strong> in your source &mdash; type it or paste it from an IPA picker; what you type is what appears.</li>
+    <li><strong>Load an IPA-complete font</strong> in the preamble: <strong>Charis SIL</strong> (readable for running text) or <strong>Doulos SIL</strong> (the reference IPA face).</li>
+    <li><strong>Type the IPA directly</strong> in your source: type it or paste it from an IPA picker; what you type is what appears.</li>
   </ol>
   <pre><span class="c">% Compile this with XeLaTeX, not pdfLaTeX</span>
 <span class="b">\usepackage</span>{fontspec}
 <span class="b">\setmainfont</span>{Charis SIL}
 <span class="c">% ... then in the body you literally type the symbols:</span>
 The vowel in `cat' is [k&#688;&aelig;t]; schwa is [&#601;].</pre>
-  <p style="font-size:14px;color:var(--soft);">Don&rsquo;t assemble this by hand &mdash; the <a href="starter-xelatex.tex">XeLaTeX starter file</a> has this exact setup, comments and all. Set your editor&rsquo;s compiler to XeLaTeX, open it, and compile.</p>
+  <p style="font-size:14px;color:var(--soft);">Don&rsquo;t assemble this by hand; the <a href="starter-xelatex.tex">XeLaTeX starter file</a> has this exact setup, comments and all. Set your editor&rsquo;s compiler to XeLaTeX, open it, and compile.</p>
 
   <div class="box warn">
     <div class="bar">The catch: a missing font fails silently</div>
-    <div class="body"><p>Unicode IPA only works if the font you set actually contains the symbol. If it does not &mdash; or if you forget to load an IPA font at all &mdash; the character does not throw an error; it simply <strong>disappears</strong>, leaving a blank where it should be. (With a non-IPA font, the <code>&#688;</code> in <code>[k&#688;&aelig;t]</code> and any tone marks simply vanish.) So always set <strong>Charis SIL</strong> or <strong>Doulos SIL</strong> explicitly, and after compiling, glance at the PDF to check every symbol is really there. If symbols show as <code>?</code> or gaps, the font is not loading &mdash; try <strong>Doulos SIL</strong> (the most reliable on Overleaf) or upload the font file to your project.</p>
-    <p><strong>Use the font&rsquo;s exact name.</strong> <code>\setmainfont{&hellip;}</code> must match the name of the font <em>as installed on your computer</em>, and that name changed: newer releases of Charis&nbsp;SIL are called simply <strong>Charis</strong>. So <code>\setmainfont{Charis SIL}</code> may fail with &ldquo;cannot find font&rdquo; even though the font is right there. Check the name in your Font Book (macOS) or Fonts settings (Windows), and type it exactly &mdash; <code>\setmainfont{Charis}</code> if that is what yours is called.</p></div>
+    <div class="body"><p>Unicode IPA only works if the font you set actually contains the symbol. If it does not (or if you forget to load an IPA font at all), the character does not throw an error; it simply <strong>disappears</strong>, leaving a blank where it should be. (With a non-IPA font, the <code>&#688;</code> in <code>[k&#688;&aelig;t]</code> and any tone marks simply vanish.) So always set <strong>Charis SIL</strong> or <strong>Doulos SIL</strong> explicitly, and after compiling, glance at the PDF to check every symbol is really there. If symbols show as <code>?</code> or gaps, the font is not loading; try <strong>Doulos SIL</strong> (the most reliable on Overleaf) or upload the font file to your project.</p>
+    <p><strong>Use the font&rsquo;s exact name.</strong> <code>\setmainfont{&hellip;}</code> must match the name of the font <em>as installed on your computer</em>, and that name changed: newer releases of Charis&nbsp;SIL are called simply <strong>Charis</strong>. So <code>\setmainfont{Charis SIL}</code> may fail with &ldquo;cannot find font&rdquo; even though the font is right there. Check the name in your Font Book (macOS) or Fonts settings (Windows), and type it exactly: <code>\setmainfont{Charis}</code> if that is what yours is called.</p></div>
   </div>
 
   <div class="box tip">
     <div class="bar">Worth doing once: put an IPA font on your computer</div>
-    <div class="body"><p><strong>Charis SIL</strong> and <strong>Doulos SIL</strong> are free from SIL International. Installing one on your <em>system</em> (not just inside one project) is worth it on its own merits: it closes missing-glyph gaps <em>everywhere</em>, not only in LaTeX &mdash; IPA in R/RStudio plot labels, in your word processor, in slides. Anyone working with Arabic will need proper Unicode fonts regardless, so this is setup you want anyway. Once the font is on your machine, a local XeLaTeX finds it automatically by name.</p></div>
+    <div class="body"><p><strong>Charis SIL</strong> and <strong>Doulos SIL</strong> are free from SIL International. Installing one on your <em>system</em> (not just inside one project) also helps elsewhere: it closes missing-glyph gaps <em>everywhere</em>, not only in LaTeX but also in R/RStudio plot labels, your word processor and slides. Anyone working with Arabic will need proper Unicode fonts regardless, so this is setup you want anyway. Once the font is on your machine, a local XeLaTeX finds it automatically by name.</p></div>
   </div>
 
   <h3>The always-works fallback: tipa</h3>
-  <p><code>tipa</code> is the IPA package for ordinary <strong>pdfLaTeX</strong> &mdash; no compiler switch, no font to install (it ships its own). The trade is that you type a short <em>input code</em> per symbol, wrapped in <code>\textipa{&hellip;}</code>: schwa&nbsp;[&#601;] has the code <code>\textschwa</code>, so you write <code>\textipa{[\textschwa]}</code>. Less pleasant to type, but it never fails silently and runs on any setup &mdash; ideal when you just need a symbol or two and would rather not touch the compiler.</p>
+  <p><code>tipa</code> is the IPA package for ordinary <strong>pdfLaTeX</strong>: no compiler switch, no font to install (it ships its own). The trade is that you type a short <em>input code</em> per symbol, wrapped in <code>\textipa{&hellip;}</code>: schwa&nbsp;[&#601;] has the code <code>\textschwa</code>, so you write <code>\textipa{[\textschwa]}</code>. Less pleasant to type, but it never fails silently and runs on any setup, ideal when you just need a symbol or two and would rather not touch the compiler.</p>
 
-  <p style="font-size:14px;color:var(--soft);">A fuller treatment of IPA, Unicode input and fonts is in the <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a>. You do not have to choose today &mdash; there are two ready-made starters: <a href="starter.tex">starter.tex</a> (plain pdfLaTeX, with <code>tipa</code>) for a frictionless first compile, and <a href="starter-xelatex.tex">starter-xelatex.tex</a> (XeLaTeX + Charis SIL) for the direct-Unicode route. Same examples in both; switch whenever you like.</p>
+  <p style="font-size:14px;color:var(--soft);">A fuller treatment of IPA, Unicode input and fonts is in the <a href="../ipa/ipa_and_unicode.html">IPA &amp; Unicode guide</a>. You do not have to choose today; there are two ready-made starters: <a href="starter.tex">starter.tex</a> (plain pdfLaTeX, with <code>tipa</code>) for a frictionless first compile, and <a href="starter-xelatex.tex">starter-xelatex.tex</a> (XeLaTeX + Charis SIL) for the direct-Unicode route. Same examples in both; switch whenever you like.</p>
 
   <!-- ========== 7 ========== -->
   <h2 id="s6">6&nbsp;&nbsp;Syntax trees with <code>forest</code></h2>
-  <p>The companion <a href="../trees/drawing_syntactic_trees.html">Drawing Syntactic Trees</a> guide covers the no-install, browser-based way to make trees &mdash; the right choice for coursework and slides. <strong>forest</strong> is the LaTeX endgame: the standard package for linguistic trees, and the only method that scales painlessly to thesis-length work with movement arrows and consistent formatting. Its great convenience is that it reads the <em>same labelled-bracket notation</em> you already met in the trees guide &mdash; if you can bracket a tree, you can draw it here.</p>
+  <p>The companion <a href="../trees/drawing_syntactic_trees.html">Drawing Syntactic Trees</a> guide covers the no-install, browser-based way to make trees, the right choice for coursework and slides. <strong>forest</strong> is the standard LaTeX package for linguistic trees, and it scales well to thesis-length work with movement arrows and consistent formatting. It reads the <em>same labelled-bracket notation</em> you already met in the trees guide; if you can bracket a tree, you can draw it here.</p>
 
   <div class="compare">
     <div class="pane">
@@ -553,52 +553,52 @@ The vowel in `cat' is [k&#688;&aelig;t]; schwa is [&#601;].</pre>
     <figcaption>The code above, compiled. <em>What</em> is the object of <em>see</em>, so it starts at the trace&nbsp;<em>t</em> (bottom right) and moves to the front in the question; the dashed arrow runs from that starting spot up to where it landed, and the matching subscript&nbsp;<em>i</em> on both <code>DP</code> nodes marks them as one and the same element. (For what traces, indices, and movement arrows mean, see the <a href="../trees/drawing_syntactic_trees.html">Drawing Syntactic Trees</a> guide.)</figcaption>
   </figure>
 
-  <p style="font-size:14px;color:var(--soft);">Forest&rsquo;s arrows take some fiddling to route cleanly &mdash; adjust <code>out</code>/<code>in</code> (and <code>looseness</code>) until the curve clears the tree &mdash; which is exactly why the browser tools remain handy for quick one-off diagrams. Reach for forest when the trees are many, will be revised, and must match across a long document.</p>
+  <p style="font-size:14px;color:var(--soft);">Forest&rsquo;s arrows take some fiddling to route cleanly: adjust <code>out</code>/<code>in</code> (and <code>looseness</code>) until the curve clears the tree, which is why the browser tools remain handy for quick one-off diagrams. Reach for forest when the trees are many, will be revised, and must match across a long document.</p>
 
   <!-- ========== 8 ========== -->
   <h2 id="s7">7&nbsp;&nbsp;When it breaks: reading the error</h2>
-  <p>Every LaTeX user, at every level, hits errors where the PDF simply does not appear &mdash; and the messages are famously terse, often pointing a line or two <em>past</em> the real problem. This is normal; it is not a sign you have done something rare or broken. When nothing comes out, the recovery move is almost always the same:</p>
+  <p>LaTeX errors are common, and the messages are terse, often pointing a line or two <em>past</em> the real problem. When nothing comes out, the recovery move is almost always the same:</p>
   <ul class="tight">
-    <li><strong>Read the <em>first</em> error, not the cascade.</strong> Scroll the log to the first line that begins with <code>!</code> &mdash; the errors beneath it are usually just fallout. It names a line number to look at.</li>
+    <li><strong>Read the <em>first</em> error, not the cascade.</strong> Scroll the log to the first line that begins with <code>!</code>: the errors beneath it are usually just fallout. It names a line number to look at.</li>
     <li><strong>Check the usual culprits</strong> on that line: a mistyped command, a package you forgot to load, or an unclosed <code>{</code> or <code>[</code>. Fix the one thing and recompile.</li>
-    <li><strong>Still stuck?</strong> Paste the error text into a search engine, or use an editor&rsquo;s &ldquo;Fix&nbsp;with&nbsp;AI&rdquo; button (Prism, Murfy) &mdash; yours is almost certainly an error others have met. Read <em>why</em> the fix worked, so the next one is faster.</li>
+    <li><strong>Still stuck?</strong> Paste the error text into a search engine, or use an editor&rsquo;s &ldquo;Fix&nbsp;with&nbsp;AI&rdquo; button (Prism, Murfy); yours is almost certainly an error others have met. Read <em>why</em> the fix worked, so the next one is faster.</li>
   </ul>
   <p>And a few specific messages come up again and again, worth recognising on sight:</p>
   <ul class="tight">
-    <li><strong>The gloss is one column off.</strong> Not an error message &mdash; a silent misalignment. You have a mismatched space count between the two <code>\gll</code> lines. Recount the space-separated chunks; tie intended spaces with <code>~</code>.</li>
+    <li><strong>The gloss is one column off.</strong> Not an error message, a silent misalignment. You have a mismatched space count between the two <code>\gll</code> lines. Recount the space-separated chunks; tie intended spaces with <code>~</code>.</li>
     <li><strong><code>Undefined control sequence</code>.</strong> A misspelled command, or a package you forgot to load (e.g. <code>\textipa</code> without <code>\usepackage{tipa}</code>). The log points at the offending line.</li>
-    <li><strong><code>Missing } inserted</code> / runaway argument.</strong> Unbalanced braces or brackets &mdash; the same counting problem as bracketed trees. Every <code>{</code>, <code>[</code>, and <code>\begin</code> needs its partner. Scan for the one that never closes.</li>
+    <li><strong><code>Missing } inserted</code> / runaway argument.</strong> Unbalanced braces or brackets: the same counting problem as bracketed trees. Every <code>{</code>, <code>[</code>, and <code>\begin</code> needs its partner. Scan for the one that never closes.</li>
     <li><strong><code>TeX capacity exceeded &hellip; parameter stack size</code>.</strong> Almost always the <code>gb4e</code>/<code>forest</code> load-order clash from section&nbsp;2. Move <code>\usepackage{gb4e}</code> to the very bottom of the preamble and recompile.</li>
-    <li><strong>References show as <code>??</code>.</strong> Not broken &mdash; just compile a second time so labels resolve.</li>
+    <li><strong>References show as <code>??</code>.</strong> Not broken; just compile a second time so labels resolve.</li>
   </ul>
   <div class="box note">
     <div class="bar">Aside: you already speak some computer science</div>
     <div class="body">
-      <p>It is worth noticing how much of the vocabulary on this page is shared with programming &mdash; and that this is no accident. In 1956 the linguist Noam Chomsky formalised grammar as a hierarchy of rule systems; that same mathematics became the foundation of programming languages and compilers. So when your editor does <strong>syntax</strong> highlighting, a compiler <strong>parses</strong> your code and reports a <strong>syntax error</strong>, or a program is held in memory as a <strong>syntax tree</strong> with a <strong>root</strong>, <strong>nodes</strong>, <strong>branches</strong>, and <strong>leaves</strong>, the field is using your words deliberately.</p>
+      <p>Much of the vocabulary on this page is shared with programming. In 1956 the linguist Noam Chomsky formalised grammar as a hierarchy of rule systems; that same mathematics became the foundation of programming languages and compilers. So when your editor does <strong>syntax</strong> highlighting, a compiler <strong>parses</strong> your code and reports a <strong>syntax error</strong>, or a program is held in memory as a <strong>syntax tree</strong> with a <strong>root</strong>, <strong>nodes</strong>, <strong>branches</strong>, and <strong>leaves</strong>, the field is using your words deliberately.</p>
       <div class="scrollx">
       <table class="cmp">
         <tr><th>Term</th><th>In linguistics</th><th>In computing</th></tr>
-        <tr><td class="tool">syntax</td><td>How words combine into well-formed sentences.</td><td>The rules for well-formed code &mdash; hence &ldquo;syntax error,&rdquo; &ldquo;syntax highlighting.&rdquo;</td></tr>
+        <tr><td class="tool">syntax</td><td>How words combine into well-formed sentences.</td><td>The rules for well-formed code, hence &ldquo;syntax error,&rdquo; &ldquo;syntax highlighting.&rdquo;</td></tr>
         <tr><td class="tool">grammar</td><td>The rule system behind a language.</td><td>A formal grammar that <em>defines</em> a language (the Chomsky hierarchy).</td></tr>
         <tr><td class="tool">parse</td><td>Work out a sentence&rsquo;s structure.</td><td>A parser reads code and builds its structure.</td></tr>
-        <tr><td class="tool">tree &mdash; root, node, branch, leaf</td><td>A constituent (syntax) tree.</td><td>A parse tree / abstract syntax tree &mdash; same parts, same names.</td></tr>
+        <tr><td class="tool">tree: root, node, branch, leaf</td><td>A constituent (syntax) tree.</td><td>A parse tree / abstract syntax tree; same parts, same names.</td></tr>
         <tr><td class="tool">lexicon / lexical</td><td>A language&rsquo;s word-stock; lexical vs. grammatical.</td><td>&ldquo;Lexical analysis&rdquo;: the step that splits code into tokens.</td></tr>
         <tr><td class="tool">recursion</td><td>Clauses nested in clauses, with no fixed limit.</td><td>A rule or function defined in terms of itself.</td></tr>
         <tr><td class="tool">semantics</td><td>Meaning.</td><td>The meaning, or behaviour, a program computes.</td></tr>
       </table>
       </div>
-      <p>Many fields share Greek- and Latin-rooted words (medicine especially); what makes linguistics and computing unusual is that they share a <em>theory</em>, not merely roots. If that connection pulls at you, it is a real door: computational linguistics and natural-language processing live exactly on it.</p>
+      <p>Many fields share Greek- and Latin-rooted words (medicine especially); what makes linguistics and computing unusual is that they share a <em>theory</em>, not merely roots. Computational linguistics and natural-language processing work at this intersection.</p>
     </div>
   </div>
 
   <div class="aside">
     <p class="ah">The one habit worth forming</p>
-    <p>Reading this page will not make you fluent &mdash; the skill builds by doing. Before you need it under deadline, open one of the editors in section&nbsp;1, paste the minimal document from section&nbsp;2, and make it your own: change the sentence, break the alignment on purpose and fix it, add a tree. Ten minutes of that teaches more than re-reading any guide. This page can only point.</p>
+    <p>Before you need it under deadline, open one of the editors in section&nbsp;1, paste the minimal document from section&nbsp;2, and make it your own: change the sentence, break the alignment on purpose and fix it, add a tree.</p>
   </div>
 
   <p class="src">
     <strong>Packages &amp; manuals:</strong>
-    <a href="https://ctan.org/pkg/gb4e" target="_blank" rel="noopener">gb4e</a> (the package taught here) and <a href="https://ctan.org/pkg/expex" target="_blank" rel="noopener">ExPex</a> (a more flexible, more actively maintained alternative for when you outgrow gb4e) &mdash; CTAN pages &amp; manuals &middot;
+    <a href="https://ctan.org/pkg/gb4e" target="_blank" rel="noopener">gb4e</a> (the package taught here) and <a href="https://ctan.org/pkg/expex" target="_blank" rel="noopener">ExPex</a> (a more flexible, more actively maintained alternative for when you outgrow gb4e), CTAN pages &amp; manuals &middot;
     <a href="https://texdoc.org/serve/forest/0" target="_blank" rel="noopener">forest</a> (Živanović, package manual) &middot;
     <a href="https://ctan.org/pkg/tipa" target="_blank" rel="noopener">tipa</a> &middot;
     <a href="https://ctan.org/pkg/leipzig" target="_blank" rel="noopener">leipzig</a> (gloss abbreviations).<br>
@@ -615,7 +615,7 @@ The vowel in `cat' is [k&#688;&aelig;t]; schwa is [&#601;].</pre>
     <strong>On the linguistics&ndash;computing link:</strong>
     Chomsky, N. (1956). &ldquo;Three models for the description of language.&rdquo; <em>IRE Transactions on Information Theory</em> 2(3) &middot;
     Partee, ter&nbsp;Meulen &amp; Wall (1990). <em>Mathematical Methods in Linguistics</em> (formal grammars &amp; trees for linguists) &middot;
-    Aho, Lam, Sethi &amp; Ullman (2006). <em>Compilers: Principles, Techniques, and Tools</em> (the &ldquo;Dragon Book&rdquo; &mdash; lexing, parsing, syntax trees) &middot;
+    Aho, Lam, Sethi &amp; Ullman (2006). <em>Compilers: Principles, Techniques, and Tools</em> (the &ldquo;Dragon Book&rdquo;: lexing, parsing, syntax trees) &middot;
     Jurafsky &amp; Martin, <em>Speech and Language Processing</em> (where the two fields meet).
   </p>
 
